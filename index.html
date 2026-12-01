@@ -32,7 +32,43 @@ body:after{content:"☁️　　　　　 ☁️　　　✨";position:fixed;bot
 @keyframes startPulse{50%{box-shadow:0 0 0 9px #ffd93d36,0 7px 0 #a87917}}
 .lumi-bubble{display:inline-block;background:#fff;color:#624ba7;padding:12px 17px;border-radius:22px;font-weight:900;box-shadow:0 8px 20px #4a3b8320}
 .magic-chip{display:inline-block;margin:5px;padding:8px 12px;background:#ffffff35;border:1px solid #ffffff55;border-radius:18px;font-weight:800}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}</style></head>
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Teddy Tumi + cartoon world */
+#ll-cartoon-world{position:relative;overflow:hidden;border-radius:24px;padding:18px;margin:12px 0 20px;background:linear-gradient(135deg,#bceaff,#fff0d7 55%,#f9ddf3);border:1px solid #ffffff;box-shadow:0 12px 30px #34507818}
+#ll-cartoon-world .ll-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ll-cartoon-world .ll-sun{position:absolute;right:9%;top:12px;font-size:42px;filter:drop-shadow(0 4px 4px #eaa94c55);animation:llSunBounce 3s ease-in-out infinite}
+#ll-cartoon-world .ll-cloud{position:absolute;font-size:38px;opacity:.62;animation:llCloudDrift 13s linear infinite}
+#ll-cartoon-world .ll-cloud.c1{top:12px;left:-60px}.ll-cloud.c2{top:62px;left:55%;animation-delay:-6s}
+#ll-cartoon-world .ll-cartoon-inner{position:relative;z-index:1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ll-teddy-card{display:flex;align-items:center;gap:14px;flex:1;min-width:245px}
+.ll-teddy-svg{width:132px;height:142px;overflow:visible;flex:none;filter:drop-shadow(0 7px 5px #70452b28);transform-origin:50% 90%}
+.ll-teddy-svg .ll-arm{transform-box:fill-box;transform-origin:20% 20%}
+.ll-teddy-svg .ll-mouth{transform-origin:center;transition:transform .09s}
+.ll-teddy-svg.speaking .ll-mouth{transform:scaleY(1.8)}
+.ll-teddy-svg.dancing{animation:llDance .42s ease-in-out 4}
+.ll-teddy-svg.sad .ll-eyes{transform:translateY(2px)}
+.ll-teddy-svg.waving .ll-arm{animation:llWave .45s ease-in-out 5}
+.ll-teddy-copy{min-width:150px;flex:1}
+.ll-teddy-copy h3{margin:0 0 5px;color:#58351f}
+.ll-teddy-copy p{margin:0 0 9px;color:#5e4a3e}
+.ll-hear{border:0;border-radius:999px;background:#6848c8;color:#fff;padding:10px 15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #49339a}
+.ll-hear:active{transform:translateY(2px);box-shadow:0 2px 0 #49339a}
+.ll-cartoon-action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ll-animal{width:66px;height:66px;animation:llAnimalHop 2s ease-in-out infinite;filter:drop-shadow(0 4px 3px #34507822)}
+.ll-animal:nth-child(2){animation-delay:.2s}.ll-animal:nth-child(3){animation-delay:.4s}
+.ll-cartoon-caption{font-weight:800;color:#59438f}
+.ll-speech{font-weight:800;color:#5c3b86;min-height:22px;margin-top:8px}
+.ll-lottie-stage{width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center}
+.ll-lottie-stage svg{width:100%;height:100%}
+@keyframes llSunBounce{50%{transform:translateY(9px) rotate(12deg)}}
+@keyframes llCloudDrift{0%{transform:translateX(0)}100%{transform:translateX(125vw)}}
+@keyframes llDance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-9deg) translateY(-9px)}75%{transform:rotate(9deg) translateY(-7px)}}
+@keyframes llWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
+@keyframes llAnimalHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ll-pop-in{animation:llPopIn .65s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes llPopIn{from{opacity:0;transform:translateY(18px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.ll-teddy-svg{width:108px;height:120px}#ll-cartoon-world{padding:13px}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer><\/script><script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer><\/script></head>
 <body>
 <header class="top"><div class="brand"><span class="brandmark">✦</span><span>LuminaLearn</span></div><small>Powered by Zenitora Elevate Partners</small><nav class="topnav" id="topnav"><button onclick="go('home')">Home</button><button onclick="go('login')">Sign in</button></nav></header>
 <main class="wrap" id="app"></main>
@@ -611,6 +647,105 @@ function lesson(){
  if(S.subject==="Mathematics"&&llGradeMathTopic(S.topic)&&llMathMovies[S.topic]){llMovieOp=S.topic;llMovieStep=0;}
  llOriginalLesson();
  if(S.subject==="Mathematics"&&llGradeMathTopic(S.topic)&&llMathMovies[S.topic])llShowMovie();
+}
+
+
+/* ===== CARTOON ASSETS, VOICE AND INTERACTIONS ===== */
+const LL_TEDDY_LOTTIE_PATH="assets/teddy-tumi.json";
+const LL_STAR_LOTTIE_PATH="assets/dancing-star.json";
+const LL_LION_LOTTIE_PATH="assets/happy-lion.json";
+let llTeddyVoiceTimer=null,llTeddyAnim=null,llTeddyLottie=null;
+function llTeddySvg(){
+ return '<svg id="llTeddySvg" class="ll-teddy-svg waving" viewBox="0 0 180 190" role="img" aria-label="Teddy Tumi, a friendly brown teddy bear">'+
+ '<ellipse cx="90" cy="178" rx="49" ry="8" fill="#7d5a43" opacity=".16"/>'+
+ '<circle cx="47" cy="38" r="27" fill="#9b633d" stroke="#754629" stroke-width="5"/><circle cx="133" cy="38" r="27" fill="#9b633d" stroke="#754629" stroke-width="5"/><circle cx="47" cy="38" r="13" fill="#d99b70"/><circle cx="133" cy="38" r="13" fill="#d99b70"/>'+
+ '<ellipse cx="90" cy="112" rx="54" ry="59" fill="#a96e45" stroke="#754629" stroke-width="5"/><ellipse cx="90" cy="125" rx="31" ry="34" fill="#f0c49c"/>'+
+ '<circle class="ll-eyes" cx="70" cy="78" r="5.5" fill="#2c2019"/><circle class="ll-eyes" cx="110" cy="78" r="5.5" fill="#2c2019"/><ellipse cx="90" cy="96" rx="12" ry="9" fill="#4b2d22"/><path class="ll-mouth" d="M82 105 Q90 114 98 105" fill="none" stroke="#4b2d22" stroke-width="4" stroke-linecap="round"/>'+
+ '<ellipse cx="90" cy="137" rx="19" ry="22" fill="#f7d7b7"/><path d="M78 133 Q90 142 102 133" stroke="#d58d70" stroke-width="3" fill="none"/>'+
+ '<g class="ll-arm"><path d="M43 107 Q14 119 24 145 Q31 159 48 145" fill="#a96e45" stroke="#754629" stroke-width="5" stroke-linecap="round"/></g><path d="M137 107 Q166 119 156 145 Q149 159 132 145" fill="#a96e45" stroke="#754629" stroke-width="5" stroke-linecap="round"/>'+
+ '<path d="M67 163 Q59 178 72 180 L86 180 L90 166 M113 163 Q121 178 108 180 L94 180" fill="#8d5738" stroke="#754629" stroke-width="4"/>'+
+ '<path d="M76 49 Q90 38 104 49" fill="none" stroke="#d9a47e" stroke-width="3" stroke-linecap="round"/>'+
+ '</svg>';
+}
+function llLumiSvg(){return '<svg viewBox="0 0 100 100" width="82" height="82" aria-label="Lumi the smiling star"><path d="M50 4 L61 35 L94 37 L68 57 L77 91 L50 72 L23 91 L32 57 L6 37 L39 35Z" fill="#ffd05e" stroke="#e5a82e" stroke-width="4"/><circle cx="40" cy="48" r="3.5" fill="#533b75"/><circle cx="60" cy="48" r="3.5" fill="#533b75"/><path d="M41 59 Q50 69 59 59" fill="none" stroke="#533b75" stroke-width="3" stroke-linecap="round"/></svg>'}
+function llAnimalSvgs(){return '<svg class="ll-animal" viewBox="0 0 80 80" aria-label="Happy cartoon lion"><circle cx="40" cy="40" r="34" fill="#c97829"/><circle cx="40" cy="40" r="25" fill="#f4c46e"/><circle cx="31" cy="34" r="3.5"/><circle cx="49" cy="34" r="3.5"/><ellipse cx="40" cy="44" rx="8" ry="6" fill="#6b3820"/><path d="M32 52 Q40 61 48 52" stroke="#6b3820" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class="ll-animal" viewBox="0 0 80 80" aria-label="Cartoon red apple"><path d="M40 20 Q23 5 12 26 Q1 53 29 72 Q40 78 40 69 Q44 78 55 72 Q82 53 68 26 Q57 5 40 20" fill="#ed5261" stroke="#b72f46" stroke-width="3"/><path d="M40 22 Q39 9 47 4" stroke="#70462b" stroke-width="5" fill="none"/><path d="M43 13 Q59 3 64 13 Q55 23 43 13" fill="#53a56b"/></svg><svg class="ll-animal" viewBox="0 0 80 80" aria-label="Cartoon bouncing ball"><circle cx="40" cy="40" r="31" fill="#4a91e8" stroke="#2766b8" stroke-width="4"/><path d="M12 30 Q40 45 68 30 M17 57 Q40 40 63 57" stroke="#fff" stroke-width="5" fill="none" opacity=".9"/></svg>'}
+function llMascotMarkup(mode){
+ return '<section id="ll-cartoon-world" class="ll-pop-in"><div class="ll-sky"><span class="ll-sun">☀️</span><span class="ll-cloud c1">☁️</span><span class="ll-cloud c2">☁️</span></div><div class="ll-cartoon-inner"><div class="ll-teddy-card">'+llTeddySvg()+'<div class="ll-teddy-copy"><h3>Meet Teddy Tumi! 🧸</h3><p id="llTeddyLine">Lumi’s best friend is here to learn and play with you!</p><button type="button" class="ll-hear" onclick="llTeddySpeak()">🔊 Hear Teddy</button><div class="ll-speech" id="llTeddySpeech" aria-live="polite"></div></div></div><div style="text-align:center;flex:1;min-width:115px">'+llLumiSvg()+'<div class="ll-cartoon-caption">Lumi & Teddy Tumi</div><div class="ll-lottie-stage" id="lottie-bear" aria-hidden="true">⭐</div></div></div><div class="ll-cartoon-action">'+llAnimalSvgs()+'<span class="ll-cartoon-caption">Roar like a lion! · Munch an apple! · Bounce like a ball!</span></div><div class="ll-cartoon-action"><button class="btn soft" type="button" onclick="llAnimalAction(\'lion\')">🦁 Pretend to be a lion — Raaaar!</button><button class="btn soft" type="button" onclick="llAnimalAction(\'apple\')">🍎 Pretend to bite — mmmm!</button><button class="btn soft" type="button" onclick="llAnimalAction(\'ball\')">⚽ Bounce bounce bounce!</button></div></section>';
+}
+function llChooseVoice(){
+ if(!("speechSynthesis" in window))return null;
+ const voices=window.speechSynthesis.getVoices()||[];
+ const preferred=["Google UK English Female","Microsoft Zira","Samantha","en-ZA"];
+ for(const name of preferred){const v=voices.find(x=>x.name.toLowerCase().includes(name.toLowerCase()));if(v)return v}
+ return voices.find(x=>/^en[-_](ZA|GB|AU|US)/i.test(x.lang)&&/female|woman|zira|samantha|google/i.test(x.name))||voices.find(x=>/^en[-_]/i.test(x.lang))||null;
+}
+function llTeddyTalk(text){
+ const svg=$("#llTeddySvg"),line=$("#llTeddySpeech");
+ if(line)line.textContent=text;
+ if(!("speechSynthesis" in window)){if(line)line.textContent=text+" (Speech is not supported in this browser.)";return}
+ window.speechSynthesis.cancel();if(llTeddyVoiceTimer)clearInterval(llTeddyVoiceTimer);
+ const utter=new SpeechSynthesisUtterance(text),voice=llChooseVoice();
+ if(voice)utter.voice=voice;utter.pitch=1.5;utter.rate=1.1;utter.volume=1;
+ if(svg)svg.classList.add("speaking","waving");
+ llTeddyVoiceTimer=setInterval(()=>{const s=$("#llTeddySvg");if(s)s.classList.toggle("speaking")},160);
+ utter.onend=utter.onerror=()=>{if(llTeddyVoiceTimer)clearInterval(llTeddyVoiceTimer);llTeddyVoiceTimer=null;const s=$("#llTeddySvg");if(s)s.classList.remove("speaking")};
+ window.speechSynthesis.speak(utter);
+}
+function llTeddySpeak(){llTeddyTalk("Hellooo my superstar! I am Teddy Tumi! I missed you! Are you ready to learn and play with me? Yaaaay!");}
+function llAnimalAction(which){
+ const words={lion:"Pretend to be a lion — Raaaar!",apple:"Pretend to take a big bite — mmmm, yummy!",ball:"Bounce bounce bounce! Boing, boing!"};
+ llTeddyTalk(words[which]||"Let's play and learn!");
+ const svg=$("#llTeddySvg");if(svg){svg.classList.remove("dancing");void svg.offsetWidth;svg.classList.add("dancing")}
+}
+function llMascotMood(mood){
+ const svg=$("#llTeddySvg");if(!svg)return;
+ svg.classList.remove("dancing","sad","waving");svg.classList.add(mood==="sad"?"sad":mood==="dance"?"dancing":"waving");
+ if(window.gsap){gsap.fromTo(svg,{y:0,rotation:-5},{y:-13,rotation:5,duration:.35,repeat:5,yoyo:true,ease:"elastic.out(1,.4)"})}
+}
+function llConfetti(){
+ if(window.gsap){for(let i=0;i<18;i++){const el=document.createElement("i");el.textContent=["✦","★","●","✿"][i%4];el.style.cssText="position:fixed;z-index:9999;left:"+Math.random()*100+"vw;top:-25px;color:"+["#f5b82e","#7656d8","#ed7191","#3caa9b"][i%4]+";font-size:22px;pointer-events:none";document.body.appendChild(el);gsap.to(el,{y:innerHeight+50,x:(Math.random()-.5)*180,rotation:Math.random()*540,opacity:0,duration:1.8,ease:"power1.in",onComplete:()=>el.remove()})}}else{const el=document.createElement("div");el.textContent="✨ 🎉 ⭐ ✨ 🎊";el.style.cssText="position:fixed;top:25%;left:20%;font-size:36px;z-index:9999;pointer-events:none;animation:llPopIn .8s";document.body.appendChild(el);setTimeout(()=>el.remove(),1000)}
+}
+function llStartLottie(){
+ const stage=$("#lottie-bear");if(!stage)return;
+ stage.innerHTML="⭐";
+ if(!window.lottie)return;
+ try{const anim=lottie.loadAnimation({container:stage,renderer:"svg",loop:true,autoplay:true,path:LL_TEDDY_LOTTIE_PATH});anim.addEventListener("data_failed",()=>{anim.destroy();stage.innerHTML="⭐"});llTeddyLottie=anim}catch(e){stage.innerHTML="⭐"}
+}
+function llAnimateScene(){
+ const world=$("#ll-cartoon-world");if(!world)return;
+ const bear=$("#llTeddySvg");
+ if(window.gsap){gsap.fromTo(world.querySelectorAll(".ll-teddy-svg, .ll-cartoon-caption"),{y:35,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.85,stagger:.12,ease:"elastic.out(1,.65)"});gsap.fromTo(world.querySelector(".ll-sun"),{y:-20},{y:0,duration:1.2,ease:"bounce.out"})}
+ else if(bear)bear.classList.add("waving");
+ llStartLottie();
+}
+function llAddMascot(){
+ if(!$("#ll-cartoon-world")){const world=document.createElement("div");world.innerHTML=llMascotMarkup(S.page);const hero=app.querySelector(".magic-hero")||app.querySelector(".section.card")||app.firstElementChild;if(hero)hero.insertAdjacentElement("afterend",world.firstElementChild);else app.prepend(world.firstElementChild)}
+ llAnimateScene();
+}
+function llOpeningSong(){
+ llTeddyTalk("Teddy Tumi, Lumi Star, we will shine bright, near and far! Yay!");
+ llConfetti();
+}
+function llAnimatePage(){
+ if(window.gsap){gsap.fromTo("#app > *",{x:24,opacity:0},{x:0,opacity:1,duration:.45,stagger:.04,ease:"power2.out"})}
+ else{const first=$("#app > *");if(first){first.classList.remove("ll-pop-in");void first.offsetWidth;first.classList.add("ll-pop-in")}}
+}
+const llAnswerBeforeTeddy=answer;
+answer=function(raw){
+ const wasScore=S.score,wasPage=S.page;
+ llAnswerBeforeTeddy(raw);
+ if(S.score>wasScore){llMascotMood("dance");llConfetti();llTeddyTalk("Yaaaay! You did it, superstar! That answer is correct!");}
+ else if($("#feed")){llMascotMood("sad");llTeddyTalk("That's okay, superstar. Mistakes help our brains grow. Let's try together!");}
+};
+const llRenderBeforeCartoons=render;
+render=function(){
+ llRenderBeforeCartoons();
+ if(S.page==="home"||(S.page==="grade"&&S.grade<=3)||S.page==="lesson"){llAddMascot()}
+ llAnimatePage();
+};
+function startMagic(){
+ if(typeof soundEnabled!=="undefined"){soundEnabled=true;try{localStorage.setItem("ll_sound","true")}catch(e){}}
+ llOpeningSong();
 }
 
 render();
