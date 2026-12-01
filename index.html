@@ -1,94 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LuminaLearn - Learn with Voice</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#f6f7ff;color:#111}
-header{background:linear-gradient(135deg,#6d28d9,#ec4899);color:#fff;padding:22px 16px 18px;text-align:center;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:30px;letter-spacing:.5px}
-header p{margin:6px 0 0;opacity:.95}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-h2{margin:0 0 10px;font-size:19px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:14px;padding:14px 10px;font-size:16px;font-weight:700;cursor:pointer;background:#ede9fe}
-.btn.active{background:#6d28d9;color:#fff}
-.btn.sub{background:#fff1f2}
-.btn.sub.active{background:#ec4899;color:#fff}
-.topic{padding:14px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;margin:8px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.topic b{font-size:16px}
-.topic span{font-size:13px;color:#64748b}
-.lesson{line-height:1.6;font-size:17px}
-.big{font-size:42px;text-align:center;margin:10px 0}
-.voice{width:100%;padding:14px;border:0;border-radius:14px;background:#111;color:#fff;font-size:17px;font-weight:800;margin-top:12px;cursor:pointer}
-.quizopt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:2px solid #e2e8f0;background:#fff;border-radius:12px;font-size:16px;cursor:pointer}
-.back{background:#f1f5f9;border:0;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;margin-bottom:10px}
-.pill{display:inline-block;background:#fef3c7;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
-</style>
-</head>
-<body>
-<header><h1>✨ LuminaLearn</h1><p>Learn with Voice • Grade R - Grade 12 • South Africa</p></header>
-<div class="wrap" id="app"></div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LuminaLearn Grade R - Super Fun!</title>
+<style>*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#fff7ed;color:#111}header{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);color:#fff;padding:20px 14px;text-align:center;border-radius:0 0 28px 28px}header h1{margin:0;font-size:32px} .wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,.08);border:3px solid #fef3c7} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:18px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;background:#fef3c7}.btn.active{background:#f97316;color:#fff}.bounce{animation:bounce 1s infinite;display:inline-block;font-size:64px}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg) scale(1.1)}}.wiggle{animation:wiggle .6s infinite}@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}.big{font-size:70px;text-align:center}.step{background:#f0fdf4;border-left:6px solid #22c55e;padding:12px;border-radius:12px;margin:10px 0;font-size:17px;line-height:1.5}.voice{width:100%;padding:16px;border:0;border-radius:16px;background:#111;color:#fff;font-size:18px;font-weight:900;cursor:pointer}.voice2{width:100%;padding:14px;border:0;border-radius:16px;background:#ec4899;color:#fff;font-size:17px;font-weight:800;margin-top:8px}.quizopt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:3px solid #e2e8f0;background:#fff;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer}.back{background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:800}.progress{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);transition:.4s}.confetti{font-size:36px;text-align:center;animation:bounce .8s infinite}</style></head>
+<body><header><h1>🌟 LuminaLearn 🌟</h1><p>Grade R • Fun • Voice • Cartoons • Animals!</p></header><div class="wrap" id="app"></div>
 <script>
-const DATA = {
-"Grade R": {
-  "Maths": [
-    {t:"Counting 1 to 10", emoji:"🔢", lesson:"Let's count together! 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Count your fingers. Count your toes. How many apples? 1 apple, 2 apples, 3 apples. You are a super counter!", q:"What number comes after 4?", opts:["3","5","7"], a:1},
-    {t:"Addition with Pictures", emoji:"🍎", lesson:"Addition means putting together. 2 apples + 1 apple = 3 apples. 3 + 2 = 5. If you have 2 sweets and mommy gives you 2 more, you have 4 sweets!", q:"What is 2 + 2?", opts:["3","4","5"], a:1},
-    {t:"Subtraction with Pictures", emoji:"🍌", lesson:"Subtraction means taking away. You have 5 bananas. You eat 1. 5 take away 1 = 4 left. 4 - 1 = 3? No! Let's try again: 4 take away 1 = 3.", q:"What is 5 - 1?", opts:["4","2","6"], a:0},
-    {t:"Shapes", emoji:"🔺", lesson:"Circle is round like a ball. Square has 4 equal sides. Triangle has 3 sides. Rectangle is long like a door. Look around you - what shapes can you see?", q:"How many sides does a triangle have?", opts:["2","3","4"], a:1},
-    {t:"Colours", emoji:"🌈", lesson:"Red like an apple. Blue like the sky. Yellow like the sun. Green like grass. What colour is your shirt today?", q:"What colour is the sun?", opts:["Blue","Yellow","Green"], a:1}
-  ],
-  "English": [
-    {t:"Phonics A - E", emoji:"🔤", lesson:"A says ah - ah - apple! B says buh - buh - ball! C says kuh - kuh - cat! D says duh - duh - dog! E says eh - eh - egg! Say them with me!", q:"Which letter is for Apple?", opts:["B","A","C"], a:1},
-    {t:"Phonics F - J", emoji:"🐸", lesson:"F says fff - fish! G says guh - goat! H says huh - hat! I says ih - igloo! J says juh - juice! Great sounding!", q:"J is for?", opts:["Juice","Fish","Goat"], a:0},
-    {t:"Phonics K - O", emoji:"🦁", lesson:"K says kuh - kite! L says lll - lion! M says mmm - mango! N says nnn - nose! O says o - orange!", q:"L is for?", opts:["Lion","Mango","Kite"], a:0},
-    {t:"Phonics P - T", emoji:"🐷", lesson:"P says puh - pig! Q says kwuh - queen! R says rrr - rabbit! S says sss - snake! T says tuh - tiger!", q:"S is for?", opts:["Tiger","Snake","Pig"], a:1},
-    {t:"Phonics U - Z", emoji:"🦓", lesson:"U says uh - umbrella! V says vvv - van! W says wuh - whale! X says ks - box! Y says yuh - yo-yo! Z says zzz - zebra!", q:"Z is for?", opts:["Zebra","Whale","Van"], a:0},
-    {t:"My Family Words", emoji:"👨‍👩‍👧", lesson:"Mommy, Daddy, Sister, Brother, Baby, Grandma, Grandpa. I love my family. Who is in your family?", q:"Who is your mommy's mommy?", opts:["Grandma","Baby","Brother"], a:0}
-  ]
-},
-"Grade 1": {
-  "Maths": [{t:"Addition to 20", emoji:"➕", lesson:"Coming in Master V3 - Grade 1 full!", q:"What is 5+5?", opts:["10","9","11"], a:0}],
-  "English": [{t:"Reading CVC Words", emoji:"📖", lesson:"Coming in Master V3!", q:"What is c-a-t?", opts:["cat","dog","bat"], a:0}]
-},
-"Grade 2": {"Maths": [{t:"Place Value", emoji:"🔢", lesson:"Coming soon in Master V4!", q:"What is 10+5?", opts:["15","10","5"], a:0}], "English": [{t:"Sentences", emoji:"✏️", lesson:"Coming soon!", q:"A sentence starts with?", opts:["Capital letter","Small letter","Number"], a:0}]},
-"Grade 3": {"Maths": [{t:"Multiplication Tables", emoji:"✖️", lesson:"Coming soon!", q:"2 x 3 = ?", opts:["5","6","4"], a:1}], "English": [{t:"Nouns", emoji:"📚", lesson:"Coming soon!", q:"A noun is a?", opts:["Naming word","Doing word","Describing word"], a:0}]},
-"Grade 4": {"Maths": [{t:"Fractions", emoji:"🍕", lesson:"Coming soon!", q:"Half of 10?", opts:["5","2","10"], a:0}], "English": [{t:"Tenses", emoji:"⏰", lesson:"Coming soon!", q:"Yesterday is?", opts:["Past","Present","Future"], a:0}]},
-"Grade 5": {"Maths": [{t:"Long Division", emoji:"➗", lesson:"Coming soon!", q:"10 ÷ 2 = ?", opts:["5","2","20"], a:0}], "English": [{t:"Comprehension", emoji:"📖", lesson:"Coming soon!", q:"We read to?", opts:["Understand","Sleep","Run"], a:0}]},
-"Grade 6": {"Maths": [{t:"Decimals", emoji:"🔢", lesson:"Coming soon!", q:"0.5 is?", opts:["Half","Whole","Double"], a:0}], "English": [{t:"Adjectives", emoji:"🌈", lesson:"Coming soon!", q:"Adjective describes a?", opts:["Noun","Verb","Pronoun"], a:0}]},
-"Grade 7": {"Maths": [{t:"Integers", emoji:"➖", lesson:"Coming soon!", q:"-2 + 5 = ?", opts:["3","-7","7"], a:0}], "English": [{t:"Active & Passive", emoji:"✍️", lesson:"Coming soon!", q:"Passive uses?", opts:["was/were + verb","will + verb","is + verb"], a:0}]},
-"Grade 8": {"Maths": [{t:"Algebra Basics", emoji:"🧮", lesson:"Coming soon!", q:"x + x = ?", opts:["2x","x2","2"], a:0}], "English": [{t:"Direct Speech", emoji:"💬", lesson:"Coming soon!", q:"Direct speech uses?", opts:["Quotation marks","Full stop only","Comma only"], a:0}]},
-"Grade 9": {"Maths": [{t:"Factorisation", emoji:"🧮", lesson:"Coming soon!", q:"Factorise x² - 9", opts:["(x-3)(x+3)","(x-9)(x+9)","(x+3)(x+3)"], a:0}], "English": [{t:"Essay Writing", emoji:"📝", lesson:"Coming soon!", q:"Essay has?", opts:["Intro, Body, Conclusion","Only intro","Only body"], a:0}]},
-"Grade 10": {
-  "Maths": [
-    {t:"Algebraic Expressions", emoji:"🧮", lesson:"Factorise: x² + 5x + 6 = (x+2)(x+3). Difference of squares: x² - 9 = (x-3)(x+3).", q:"Factorise x² - 4", opts:["(x-2)(x+2)","(x-4)(x+4)","(x+2)(x+2)"], a:0},
-    {t:"Exponents", emoji:"⚡", lesson:"Law: a^m x a^n = a^(m+n). Example: 2³ x 2² = 2⁵ = 32.", q:"What is 2³ x 2²?", opts:["2⁵","2⁶","2¹"], a:0},
-    {t:"Functions - Linear", emoji:"📈", lesson:"y = mx + c. m is gradient, c is y-intercept. If m is positive, line goes up.", q:"In y=2x+3, gradient is?", opts:["2","3","5"], a:0},
-    {t:"Functions - Parabola", emoji:"📉", lesson:"y = ax² + q. If a is positive, smile shape. Vertex is (0,q).", q:"y = x² + 2 vertex is?", opts:["(0,2)","(2,0)","(0,0)"], a:0},
-    {t:"Trigonometry", emoji:"📐", lesson:"sin = opposite / hypotenuse. cos = adjacent / hypotenuse. tan = opposite / adjacent.", q:"sin 30° = ?", opts:["0.5","1","0"], a:0},
-    {t:"Finance", emoji:"💰", lesson:"Simple Interest: A = P(1 + in). Compound: A = P(1+i)^n.", q:"P=1000, i=10%, n=1 simple, A=?", opts:["1100","1000","1200"], a:0}
-  ],
-  "English": [{t:"Comprehension", emoji:"📖", lesson:"Grade 10 English coming full soon!", q:"Main idea is?", opts:["Most important point","Small detail","Title only"], a:0}]
-},
-"Grade 11": {"Maths": [{t:"Functions & Trig", emoji:"📈", lesson:"Coming soon!", q:"sin² + cos² = ?", opts:["1","0","2"], a:0}], "English": [{t:"Literature", emoji:"📚", lesson:"Coming soon!", q:"Theme is?", opts:["Main message","Character name","Setting"], a:0}]},
-"Grade 12": {"Maths": [{t:"Calculus", emoji:"📊", lesson:"Coming soon!", q:"Derivative of x²?", opts:["2x","x","x²"], a:0}], "English": [{t:"Matric Exam Prep", emoji:"🎓", lesson:"Coming soon!", q:"Matric is Grade?", opts:["12","10","11"], a:0}]}
-};
-let grade=null, subject=null, topicIndex=null;
-function speak(text){ try{ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(text); u.rate=0.9; u.lang='en-ZA'; speechSynthesis.speak(u);}catch(e){ alert('Voice not supported on this browser'); } }
-function render(){
- let el=document.getElementById('app');
- if(!grade){ el.innerHTML=`<div class="card"><h2>👋 Pick Your Grade</h2><div class="grid">${Object.keys(DATA).map(g=>`<button class="btn" onclick="grade='${g}';render()">${g}</button>`).join('')}</div></div>`; return; }
- if(!subject){ el.innerHTML=`<button class="back" onclick="grade=null;render()">← Grades</button><div class="card"><h2>${grade} - Pick Subject</h2><div class="grid">${Object.keys(DATA[grade]).map(s=>`<button class="btn sub" onclick="subject='${s}';render()">${s}</button>`).join('')}</div></div>`; return; }
- if(topicIndex===null){ let list=DATA[grade][subject]; el.innerHTML=`<button class="back" onclick="subject=null;render()">← Subjects</button><div class="card"><h2>${grade} • ${subject}</h2><span class="pill">🔊 Tap any topic, then tap Listen</span>${list.map((t,i)=>`<div class="topic" onclick="topicIndex=${i};render()"><b>${t.emoji} ${t.t}</b><span>Open →</span></div>`).join('')}</div>`; return; }
- let t=DATA[grade][subject][topicIndex];
- el.innerHTML=`<button class="back" onclick="topicIndex=null;render()">← Topics</button><div class="card"><div class="big">${t.emoji}</div><h2>${t.t}</h2><div class="lesson">${t.lesson}</div><button class="voice" onclick="speak(\`${t.t}. ${t.lesson}\`)">🔊 LISTEN TO LESSON</button></div><div class="card"><h2>✏️ Quick Quiz</h2><p><b>${t.q}</b></p>${t.opts.map((o,i)=>`<button class="quizopt" onclick="checkQuiz(this,${i},${t.a})">${o}</button>`).join('')}<p id="qres"></p></div>`;
+const DATA={
+"Grade R":{
+"Maths":[
+{t:"Counting 1 to 10",emoji:"🔢",steps:["Step 1: Let's count fingers! Hold up your hands.","Step 2: 1-2-3-4-5! Now 6-7-8-9-10!","Step 3: Count apples: 🍎🍎🍎 = 3 apples!","Step 4: You are a super counter! Clap! 👏"],quiz:[
+{q:"What number comes after 4?",o:["3","5","7"],a:1},{q:"Count: 🍎🍎🍎 How many?",o:["2","3","5"],a:1},{q:"What number comes after 7?",o:["8","6","9"],a:0},{q:"What is 1,2,3,__?",o:["5","4","6"],a:1},{q:"How many fingers on one hand?",o:["4","5","6"],a:1},{q:"What comes before 10?",o:["8","9","11"],a:1},{q:"Count: ⭐⭐ How many stars?",o:["1","2","3"],a:1},{q:"What is the first number?",o:["1","0","2"],a:0},{q:"1,2,__ ,4 What is missing?",o:["5","3","6"],a:1},{q:"What comes after 9?",o:["8","10","11"],a:1}]},
+{t:"Addition Fun",emoji:"🍎",steps:["Step 1: Addition means PUT TOGETHER!","Step 2: 2 apples + 1 apple = 3 apples! 🍎🍎 + 🍎 = 🍎🍎🍎","Step 3: Use your fingers! 2 fingers + 2 fingers = 4!"],quiz:[
+{q:"2 + 1 = ?",o:["2","3","4"],a:1},{q:"1 + 1 = ?",o:["2","3","1"],a:0},{q:"3 + 2 = ?",o:["4","5","6"],a:1},{q:"2 + 2 = ?",o:["3","4","5"],a:1},{q:"🍎 + 🍎🍎 = How many?",o:["2","3","4"],a:1},{q:"4 + 1 = ?",o:["5","4","6"],a:0},{q:"5 + 0 = ?",o:["5","0","6"],a:0},{q:"1 + 3 = ?",o:["3","4","5"],a:1},{q:"2 + 3 = ?",o:["5","4","6"],a:0},{q:"0 + 2 = ?",o:["1","2","3"],a:1}]},
+{t:"Animals & Counting",emoji:"🦁",steps:["Step 1: Lion says ROAR! 🦁 ROARRR!","Step 2: Cow says MOOO! 🐄 MOOO!","Step 3: Cat says MEOW! 🐱 Meow meow!","Step 4: Dog says WOOF! 🐶 Woof woof!"],quiz:[
+{q:"What does a Lion say?",o:["Meow","Roar!","Moo"],a:1},{q:"What does a Cow say?",o:["Moo!","Roar","Woof"],a:0},{q:"What does a Cat say?",o:["Woof","Meow!","Moo"],a:1},{q:"What does a Dog say?",o:["Woof!","Meow","Roar"],a:0},{q:"🦁 is a?",o:["Lion","Cat","Dog"],a:0},{q:"🐄 is a?",o:["Dog","Cow","Cat"],a:1},{q:"Which animal is big and roars?",o:["Cat","Lion","Mouse"],a:1},{q:"Which animal gives us milk?",o:["Cow","Lion","Dog"],a:0},{q:"How many legs does a dog have?",o:["2","4","6"],a:1},{q:"Cat says?",o:["Moo","Roar","Meow!"],a:2}]}
+],
+"English":[
+{t:"Phonics A-E - Super Fun!",emoji:"🍎",steps:["Step 1: A says AAAAAH! A - Apple! 🍎","Step 2: B says BUH BUH! B - Ball! ⚽","Step 3: C says KUH! C - Cat! 🐱 Meow!","Step 4: D says DUH! D - Dog! 🐶 Woof!","Step 5: E says EH! E - Egg! 🥚"],quiz:[
+{q:"A is for?",o:["Ball","Apple","Cat"],a:1},{q:"B is for?",o:["Ball","Apple","Dog"],a:0},{q:"C is for?",o:["Dog","Cat","Egg"],a:1},{q:"D is for?",o:["Dog","Apple","Cat"],a:0},{q:"E is for?",o:["Egg","Ball","Cat"],a:0},{q:"Which letter says AAAAAH?",o:["A","B","C"],a:0},{q:"Cat starts with?",o:["C","D","B"],a:0},{q:"Dog starts with?",o:["C","D","A"],a:1},{q:"Apple starts with?",o:["A","E","B"],a:0},{q:"Egg starts with?",o:["A","E","D"],a:1}]},
+{t:"Colours & Shapes",emoji:"🌈",steps:["Step 1: Red like Apple! 🔴","Step 2: Blue like Sky! 🔵","Step 3: Yellow like Sun! 🟡","Step 4: Circle is round like Ball! ⭕","Step 5: Triangle has 3 sides! 🔺"],quiz:[
+{q:"What colour is the Sun?",o:["Blue","Yellow","Red"],a:1},{q:"What colour is the Sky?",o:["Red","Blue","Green"],a:1},{q:"How many sides does Triangle have?",o:["2","3","4"],a:1},{q:"Circle is?",o:["Round","Square","Long"],a:0},{q:"Red is like?",o:["Sky","Apple","Grass"],a:1},{q:"What colour is Grass?",o:["Green","Blue","Yellow"],a:0},{q:"Square has how many sides?",o:["3","4","5"],a:1},{q:"🌈 is a?",o:["Rainbow","Ball","Sun"],a:0},{q:"Sun is what shape?",o:["Circle","Square","Triangle"],a:0},{q:"What colour is a Banana?",o:["Yellow","Blue","Red"],a:0}]}
+]
 }
-function checkQuiz(btn,i,correct){ let r=document.getElementById('qres'); if(i===correct){ btn.style.background='#dcfce7'; btn.style.borderColor='#22c55e'; r.innerHTML='✅ Correct! Well done! 🎉'; speak('Correct! Well done!'); } else { btn.style.background='#fee2e2'; r.innerHTML='❌ Try again! Tap Listen to hear the lesson again.'; speak('Try again'); } }
+};
+let grade="Grade R",subject=null,topicIdx=null,qi=0,score=0;
+function speak(text,excited=true){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=excited?1.05:0.9;u.pitch=excited?1.4:1;u.volume=1;u.lang='en-ZA';speechSynthesis.speak(u);}catch(e){}}
+function render(){let el=document.getElementById('app');
+if(!subject){el.innerHTML=`<div class="card"><h2>Pick a Subject 👋</h2><div class="grid"><button class="btn" onclick="subject='Maths';render()">🧮 Maths</button><button class="btn" style="background:#fce7f3" onclick="subject='English';render()">📖 English</button></div></div><div class="card"><div class="big bounce">🦁🐶🐱</div><p style="text-align:center;font-weight:800">Tap Maths or English to start the FUN!</p><button class="voice" onclick="speak('Hello superstar! Welcome to Lumina Learn! Are you ready to play and learn? Yay!')">🔊 SAY HELLO!</button></div>`;return;}
+if(topicIdx===null){let list=DATA[grade][subject];el.innerHTML=`<button class="back" onclick="subject=null;render()">← Back</button><div class="card"><h2>${subject} Topics</h2>${list.map((t,i)=>`<div style="padding:14px;border:2px solid #fde68a;border-radius:16px;margin:8px 0;cursor:pointer;background:#fffbeb" onclick="topicIdx=${i};qi=0;score=0;render()"><span class="big" style="font-size:36px">${t.emoji}</span> <b style="font-size:18px">${t.t}</b><div>10 Exercises • Step by Step • Voice ⭐</div></div>`).join('')}</div>`;return;}
+let t=DATA[grade][subject][topicIdx];
+if(qi>=t.quiz.length){el.innerHTML=`<div class="card" style="text-align:center"><div class="confetti">🎉⭐🎉⭐🎉</div><h2>YOU ARE A SUPERSTAR!</h2><p style="font-size:20px">You got ${score} / 10 correct!</p><div class="big bounce">🏆</div><button class="voice" onclick="speak('Wow! Amazing! You are a superstar! I am so proud of you! Yay!')">🔊 HEAR YOUR PRIZE!</button><br><br><button class="voice2" onclick="topicIdx=null;render()">↩️ Choose Another Topic</button></div>`;speak('Wow! Amazing! You are a superstar!');return;}
+let cur=t.quiz[qi];
+el.innerHTML=`<button class="back" onclick="topicIdx=null;render()">← Topics</button><div class="card"><div class="big bounce">${t.emoji}</div><h2>${t.t}</h2>${t.steps.map(s=>`<div class="step">${s}</div>`).join('')}<button class="voice" onclick="speak('${t.t}. ${t.steps.join('. ')}')">🔊 LISTEN - HAPPY VOICE!</button></div><div class="card"><div>Exercise ${qi+1} of 10 • Score: ${score} ⭐</div><div class="progress"><div style="width:${qi*10}%"></div></div><h2 style="margin-top:12px">❓ ${cur.q}</h2>${cur.o.map((o,i)=>`<button class="quizopt" onclick="check(this,${i},${cur.a})">${o}</button>`).join('')}<p id="res"></p></div>`;
+}
+function check(btn,i,correct){let r=document.getElementById('res');if(i===correct){btn.style.background='#dcfce7';btn.style.borderColor='#22c55e';r.innerHTML='✅ WOW! CORRECT! 🎉⭐';speak('Wow! Correct! Amazing! You are so smart! Yay!');score++;setTimeout(()=>{qi++;render()},1200);}else{btn.style.background='#fee2e2';r.innerHTML='❌ Oops! Try again! You can do it! 💪';speak('Oops! Try again! You can do it!');}}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
