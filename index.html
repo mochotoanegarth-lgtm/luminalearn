@@ -740,7 +740,7 @@ answer=function(raw){
 const llRenderBeforeCartoons=render;
 render=function(){
  llRenderBeforeCartoons();
- if(S.page==="home"||(S.page==="grade"&&S.grade<=3)||S.page==="lesson"){llAddMascot()}
+ if(S.page==="home"||(S.page==="grade"&&S.grade<=3)||S.page==="lesson"||S.page==="quiz"){llAddMascot()}
  llAnimatePage();
 };
 function startMagic(){
