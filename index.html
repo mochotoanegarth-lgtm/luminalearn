@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuminaLearn - CAPS Grade R to 12</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#FFF7ED;color:#1F2937}
+header{background:#7C3AED;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;font-size:28px} header p{margin:5px 0 0;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.grade{background:#EDE9FE} .grade.active{background:#7C3AED;color:#fff}
+.subj{background:#FEF3C7} .subj.active{background:#F59E0B;color:#fff}
+.topic{background:#ECFDF5} .topic.active{background:#059669;color:#fff}
+.primary{background:#7C3AED;color:#fff;width:100%;margin-top:10px}
+.secondary{background:#E5E7EB;width:100%;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;background:#F3F4F6;margin:8px 0}
+.opt.correct{background:#BBF7D0} .opt.wrong{background:#FECACA}
+.badge{display:inline-block;background:#DBEAFE;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.hidden{display:none}
+h2{margin:8px 0} .step{background:#FFFBEB;border-left:4px solid #F59E0B;padding:10px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>🌟 LuminaLearn</h1><p>CAPS • Grade R to 12 • Maths • English • Science • Accounting • Life Orientation</p></header>
+<div class="wrap">
+<div class="card"><h2>1. Pick Your Grade</h2><div class="grid" id="grades"></div></div>
+<div class="card"><h2>2. Pick Subject</h2><div class="grid" id="subjects"></div></div>
+<div class="card"><h2>3. Pick Topic</h2><div id="topics"></div><p id="topicHint">Pick a grade + subject first</p></div>
+<div class="card" id="lessonCard"><h2>📖 Lesson</h2><div id="lesson">Pick a topic to start learning</div><button class="secondary" onclick="speakLesson()">🔊 Hear Explanation (Voice)</button></div>
+<div class="card"><h2>📝 Quiz</h2><div id="quiz">Pick a topic to start quiz</div><div id="score"></div></div>
+<div class="card"><h2>🏆 My Results</h2><div id="results">No results yet. Do a quiz!</div><button class="secondary" onclick="clearResults()">Clear Results</button></div>
+</div>
+<script>
+const DATA={
+"Grade R":{Maths:["Counting 1-10","Shapes","Patterns"],English:["Phonics: a, e, i, o, u","My Family Words"],Science:["My Body","Animals"]},
+"Grade 1":{Maths:["Counting to 100","Addition","Subtraction"],English:["Sight Words","Sentences"],Science:["Living and Non-Living"]},
+"Grade 2":{Maths:["Addition with carrying","Multiplication intro"],English:["Nouns","Verbs"],Science:["Water"]},
+"Grade 3":{Maths:["Multiplication Tables","Fractions intro"],English:["Adjectives","Comprehension"],Science:["Plants"]},
+"Grade 4":{Maths:["Long Multiplication","Fractions"],English:["Tenses","Paragraphs"],Science:["Matter"]},
+"Grade 5":{Maths:["Decimals","Division"],English:["Comprehension","Grammar"],Science:["Electricity"]},
+"Grade 6":{Maths:["Percentages","Geometry"],English:["Writing","Comprehension"],Science:["Solar System"]},
+"Grade 7":{Maths:["Integers","Algebra intro"],English:["Essays","Grammar"],Science:["Forces"]},
+"Grade 8":{Maths:["Algebra","Geometry"],English:["Comprehension","Writing"],Science:["Cells"], "Life Orientation":["Self Esteem"]},
+"Grade 9":{Maths:["Factorisation","Graphs"],English:["Literature","Language"],Science:["Chemical Reactions"],Accounting:["Accounting Equation"]},
+"Grade 10":{Maths:["Functions","Trigonometry"],English:["Literature","Language"],Science:["Physics: Motion"],Accounting:["Double Entry","Trial Balance"],"Life Orientation":["Career Choices"]},
+"Grade 11":{Maths:["Probability","Analytical Geometry"],English:["Literature","Language"],Science:["Chemistry: Moles"],Accounting:["Financial Statements"],"Life Orientation":["Wellbeing"]},
+"Grade 12":{Maths:["Calculus","Finance"],English:["Matric Literature","Language"],Science:["Physics: Electricity"],Accounting:["Companies","Cash Flow"],"Life Orientation":["Exam Prep","Life After School"]}
+};
+let selGrade="Grade 10", selSubj="Maths", selTopic="", currentQ=0, score=0, currentQuiz=[];
+const gradesEl=document.getElementById("grades"), subjEl=document.getElementById("subjects"), topicsEl=document.getElementById("topics");
+function renderGrades(){ gradesEl.innerHTML=""; Object.keys(DATA).forEach(g=>{let b=document.createElement("button"); b.className="grade"+(g===selGrade?" active":""); b.textContent=g; b.onclick=()=>{selGrade=g; selSubj=Object.keys(DATA[g])[0]; renderAll();}; gradesEl.appendChild(b);});}
+function renderSubjects(){ subjEl.innerHTML=""; Object.keys(DATA[selGrade]||{}).forEach(s=>{let b=document.createElement("button"); b.className="subj"+(s===selSubj?" active":""); b.textContent=s; b.onclick=()=>{selSubj=s; renderAll();}; subjEl.appendChild(b);});}
+function renderTopics(){ topicsEl.innerHTML=""; let list=(DATA[selGrade]&&DATA[selGrade][selSubj])||[]; list.forEach(t=>{let b=document.createElement("button"); b.className="topic"+(t===selTopic?" active":""); b.style.margin="4px"; b.textContent=t; b.onclick=()=>{selTopic=t; loadLesson(); startQuiz(); renderTopics();}; topicsEl.appendChild(b);}); document.getElementById("topicHint").textContent=list.length? selGrade+" • "+selSubj : "No topics yet"; }
+function loadLesson(){ let txt=`<span class="badge">${selGrade} • ${selSubj} • ${selTopic}</span><h3>${selTopic}</h3><div class="step"><b>Step 1 - What is it?</b><br>Today we learn ${selTopic} in ${selSubj}. We go slow, one step at a time.</div><div class="step"><b>Step 2 - How does it work?</b><br>Think of a real example. Break the big problem into small pieces. Solve one piece, then the next.</div><div class="step"><b>Step 3 - Worked Example</b><br>Example: If you practise ${selTopic} for 10 minutes every day, in 7 days you have practised 70 minutes. 10 x 7 = 70. Small steps = big results!</div><div class="step"><b>Step 4 - Try it yourself</b><br>Now try the quiz below. If you get it wrong, read Step 2 again. Mistakes help you learn!</div><p>Tip: Press 🔊 Hear Explanation to listen.</p>`; document.getElementById("lesson").innerHTML=txt; }
+function speakLesson(){ let text=document.getElementById("lesson").innerText; let u=new SpeechSynthesisUtterance(text); u.lang="en-ZA"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function makeQuiz(){ return [{q:`What is the first step when learning ${selTopic}?`, o:["Break it into small steps","Guess quickly","Skip it"], a:0},{q:`In ${selSubj}, why do we do worked examples?`, o:["To copy only","To see how to solve step-by-step","To waste time"], a:1},{q:`If you practise 10 minutes a day for 5 days, how many minutes?`, o:["15 minutes","50 minutes","5 minutes"], a:1},{q:`What should you do if you get a question wrong?`, o:["Give up","Read the steps again and try","Close the app"], a:1},{q:`Which is the best study habit for ${selTopic}?`, o:["Practise a little every day","Cram once a month","Never practise"], a:0}]; }
+function startQuiz(){ currentQuiz=makeQuiz(); currentQ=0; score=0; showQ(); }
+function showQ(){ if(currentQ>=currentQuiz.length){ document.getElementById("quiz").innerHTML=`<h3>Done! 🎉</h3><p>You got <b>${score} / ${currentQuiz.length}</b></p>`; saveResult(); return; } let qq=currentQuiz[currentQ]; let html=`<p><b>Q${currentQ+1} / ${currentQuiz.length}</b>: ${qq.q}</p>`; qq.o.forEach((opt,i)=>{ html+=`<button class="opt" onclick="answer(${i},this)">${opt}</button>`; }); document.getElementById("quiz").innerHTML=html; }
+function answer(i,btn){ let qq=currentQuiz[currentQ]; let btns=document.querySelectorAll(".opt"); btns.forEach((b,idx)=>{ if(idx===qq.a) b.classList.add("correct"); }); if(i===qq.a){ score++; } else { btn.classList.add("wrong"); } setTimeout(()=>{ currentQ++; showQ(); },800); }
+function saveResult(){ let all=JSON.parse(localStorage.getItem("lumina_results")||"[]"); all.unshift({grade:selGrade, subject:selSubj, topic:selTopic, score:score, total:currentQuiz.length, date:new Date().toLocaleString()}); localStorage.setItem("lumina_results", JSON.stringify(all.slice(0,20))); showResults(); }
+function showResults(){ let all=JSON.parse(localStorage.getItem("lumina_results")||"[]"); if(!all.length){ document.getElementById("results").innerHTML="No results yet. Do a quiz!"; return; } document.getElementById("results").innerHTML=all.map(r=>`<p>✅ <b>${r.grade} ${r.subject} - ${r.topic}</b>: ${r.score}/${r.total} • ${r.date}</p>`).join(""); }
+function clearResults(){ localStorage.removeItem("lumina_results"); showResults(); }
+function renderAll(){ renderGrades(); renderSubjects(); renderTopics(); }
+renderAll(); showResults();
+</script>
+</body>
+</html>
