@@ -1,14 +1,71 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LuminaLearn Grade R - Joyful!</title>
-<style>*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#fffbeb;color:#111}header{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6,#22c55e);color:#fff;padding:22px 14px;text-align:center;border-radius:0 0 30px 30px}header h1{margin:0;font-size:34px}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.1);border:4px solid #fde68a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:20px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;background:#fef08a}.big{font-size:90px;text-align:center;line-height:1}.bounce{animation:bounce 1s infinite;display:inline-block}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}50%{transform:translateY(-20px) rotate(6deg) scale(1.15)}}.clapAnim{font-size:110px;text-align:center;animation:clap 0.4s infinite}@keyframes clap{0%,100%{transform:scale(1)}50%{transform:scale(1.3) rotate(10deg)}}.shapeBig{font-size:120px;text-align:center;animation:bounce 1.2s infinite}.step{background:#f0fdf4;border-left:8px solid #22c55e;padding:14px;border-radius:14px;margin:10px 0;font-size:19px;line-height:1.5;font-weight:600}.voice{width:100%;padding:18px;border:0;border-radius:18px;background:#111;color:#fff;font-size:19px;font-weight:900;cursor:pointer}.voice2{width:100%;padding:16px;border:0;border-radius:18px;background:#ec4899;color:#fff;font-size:18px;font-weight:900;margin-top:10px}.quizopt{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:3px solid #e2e8f0;background:#fff;border-radius:16px;font-size:20px;font-weight:800;cursor:pointer}.back{background:#111;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900}.progress{height:16px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ec4899);transition:.4s}.stars{font-size:40px;text-align:center;animation:bounce .7s infinite}</style></head>
-<body><header><h1>🌈 LuminaLearn 🌈</h1><p>Grade R • Lets Play and Learn! 🎵👏</p></header><div class="wrap" id="app"><div class="card"><p>Loading fun...</p></div></div>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuminaLearn Grade R</title>
+<style>
+body{margin:0;background:#fffbeb;font-family:system-ui,sans-serif}
+header{background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6,#22c55e);color:#fff;padding:22px 14px;text-align:center;border-radius:0 0 30px 30px}
+header h1{margin:0;font-size:34px}
+.wrap{max-width:720px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.1);border:4px solid #fde68a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:20px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;background:#fef08a}
+.big{font-size:90px;text-align:center}
+.bounce{animation:bounce 1s infinite;display:inline-block}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px) scale(1.1)}}
+.clapAnim{font-size:100px;text-align:center;animation:bounce .4s infinite}
+.step{background:#f0fdf4;border-left:8px solid #22c55e;padding:14px;border-radius:14px;margin:10px 0;font-size:19px;font-weight:600}
+.voice{width:100%;padding:18px;border:0;border-radius:18px;background:#111;color:#fff;font-size:19px;font-weight:900;cursor:pointer}
+.voice2{width:100%;padding:14px;border:0;border-radius:18px;background:#ec4899;color:#fff;font-size:18px;font-weight:900;margin-top:10px}
+.quizopt{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:3px solid #e2e8f0;background:#fff;border-radius:16px;font-size:20px;font-weight:800;cursor:pointer}
+.back{background:#111;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900}
+.progress{height:16px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.progress div{height:100%;background:#22c55e}
+</style>
+</head>
+<body>
+<header><h1>🌈 LuminaLearn 🌈</h1><p>Grade R - Lets Play and Learn!</p></header>
+<div class="wrap" id="app"></div>
 <script>
-let audioCtx=null;
-function clapSound(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){setTimeout(function(){let t=audioCtx.currentTime;for(let j=0;j<5;j++){let src=audioCtx.createBufferSource();let buf=audioCtx.createBuffer(1,audioCtx.sampleRate*0.08,audioCtx.sampleRate);let d=buf.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/d.length,2);src.buffer=buf;let g=audioCtx.createGain();g.gain.value=0.6;src.connect(g);g.connect(audioCtx.destination);src.start(t+j*0.03);}},i*350);}}catch(e){}}
-function animalSound(animal){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);if(animal==="lion"){o.frequency.setValueAtTime(120,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(60,audioCtx.currentTime+0.8);o.type="sawtooth";}if(animal==="cow"){o.frequency.setValueAtTime(180,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(90,audioCtx.currentTime+1);o.type="sine";}if(animal==="cat"){o.frequency.setValueAtTime(800,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(1200,audioCtx.currentTime+0.4);o.type="sine";}if(animal==="dog"){o.frequency.setValueAtTime(300,audioCtx.currentTime);o.type="square";}g.gain.setValueAtTime(0.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.8);o.start();o.stop(audioCtx.currentTime+0.9);}catch(e){}}
-function playSong(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let notes=[523,659,784,659,784,880,784,659];notes.forEach(function(f,i){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type="triangle";g.gain.value=0.25;o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*0.28);o.stop(audioCtx.currentTime+i*0.28+0.25);});}catch(e){}}
-function speak(text){try{window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=1.05;u.pitch=1.45;u.volume=1;u.lang="en-ZA";window.speechSynthesis.speak(u);}catch(e){}}
-var DATA={"Grade R":{"Maths":[
-{t:"Counting 1 to 10",emoji:"🔢",steps:["Step 1: Count fingers! 1-2-3-4-5!","Step 2: Now 6-7-8-9-10!","Step 3: Count apples: 3 apples!"],quiz:[{q:"What comes after 4?",o:["3","5","7"],a:1},{q:"3 apples - How many?",o:["2","3","5"],a:1},{q:"What comes after 7?",o:["8","6","9"],a:0},{q:"1,2,3, what is next?",o:["5","4","6"],a:1},{q:"Fingers on one hand?",o:["4","5","6"],a:1},{q:"What comes before 10?",o:["8","9","11"],a:1},{q:"2 stars - How many?",o:["1","2","3"],a:1},{q:"First number?",o:["1","0","2"],a:0},{q:"1,2, missing, 4 - What is missing?",o:["5","3","6"],a:1},{q:"What comes after 9?",o:["8","10","11"],a:1}]},
-{t:"BIG Shapes!",emoji:"🔺",steps:["Step 1: CIRCLE is round like a ball!","Step 2: SQUARE has 4 equal sides!","Step 3: TRIANGLE has 3 sides!"],quiz:[{q:"How many sides does Triangle have?",o:["2","3","4"],a:1},{q:"Circle is?",o:["Round","Square","Long"],a:0},{q:"Square has how many sides?",o:["3","4","5"],a:1},{q:"Triangle emoji is?",o:["Triangle","Circle","Square"],a:0},{q:"Red circle is?",o:["Circle","Square","Triangle"],a:0},{q:"Ball is what shape?",o:["Circle","Triangle","Square"],a:0},{q:"Door is what shape?",o:["Circle","Rectangle","Triangle"],a:1},{q:"Triangle has?",o:["3 sides","4 sides","5 sides"],a:0},{q:"Which is round?",o:["Circle","Square","Triangle"],a:0},{q:"Which has 4 sides?",o:["Triangle","Square","Circle"],a:1}]},
-{t:"Animals and Sounds!",emoji:"🦁
+var AC=null;
+function clapSound(){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    for(var i=0;i<3;i++){
+      (function(n){
+        setTimeout(function(){
+          for(var j=0;j<4;j++){
+            var src=AC.createBufferSource();
+            var buf=AC.createBuffer(1,AC.sampleRate*0.08,AC.sampleRate);
+            var d=buf.getChannelData(0);
+            for(var k=0;k<d.length;k++){d[k]=(Math.random()*2-1)*(1-k/d.length);}
+            src.buffer=buf;
+            var g=AC.createGain(); g.gain.value=0.5;
+            src.connect(g); g.connect(AC.destination); src.start();
+          }
+        }, n*350);
+      })(i);
+    }
+  }catch(e){}
+}
+function playSong(){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var notes=[523,659,784,659,784,880,784,659];
+    for(var i=0;i<notes.length;i++){
+      (function(f,n){
+        setTimeout(function(){
+          var o=AC.createOscillator(); var g=AC.createGain();
+          o.frequency.value=f; o.type="triangle"; g.gain.value=0.25;
+          o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+0.25);
+        }, n*280);
+      })(notes[i],i);
+    }
+  }catch(e){}
+}
+function animalSound(kind){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var o
