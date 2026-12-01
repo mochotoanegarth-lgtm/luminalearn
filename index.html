@@ -168,5 +168,133 @@ function result(){
 function parent(){let u=current();if(!u){go("login");return}let a=db();app.innerHTML='<div class="row"><div><div class="eyebrow" style="color:#4e75b2">FAMILY SPACE</div><h2>Parent / guardian area</h2><p class="muted">Review learner activity saved in this browser.</p></div><button class="btn ghost" onclick="go(\'dashboard\')">← Dashboard</button></div><div class="grid two"><div class="card"><span class="tag purple">GUARDIAN</span><h3>'+esc(u.parent)+'</h3><p class="muted small">Family profile created '+new Date(u.created).toLocaleDateString()+'</p></div><div class="card"><span class="tag green">LEARNER</span><h3>'+esc(u.first+' '+u.last)+'</h3><p class="muted small">'+grades[u.grade]+' · '+esc(u.school||"School not added")+'</p></div></div><section class="section card"><h3>Progress overview</h3><div class="grid three"><div><div class="stat">'+u.progress.length+'</div><div class="muted small">Lessons completed</div></div><div><div class="stat">'+(u.progress.length?Math.round(u.progress.reduce((s,x)=>s+x.score/x.total*100,0)/u.progress.length):0)+'%</div><div class="muted small">Average result</div></div><div><div class="stat">'+u.progress.filter(x=>x.score>=4).length+'</div><div class="muted small">Strong results (4/5+)</div></div></div></section><section class="section card"><h3>Recent activity</h3>'+(u.progress.length?u.progress.slice().reverse().map(x=>'<div class="row" style="border-top:1px solid var(--line);padding:11px 0"><div><b>'+esc(x.topic)+'</b><div class="muted small">'+esc(x.subject)+' · '+new Date(x.date).toLocaleDateString()+'</div></div><span class="tag '+(x.score>=4?"green":"gold")+'">'+x.score+'/'+x.total+'</span></div>').join(""):'<div class="empty">No completed quizzes yet.</div>')+'</section><section class="section notice"><b>Privacy limitation:</b> This is a local demonstration. There is no verified parent login, child consent workflow, server-side storage or access control yet. Anyone using this browser profile may be able to view locally stored learner information. Use sample names only while testing.</section>'}
 function report(){parent()}
 function render(){headerNav();if(S.page==="home")home();else if(S.page==="register")register();else if(S.page==="login")login();else if(S.page==="dashboard")dashboard();else if(S.page==="grade")gradePage();else if(S.page==="topics")topicsPage();else if(S.page==="lesson")lesson();else if(S.page==="quiz")quiz();else if(S.page==="result")result();else if(S.page==="parent"||S.page==="report")parent()}
+
+/* LUMIN A LEARN CONTENT EXPANSION — grade-aware lesson and quiz layer */
+const llTopicSets={
+"Mathematics":["Number sense and operations","Patterns and algebra","Space, shape and geometry","Measurement and data"],
+"Mathematical Literacy":["Personal finance and budgets","Measurement in everyday life","Maps, plans and scale","Interpreting data"],
+"English Home Language":["Listening and speaking","Reading comprehension and inference","Writing and text structure","Grammar and language use"],
+"Home Language":["Oral communication","Reading and meaning","Writing and text types","Language structures"],
+"English":["Reading comprehension","Vocabulary and meaning","Grammar and punctuation","Writing clearly"],
+"First Additional Language":["Everyday communication","Reading for meaning","Vocabulary and grammar","Writing short texts"],
+"Life Skills":["Personal identity and well-being","Healthy habits and safety","Creative arts and expression","Movement and physical activity"],
+"Natural Sciences and Technology":["Living things and habitats","Materials and their properties","Energy, forces and movement","Earth, space and designed structures"],
+"Natural Sciences":["Living systems and ecosystems","Matter and material properties","Energy and interactions","Earth and the universe"],
+"Social Sciences":["People, places and environments","Historical sources and timelines","Maps and spatial patterns","Communities and change"],
+"Technology":["Structures and stability","Materials and processing","Systems and control","Investigate, design and communicate"],
+"Economic and Management Sciences":["Needs, wants and the economy","Money, income and budgeting","Entrepreneurship and trade","Production and resources"],
+"Creative Arts":["Visual art elements","Music, rhythm and sound","Drama, movement and dance","Create, reflect and present"],
+"Life Orientation":["Personal growth and identity","Health, relationships and safety","Study skills and career choices","Citizenship and physical well-being"],
+"Life Sciences":["Cells, tissues and organisation","Life processes and systems","Biodiversity and ecosystems","Evolution and environmental change"],
+"Physical Sciences":["Motion, forces and energy","Waves, sound and light","Electricity and magnetism","Matter and chemical change"],
+"Geography":["Climate, weather and water","Landforms and geomorphology","Population and development","Resources, sustainability and mapwork"],
+"History":["Historical evidence and chronology","Colonialism and resistance","Apartheid and the road to democracy","Independence and the modern world"],
+"Accounting":["Accounting concepts and source documents","Recording and processing transactions","Financial statements and analysis","Budgets and internal control"],
+"Business Studies":["Business environments","Entrepreneurship and business ventures","Business roles and ethics","Business operations and management"],
+"Economics":["Markets, demand and supply","Economic growth and indicators","Economic sectors and trade","Development and contemporary issues"]
+};
+function llTopicsFor(subject){return (llTopicSets[subject]||topics[subject]||["Key concepts and vocabulary","Skills and methods","Applications in daily life","Review and problem solving"]).slice(0,4)}
+function llGradeBand(g){return g===0?"early":g<=3?"foundation":g<=6?"intermediate":g<=9?"senior":"further"}
+function llDifficulty(g){return g<=3?1:g<=6?2:g<=9?3:4}
+function llHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function llMathQuestions(g,topic){
+ const level=llDifficulty(g),seed=llHash(g+"|"+topic),base=[5,12,35,125,240][level]+seed%9;
+ const a=base+(seed%13),b=[2,7,16,28,47][level]+(seed%7),c=[3,4,6,8,12][level];
+ const add=a+b,sub=Math.max(a,b)-Math.min(a,b),mul=(Math.min(a,18)*Math.min(b,12)),div=c*([3,6,9,12,15][level]);
+ const make=(prompt,answer,wrong,explain)=>({prompt,answer:String(answer),wrong:wrong.map(String),explain});
+ const pool=[
+ make("Calculate "+a+" + "+b+".",add,[add+2,add-3,add+10],"Align place values, add from the units column and regroup when a column reaches ten. The total is "+add+"."),
+ make("Calculate "+Math.max(a,b)+" − "+Math.min(a,b)+".",sub,[sub+1,sub-2,sub+5],"Subtract the smaller value from the larger, regroup where needed, and check by addition. The answer is "+sub+"."),
+ make("Calculate "+Math.min(a,18)+" × "+Math.min(b,12)+".",mul,[mul+2,mul-4,mul+10],"Multiply using place value or equal groups. The product is "+mul+"."),
+ make("Calculate "+div+" ÷ "+c+".",div/c,[div/c+1,div/c-2,div/c+3],"Ask how many groups of "+c+" make "+div+". Since "+c+" × "+(div/c)+" = "+div+", the quotient is "+(div/c)+"."),
+ make("A learner has "+(a+b)+" items and shares them equally between "+c+" groups. How many in each group?",Math.floor((a+b)/c),[Math.floor((a+b)/c)+1,Math.floor((a+b)/c)+2,Math.max(1,Math.floor((a+b)/c)-1)],"Divide the total equally: "+(a+b)+" ÷ "+c+" = "+Math.floor((a+b)/c)+" remainder "+((a+b)%c)+".")
+ ];
+ const typed=[
+ make("Write the sum of "+(a+2)+" and "+(b+3)+".",(a+2)+(b+3),[], "Add the two quantities: "+(a+2)+" + "+(b+3)+" = "+((a+2)+(b+3))+"."),
+ make("Find the difference between "+(a+15)+" and "+(b+2)+".",Math.abs((a+15)-(b+2)),[],"Subtract the smaller number from the larger: "+Math.abs((a+15)-(b+2))+"."),
+ make("What is "+(Math.min(a,20)+1)+" multiplied by "+(Math.min(b,10)+1)+"?",(Math.min(a,20)+1)*(Math.min(b,10)+1),[],"Multiply the factors: "+(Math.min(a,20)+1)+" × "+(Math.min(b,10)+1)+" = "+((Math.min(a,20)+1)*(Math.min(b,10)+1))+"."),
+ make("A total of "+(c*([4,5,7,9,11][level]))+" is shared into "+c+" equal groups. How many are in each group?",[4,5,7,9,11][level],[],"Divide the total by the number of groups. The quotient is "+[4,5,7,9,11][level]+"."),
+ make("Round "+(a+0.6)+" to the nearest whole number.",Math.round(a+0.6),[],"The decimal part is 0.6, which is at least 0.5, so round up to "+Math.round(a+0.6)+".")
+ ];
+ return {mcq:pool,typed};
+}
+const llFacts={
+"English Home Language":[["A main idea tells what a text is mostly about.","A supporting detail gives evidence for the main idea.","An inference is a conclusion drawn from clues.","A summary keeps the most important points.","A simile compares things using like or as."],["main idea","supporting detail","inference","summary","simile"]],
+"Home Language":[["A main idea tells what a text is mostly about.","A supporting detail gives evidence for an idea.","An inference uses clues to reach a conclusion.","A summary records the central points.","A simile compares using like or as."],["main idea","supporting detail","inference","summary","simile"]],
+"English":[["A noun names a person, place, thing or idea.","A verb expresses an action or state.","An adjective describes a noun.","A full sentence expresses a complete thought.","A question mark ends a direct question."],["noun","verb","adjective","complete thought","question mark"]],
+"First Additional Language":[["A greeting is used to welcome or acknowledge someone.","A verb expresses an action or state.","An adjective describes a noun.","A question asks for information.","A paragraph groups related sentences."],["greeting","verb","adjective","question","paragraph"]],
+"Life Skills":[["A balanced diet includes a variety of food groups.","Regular movement supports physical health.","Feelings can be named and communicated respectfully.","Road signs help people travel safely.","Creative work can communicate ideas and feelings."],["balanced diet","movement","feelings","road signs","creative work"]],
+"Natural Sciences and Technology":[["Plants use sunlight during photosynthesis.","Roots absorb water and minerals from soil.","A solid has a fixed shape and volume.","A force can change an object's motion.","The Earth rotates once approximately every 24 hours."],["photosynthesis","roots","solid","force","rotation"]],
+"Natural Sciences":[["Plants use sunlight during photosynthesis.","Roots absorb water and minerals from soil.","A solid has a fixed shape and volume.","A force can change an object's motion.","The Earth rotates once approximately every 24 hours."],["photosynthesis","roots","solid","force","rotation"]],
+"Social Sciences":[["A primary source comes from the time being studied.","A timeline places events in chronological order.","A map key explains symbols on a map.","A compass rose shows directions.","A settlement is a place where people live."],["primary source","chronological order","map key","compass rose","settlement"]],
+"Technology":[["A structure is designed to support or contain a load.","A prototype is an early model used for testing.","A system contains connected parts that work together.","A design brief explains the problem and requirements.","Evaluation checks how well a solution meets the brief."],["structure","prototype","system","design brief","evaluation"]],
+"Economic and Management Sciences":[["A need is something essential for living.","A want is something people would like to have.","A budget plans income and expenditure.","An entrepreneur identifies an opportunity and organises resources.","Profit is income minus expenses."],["need","want","budget","entrepreneur","profit"]],
+"Creative Arts":[["Line, shape, colour, texture and form are visual art elements.","Rhythm is a pattern of beats or sounds.","A warm-up prepares the body or voice for performance.","A composition is an artwork or arranged piece of music.","Reflection helps an artist evaluate creative choices."],["visual elements","rhythm","warm-up","composition","reflection"]],
+"Life Orientation":[["Self-awareness means recognising your own feelings and strengths.","A healthy boundary communicates what is acceptable to you.","A reliable source provides trustworthy information.","A goal should be clear and achievable.","Regular physical activity supports well-being."],["self-awareness","boundary","reliable source","goal","physical activity"]],
+"Life Sciences":[["The cell is the basic structural and functional unit of life.","Mitochondria release usable energy during cellular respiration.","Photosynthesis converts light energy into chemical energy.","A food web links several food chains.","Natural selection changes the frequency of inherited traits over generations."],["cell","mitochondria","photosynthesis","food web","natural selection"]],
+"Physical Sciences":[["Speed is distance divided by time.","A resultant force can change an object's velocity.","Frequency is the number of wave cycles per second.","Current is the rate of flow of electric charge.","A chemical reaction forms new substances."],["speed","resultant force","frequency","current","chemical reaction"]],
+"Geography":[["Weather describes short-term atmospheric conditions.","Climate describes long-term patterns of weather.","Erosion moves weathered material from one place to another.","Population density is people per unit area.","A map scale relates map distance to real distance."],["weather","climate","erosion","population density","map scale"]],
+"History":[["A primary source was created during the period being studied.","Chronology arranges events in time order.","Apartheid was a system of legally enforced racial segregation in South Africa.","The 1994 election marked South Africa's first democratic national election.","Historical interpretation uses evidence to explain the past."],["primary source","chronology","apartheid","1994 election","historical interpretation"]],
+"Accounting":[["Assets are resources controlled by a business.","Liabilities are amounts owed by a business.","Equity is the owner's residual interest in assets after liabilities.","The accounting equation is Assets = Equity + Liabilities.","A source document provides evidence of a transaction."],["assets","liabilities","equity","Assets = Equity + Liabilities","source document"]],
+"Business Studies":[["A stakeholder is affected by or can affect a business.","An entrepreneur starts or organises a business venture.","Ethics concerns principles of right and fair conduct.","Marketing identifies and satisfies customer needs.","Operations turn inputs into goods or services."],["stakeholder","entrepreneur","ethics","marketing","operations"]],
+"Economics":[["Demand is the quantity consumers are willing and able to buy.","Supply is the quantity producers are willing and able to sell.","A market brings buyers and sellers together.","Inflation is a sustained increase in the general price level.","Opportunity cost is the next-best alternative forgone."],["demand","supply","market","inflation","opportunity cost"]],
+"Mathematical Literacy":[["A budget compares expected income and expenses.","A percentage is a number out of one hundred.","Scale relates a drawing or map to actual size.","A mean is the sum of values divided by their count.","A probability ranges from 0 to 1."],["budget","percentage","scale","mean","probability"]]
+};
+function llSubjectQuestions(g,subject,topic){
+ if(subject==="Mathematics")return llMathQuestions(g,topic);
+ const fact=llFacts[subject]||llFacts["Life Orientation"],statements=fact[0],answers=fact[1],seed=llHash(g+"|"+subject+"|"+topic);
+ const mcq=[],typed=[];
+ for(let i=0;i<5;i++){let ix=(i+seed%5)%5,ans=answers[ix],wrong=answers.filter((x,j)=>j!==ix).slice(0,3);mcq.push({prompt:"In "+topic.toLowerCase()+", which term matches this idea: "+statements[ix],answer:ans,wrong,explain:statements[ix]})}
+ for(let i=0;i<5;i++){let ix=(i*3+seed%5)%5,ans=answers[ix];typed.push({prompt:"Type the key term described: "+statements[ix],answer:ans,aliases:ans==="Assets = Equity + Liabilities"?["assets equals equity plus liabilities","assets equity liabilities"]:[],explain:statements[ix]})}
+ return {mcq,typed};
+}
+function llLesson(g,subject,topic){
+ const band=llGradeBand(g),facts=llFacts[subject]||llFacts["Life Orientation"],qs=llSubjectQuestions(g,subject,topic);
+ let base=content[topic],intro=base?.intro||("In "+topic.toLowerCase()+", "+facts[0][llHash(topic)%5].toLowerCase()+" This lesson builds understanding through clear steps and practical examples for "+grades[g]+".");
+ let steps=base?.steps||[
+ "Connect the topic to something you already know and identify its key vocabulary.",
+ "Study the main idea: "+facts[0][llHash(topic)%5],
+ "Apply the idea to a familiar example, then explain why the method or evidence makes sense.",
+ "Check your understanding by giving a reason, using evidence or showing each calculation step."
+ ];
+ let examples=base?.examples||[
+ ["Guided example","Consider this statement: "+facts[0][llHash(topic)%5],"The key idea is "+facts[1][llHash(topic)%5]+". Explain the clue or evidence that supports this conclusion."],
+ ["Apply your learning","Use the same idea in a new situation connected to "+topic.toLowerCase()+".","Identify the relevant information, apply the concept and check that your conclusion follows from the evidence."]
+ ];
+ return {intro,steps:steps.slice(0,4),examples:examples.slice(0,2),quiz:qs};
+}
+function lessonData(){return llLesson(S.grade,S.subject,S.topic)}
+function topicsPage(){let list=llTopicsFor(S.subject);app.innerHTML='<div class="row"><div><span class="tag">'+grades[S.grade]+'</span><h2 style="margin:8px 0">'+esc(S.subject)+'</h2></div><button class="btn ghost" onclick="go(\'dashboard\')">← Subjects</button></div><div class="tabs">'+[1,2,3,4].map(n=>'<button class="tab '+(n===S.term?"active":"")+'" onclick="setTerm('+n+')">Term '+n+'</button>').join("")+'</div><div class="grid two">'+list.map((t,i)=>'<button class="topic" onclick="openLesson(\''+esc(t)+'\')"><div class="row"><span class="tag">TOPIC '+(i+1)+'</span><span class="muted small">Term '+(((i+S.term-1)%4)+1)+'</span></div><strong style="margin-top:10px">'+esc(t)+'</strong><span class="muted small">4 lesson steps · 2 worked examples · 10-question quiz</span></button>').join("")+'</div><p class="muted small" style="margin-top:14px">Learning content is a structured draft and should be reviewed against the relevant CAPS subject documents and annual teaching plans.</p>'}
+let llQuizStartedAt=0,llElapsed=0;
+function startQuiz(){S.q=0;S.score=0;S.answers=[];S.quizStarted=true;S.answerPending=false;llQuizStartedAt=Date.now();llElapsed=0;go("quiz")}
+function llQuizItems(){let q=lessonData().quiz;return q.mcq.map((x,i)=>({kind:"mcq",...x,id:"m"+i})).concat(q.typed.map((x,i)=>({kind:"type",...x,id:"t"+i})))}
+function quiz(){
+ const qs=llQuizItems();if(S.q>=qs.length){finishQuiz();return}const q=qs[S.q],elapsed=Math.floor((Date.now()-llQuizStartedAt)/1000);
+ let prompt=q.kind==="mcq"?'<div class="answer-options">'+[q.answer,...q.wrong].sort((a,b)=>((llHash(q.id+S.topic+a)%13)-(llHash(q.id+S.topic+b)%13))).map(x=>'<button type="button" class="option" data-choice="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div>':'<form id="answerForm"><input id="typedAnswer" class="answer-input" autocomplete="off" placeholder="Type your answer here…" aria-label="Your answer" required><p class="answer-help">Type the key word, number or short answer.</p><button class="btn blue" type="submit">Check my answer</button></form>';
+ app.innerHTML='<div class="row"><button class="btn ghost" onclick="backToLesson()">← Lesson</button><span class="tag">QUESTION '+(S.q+1)+' OF 10</span><span class="tag purple">⏱ '+Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,"0")+'</span></div><section class="section card"><div class="bar"><span style="width:'+(S.q/10*100)+'%"></span></div><p class="muted small" style="margin-top:16px">'+(q.kind==="mcq"?"🖱️ Choose the best answer.":"✍️ TYPE YOUR ANSWER")+'</p><h2>'+esc(q.prompt)+'</h2>'+prompt+'<div id="feed"></div></section>';
+ if(q.kind==="mcq")document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>answer(b.dataset.choice)));
+ else $("#answerForm").onsubmit=e=>{e.preventDefault();answer($("#typedAnswer").value)};
+}
+function answer(raw){
+ const qs=llQuizItems(),q=qs[S.q];if(!q||S.answerPending)return;
+ const typed=String(raw??"").trim().toLowerCase().replace(/\s+/g," "),accepted=[q.answer,...(q.aliases||[])].map(x=>String(x).trim().toLowerCase().replace(/\s+/g," "));
+ const ok=accepted.includes(typed);S.answers.push({answer:String(raw),correct:ok});const feed=$("#feed");
+ if(ok){S.score++;S.answerPending=true;correctSound();feed.innerHTML='<div class="answer-feedback good"><b>🎉 Correct — well done!</b><p>'+esc(q.explain)+'</p><div aria-hidden="true">👏✨🎉</div><p>Next question coming up…</p></div>';document.querySelectorAll(".option,#typedAnswer,#answerForm button").forEach(x=>x.disabled=true);window.setTimeout(()=>{S.q++;S.answerPending=false;if(S.q>=qs.length)finishQuiz();else render()},1300)}
+ else{wrongSound();feed.innerHTML='<div class="answer-feedback bad"><b>🌱 Not quite. Let’s work it out together.</b><p>'+esc(q.explain)+'</p><p><b>Expected answer:</b> '+esc(q.answer)+'</p><button class="btn blue" type="button" onclick="retryQuestion()">Try this question again</button></div>';document.querySelectorAll(".option,#typedAnswer,#answerForm button").forEach(x=>x.disabled=true)}
+}
+function retryQuestion(){const feed=$("#feed");if(feed)feed.innerHTML="";S.answers.pop();S.answerPending=false;render()}
+function finishQuiz(){
+ const total=llQuizItems().length,u=current(),seconds=llQuizStartedAt?Math.max(0,Math.round((Date.now()-llQuizStartedAt)/1000)):llElapsed;
+ if(u){u.progress.push({topic:S.topic,subject:S.subject,grade:S.grade,term:S.term,score:S.score,total:total,seconds:seconds,date:new Date().toISOString()});save()}
+ llElapsed=seconds;S.page="result";render();
+}
+function result(){
+ const total=10,seconds=llElapsed,mins=Math.floor(seconds/60),secs=seconds%60;
+ app.innerHTML='<section class="card" style="max-width:680px;margin:35px auto;text-align:center"><div style="font-size:70px">🏆</div><span class="tag green">PRACTICE COMPLETE</span><h2>YOU DID IT! You got '+S.score+' / '+total+'!</h2><p class="muted">Time taken: '+mins+' min '+secs+' sec</p><p class="muted">'+(S.score===total?"Excellent work! You answered every question correctly.":S.score>=6?"Great effort! Keep practising and growing.":"Every attempt helps you grow. Review the lesson and try again.")+'</p><div class="progress" style="margin:18px 0"><span style="width:'+S.score/total*100+'%"></span></div><button class="btn blue block" onclick="chooseAnotherTopic()">Choose Another Topic</button><button class="btn soft block" onclick="seeAllGrades()">See All Grades</button><button class="btn ghost block" onclick="backToLesson()">Review this lesson</button></section>';
+}
+function startWalkthrough(){walkIndex=0;showWalkthrough()}
+function replayWalkthrough(){walkIndex=0;showWalkthrough()}
+function showWalkthrough(){let d=lessonData(),i=Math.max(0,walkIndex),icons=["🧠","🔍","🧩","🚀"];$("#stageVisual").textContent=icons[i%icons.length];$("#stageTitle").textContent="Step "+(i+1)+" of "+d.steps.length;$("#stageText").textContent=d.steps[i];$("#stageProgress").style.width=((i+1)/d.steps.length*100)+"%";$("#stageVisual").style.animation="none";void $("#stageVisual").offsetWidth;$("#stageVisual").style.animation="bob 1.4s ease-in-out infinite alternate"}
+
 render();
 </script></body></html>
