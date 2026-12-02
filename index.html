@@ -18,7 +18,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180d
 @keyframes twinkle{0%{opacity:0.3;transform:scale(0.8)}100%{opacity:1;transform:scale(1.2)}}
 .sun{position:absolute;width:70px;height:70px;background:radial-gradient(circle,#FFD93D,#FF9F43);border-radius:50%;top:40px;right:30px;box-shadow:0 0 40px #FFD93D;animation:bounceSun 3s ease-in-out infinite}
 @keyframes bounceSun{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.btn{display:block;width:100%;padding:16px 20px;margin:10px 0;border:none;border-radius:22px;font-size:20px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,0.2);transition:transform 0.1s,box-shadow 0.1s;position:relative;overflow:hidden}
+.btn{display:block;width:100%;padding:16px 20px;margin:10px 0;border:none;border-radius:22px;font-size:20px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,0.2);transition:transform 0.1s,box-shadow 0.1s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,0.2)}
 .btn-yellow{background:linear-gradient(135deg,#FFD93D,#FF9F43);color:#1a1a2e}
 .btn-pink{background:linear-gradient(135deg,#FF6B9D,#FF8E9E);color:#fff}
@@ -27,8 +27,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180d
 .btn-green{background:linear-gradient(135deg,#6BCB77,#4CAF50);color:#fff}
 .btn-orange{background:linear-gradient(135deg,#FF9F43,#FF6B35);color:#fff}
 .btn-red{background:linear-gradient(135deg,#FF6B6B,#EE5A5A);color:#fff}
-.card{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border-radius:24px;padding:20px;margin:14px 0;border:2px solid rgba(255,255,255,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.2)}
-.toy{background:linear-gradient(145deg,rgba(255,255,255,0.18),rgba(255,255,255,0.08));border-radius:28px;padding:22px;margin:12px 0;border:3px solid rgba(255,255,255,0.25);box-shadow:0 10px 0 rgba(0,0,0,0.15),inset 0 2px 0 rgba(255,255,255,0.3)}
+.card{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border-radius:24px;padding:20px;margin:14px 0;border:2px solid rgba(255,255,255,0.2)}
+.toy{background:linear-gradient(145deg,rgba(255,255,255,0.18),rgba(255,255,255,0.08));border-radius:28px;padding:22px;margin:12px 0;border:3px solid rgba(255,255,255,0.25)}
 h1,h2,h3{text-align:center;margin:10px 0;text-shadow:0 2px 8px rgba(0,0,0,0.3)}
 h1{font-size:32px;color:#FFD93D}
 h2{font-size:26px;color:#4ECDC4}
@@ -39,61 +39,52 @@ h3{font-size:22px;color:#FF6B9D}
 @keyframes bounceMascot{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
 .input{width:100%;padding:16px;border-radius:18px;border:3px solid #A78BFA;font-size:20px;margin:8px 0;background:rgba(255,255,255,0.95);color:#1a1a2e;text-align:center}
 .grade-grid,.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.grade-btn,.topic-btn{padding:18px 10px;border-radius:20px;font-size:18px;font-weight:700;border:none;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,0.2);color:#1a1a2e}
+.grade-btn,.topic-btn{padding:18px 10px;border-radius:20px;font-size:17px;font-weight:700;border:none;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,0.2);color:#1a1a2e}
 .grade-btn:nth-child(odd){background:linear-gradient(135deg,#FFD93D,#FF9F43)}
 .grade-btn:nth-child(even){background:linear-gradient(135deg,#4ECDC4,#44A08D)}
-.topic-btn{background:linear-gradient(135deg,#A78BFA,#8B5CF6);color:#fff;font-size:17px}
+.topic-btn{background:linear-gradient(135deg,#A78BFA,#8B5CF6);color:#fff}
 .progress-bar{height:18px;background:rgba(255,255,255,0.2);border-radius:10px;overflow:hidden;margin:10px 0}
 .progress-fill{height:100%;background:linear-gradient(90deg,#6BCB77,#4ECDC4);border-radius:10px;transition:width 0.4s}
 .quiz-opt{display:block;width:100%;padding:16px;margin:10px 0;border-radius:18px;border:3px solid transparent;background:rgba(255,255,255,0.15);color:#fff;font-size:19px;text-align:left;cursor:pointer}
-.quiz-opt:hover{border-color:#FFD93D;background:rgba(255,217,61,0.2)}
+.quiz-opt:hover{border-color:#FFD93D}
 .quiz-opt.correct{border-color:#6BCB77;background:rgba(107,203,119,0.3)}
 .quiz-opt.wrong{border-color:#FF6B6B;background:rgba(255,107,107,0.3)}
 .type-box{width:100%;padding:16px;border-radius:18px;border:3px solid #4ECDC4;font-size:22px;text-align:center;margin:12px 0;background:#fff;color:#1a1a2e}
 .step-box{background:rgba(78,205,196,0.15);border-left:6px solid #4ECDC4;padding:14px;margin:12px 0;border-radius:0 16px 16px 0}
 .example-box{background:rgba(255,217,61,0.15);border-left:6px solid #FFD93D;padding:14px;margin:12px 0;border-radius:0 16px 16px 0}
-.expl-box{background:rgba(167,139,250,0.2);border-left:6px solid #A78BFA;padding:14px;margin:12px 0;border-radius:0 16px 16px 0}
 .canvas-wrap{background:#0f172a;border-radius:20px;padding:12px;margin:14px 0;border:3px solid #4ECDC4}
 canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
 .nav-bar{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
 .nav-bar .btn{flex:1;min-width:120px;padding:12px;font-size:17px}
-.stars{font-size:28px;text-align:center;margin:8px 0}
-.confetti{position:fixed;width:12px;height:12px;border-radius:2px;z-index:100;pointer-events:none}
-.loading{text-align:center;padding:40px;font-size:22px;color:#FFD93D}
+.speech-bubble{background:#fff;color:#1a1a2e;padding:14px 18px;border-radius:20px;margin:12px auto;max-width:90%;position:relative;font-size:18px}
+.speech-bubble:after{content:'';position:absolute;bottom:-12px;left:30px;border:12px solid transparent;border-top-color:#fff}
+.red-box{background:rgba(255,107,107,0.25);border:2px solid #FF6B6B;border-radius:16px;padding:14px;margin:10px 0}
+.green-box{background:rgba(107,203,119,0.25);border:2px solid #6BCB77;border-radius:16px;padding:14px;margin:10px 0}
 .report-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
 .report-table th,.report-table td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,0.2);text-align:left}
 .report-table th{color:#FFD93D}
-.red-box{background:rgba(255,107,107,0.25);border:2px solid #FF6B6B;border-radius:16px;padding:14px;margin:10px 0}
-.green-box{background:rgba(107,203,119,0.25);border:2px solid #6BCB77;border-radius:16px;padding:14px;margin:10px 0}
-.speech-bubble{background:#fff;color:#1a1a2e;padding:14px 18px;border-radius:20px;margin:12px auto;max-width:90%;position:relative;font-size:18px;box-shadow:0 4px 0 #A78BFA}
-.speech-bubble:after{content:'';position:absolute;bottom:-12px;left:30px;border:12px solid transparent;border-top-color:#fff}
-.footer{text-align:center;padding:20px;font-size:14px;opacity:0.7;margin-top:30px}
-.badge{display:inline-block;background:#FFD93D;color:#1a1a2e;padding:4px 12px;border-radius:20px;font-size:14px;font-weight:700;margin:0 4px}
-#soundBtn{position:fixed;top:12px;right:12px;z-index:50;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#FF6B9D,#A78BFA);color:#fff;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,0.3);cursor:pointer}
+#soundBtn{position:fixed;top:12px;right:12px;z-index:50;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#FF6B9D,#A78BFA);color:#fff;font-size:24px;cursor:pointer}
+.confetti{position:fixed;width:12px;height:12px;border-radius:2px;z-index:100;pointer-events:none}
+.loading{text-align:center;padding:40px;font-size:22px;color:#FFD93D}
 </style>
 </head>
 <body>
 <div class="sky" id="sky"></div>
 <button id="soundBtn" onclick="toggleSound()">🔊</button>
 <div id="app">
-  <!-- SPLASH -->
   <div id="splash" class="screen active">
     <div class="sun"></div>
     <div style="text-align:center;padding-top:60px">
-      <div class="mascot-row">
-        <span class="mascot" id="lumiSplash">🌟</span>
-        <span class="mascot" id="teddySplash">🧸</span>
-      </div>
+      <div class="mascot-row"><span class="mascot" id="lumiSplash">🌟</span><span class="mascot" id="teddySplash">🧸</span></div>
       <h1>LuminaLearn</h1>
-      <p style="color:#4ECDC4;font-size:18px;margin:8px 0">Powered by Zenitora Elevate Partners</p>
+      <p style="color:#4ECDC4;font-size:18px">Powered by Zenitora Elevate Partners</p>
       <p style="color:#FFD93D;font-size:20px;font-weight:700">Where Learning Shines Bright!</p>
-      <div class="speech-bubble" id="splashSpeech">Teddy Tumi, Lumi Star, we will shine bright!</div>
+      <div class="speech-bubble">Teddy Tumi, Lumi Star, we will shine bright!</div>
       <button class="btn btn-yellow" onclick="startApp()" style="margin-top:30px;font-size:22px">▶ TAP TO START THE MAGIC! ✨</button>
       <button class="btn btn-purple" onclick="toggleSound()" style="margin-top:10px">🔊 TAP TO TURN ON MAGIC SOUND!</button>
     </div>
   </div>
 
-  <!-- PROFILE -->
   <div id="profile" class="screen">
     <h2>👋 Hello Superstar!</h2>
     <div class="card">
@@ -105,7 +96,6 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
     </div>
   </div>
 
-  <!-- HOME -->
   <div id="home" class="screen">
     <div class="mascot-row"><span class="mascot">🌟</span><span class="mascot">🧸</span></div>
     <h2 id="homeHello">Welcome back!</h2>
@@ -116,21 +106,15 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
       <button class="btn btn-green" onclick="goReport()">📊 MY REPORT</button>
       <button class="btn btn-purple" onclick="goWatch()">🎬 WATCH & LEARN</button>
     </div>
-    <div class="nav-bar">
-      <button class="btn btn-orange" onclick="goProfile()">✏️ Edit Profile</button>
-    </div>
+    <div class="nav-bar"><button class="btn btn-orange" onclick="goProfile()">✏️ Edit Profile</button></div>
   </div>
 
-  <!-- SUBJECTS -->
   <div id="subjects" class="screen">
     <h2>Choose a Subject</h2>
     <div class="toy" id="subjectList"></div>
-    <div class="nav-bar">
-      <button class="btn btn-pink" onclick="goHome()">🏠 Magic Path</button>
-    </div>
+    <div class="nav-bar"><button class="btn btn-pink" onclick="goHome()">🏠 Magic Path</button></div>
   </div>
 
-  <!-- TOPICS -->
   <div id="topics" class="screen">
     <h2 id="topicsTitle">Topics</h2>
     <div class="topic-grid" id="topicList"></div>
@@ -140,7 +124,6 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
     </div>
   </div>
 
-  <!-- LESSON -->
   <div id="lesson" class="screen">
     <div id="lessonContent"></div>
     <div class="nav-bar">
@@ -149,7 +132,6 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
     </div>
   </div>
 
-  <!-- REPORT -->
   <div id="report" class="screen">
     <h2>📊 My Learning Report</h2>
     <div id="reportContent"></div>
@@ -160,7 +142,6 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
     </div>
   </div>
 
-  <!-- FINISH -->
   <div id="finish" class="screen">
     <div class="mascot-row"><span class="mascot">🌟</span><span class="mascot">🧸</span></div>
     <h1 id="finishTitle">Amazing!</h1>
@@ -172,12 +153,6 @@ canvas{width:100%;max-width:100%;height:auto;display:block;border-radius:12px}
 </div>
 
 <script>
-/* ============================================================
-   LUMINALEARN - FULL ENGINE + UNIQUE DATA (PART 1)
-   Grade R - Grade 6 Maths fully unique
-   All other subjects structured and functional
-   ============================================================ */
-
 var soundOn = true;
 var learner = {name:'',school:'',grade:0};
 var page = 'splash';
@@ -190,703 +165,130 @@ var topicStartTime = 0;
 var currentTopicId = '';
 var usedQuestions = {};
 var audioCtx = null;
+var mathAnimStep = 0;
 
-/* ---------- DATA SECTION - EVERY TOPIC HAS UNIQUE ID ---------- */
 var DATA = {};
 
-/* ===== GRADE R MATHS ===== */
-DATA['MATHS_GRADE_R_COUNTING'] = {
-  title:'Counting 1-20 with Pictures',
-  steps:[
-    'Look at the pictures carefully.',
-    'Point to each object and say the number out loud.',
-    'Count slowly: one, two, three...',
-    'Check that your last number matches how many you see.'
-  ],
-  examples:[
-    {q:'How many apples? 🍎🍎🍎',a:'3'},
-    {q:'How many stars? 🌟🌟🌟🌟🌟',a:'5'}
-  ],
-  quiz:[
-    {type:'click',q:'Count the apples: 🍎🍎🍎🍎',opts:['3','4','5'],ans:'4',exp:'There are 4 apples. Point to each one: 1, 2, 3, 4.'},
-    {type:'click',q:'How many balloons? 🎈🎈🎈',opts:['2','3','4'],ans:'3',exp:'Three balloons floating. 1-2-3.'},
-    {type:'click',q:'Count the stars: 🌟🌟🌟🌟🌟🌟',opts:['5','6','7'],ans:'6',exp:'Six shiny stars. Well done!'},
-    {type:'click',q:'How many teddy bears? 🧸🧸',opts:['1','2','3'],ans:'2',exp:'Two teddy bears. Soft and cuddly!'},
-    {type:'click',q:'Count the flowers: 🌸🌸🌸🌸🌸',opts:['4','5','6'],ans:'5',exp:'Five pretty flowers.'},
-    {type:'type',q:'Type how many cats you see: 🐱🐱🐱🐱',ans:'4',exp:'Four cats. Meow meow meow meow!'},
-    {type:'type',q:'How many suns? ☀️☀️☀️',ans:'3',exp:'Three bright suns.'},
-    {type:'type',q:'Count the cars: 🚗🚗🚗🚗🚗',ans:'5',exp:'Five cars racing.'},
-    {type:'type',q:'How many books? 📚📚',ans:'2',exp:'Two books ready to read.'},
-    {type:'type',q:'Count the hearts: ❤️❤️❤️❤️❤️❤️❤️',ans:'7',exp:'Seven hearts full of love.'}
-  ]
-};
+/* ========== GRADE R MATHS ========== */
+DATA['MATHS_GRADE_R_COUNTING'] = {title:'Counting 1-20 with Pictures',steps:['Look at the pictures carefully.','Point to each object and say the number out loud.','Count slowly: one, two, three...','Check that your last number matches how many you see.'],examples:[{q:'How many apples? 🍎🍎🍎',a:'3'},{q:'How many stars? 🌟🌟🌟🌟🌟',a:'5'}],quiz:[{type:'click',q:'Count the apples: 🍎🍎🍎🍎',opts:['3','4','5'],ans:'4',exp:'There are 4 apples.'},{type:'click',q:'How many balloons? 🎈🎈🎈',opts:['2','3','4'],ans:'3',exp:'Three balloons.'},{type:'click',q:'Count the stars: 🌟🌟🌟🌟🌟🌟',opts:['5','6','7'],ans:'6',exp:'Six stars.'},{type:'click',q:'How many teddy bears? 🧸🧸',opts:['1','2','3'],ans:'2',exp:'Two teddy bears.'},{type:'click',q:'Count the flowers: 🌸🌸🌸🌸🌸',opts:['4','5','6'],ans:'5',exp:'Five flowers.'},{type:'type',q:'Type how many cats: 🐱🐱🐱🐱',ans:'4',exp:'Four cats.'},{type:'type',q:'How many suns? ☀️☀️☀️',ans:'3',exp:'Three suns.'},{type:'type',q:'Count the cars: 🚗🚗🚗🚗🚗',ans:'5',exp:'Five cars.'},{type:'type',q:'How many books? 📚📚',ans:'2',exp:'Two books.'},{type:'type',q:'Count the hearts: ❤️❤️❤️❤️❤️❤️❤️',ans:'7',exp:'Seven hearts.'}]};
 
-DATA['MATHS_GRADE_R_NUMBER_SYMBOLS'] = {
-  title:'Number Symbols 1-20',
-  steps:['Learn how each number looks.','Say the number name.','Trace the shape with your finger.','Match the number to a group of objects.'],
-  examples:[{q:'This is 5 → 5️⃣',a:'five'},{q:'This is 8 → 8️⃣',a:'eight'}],
-  quiz:[
-    {type:'click',q:'Which number is five?',opts:['3','5','7'],ans:'5',exp:'The number 5 looks like this: 5'},
-    {type:'click',q:'Find the number 2',opts:['2','4','6'],ans:'2',exp:'Two looks like a swan swimming.'},
-    {type:'click',q:'Which is the number 9?',opts:['6','8','9'],ans:'9',exp:'Nine is the biggest single digit before 10.'},
-    {type:'click',q:'What number comes after 4?',opts:['3','5','6'],ans:'5',exp:'After 4 comes 5.'},
-    {type:'click',q:'What number is before 10?',opts:['8','9','11'],ans:'9',exp:'Nine is just before ten.'},
-    {type:'type',q:'Type the number that looks like this: 7',ans:'7',exp:'Yes, that is seven.'},
-    {type:'type',q:'Type the number 12',ans:'12',exp:'Twelve is 1 and 2 together.'},
-    {type:'type',q:'What number is this: 15?',ans:'15',exp:'Fifteen.'},
-    {type:'type',q:'Type the number after 19',ans:'20',exp:'Twenty is the big number we reach after 19.'},
-    {type:'type',q:'Type the number 1',ans:'1',exp:'One is the very first number.'}
-  ]
-};
+DATA['MATHS_GRADE_R_NUMBER_SYMBOLS'] = {title:'Number Symbols 1-20',steps:['Learn how each number looks.','Say the number name.','Trace the shape with your finger.','Match the number to a group of objects.'],examples:[{q:'This is 5 → 5️⃣',a:'five'},{q:'This is 8 → 8️⃣',a:'eight'}],quiz:[{type:'click',q:'Which number is five?',opts:['3','5','7'],ans:'5',exp:'The number 5.'},{type:'click',q:'Find the number 2',opts:['2','4','6'],ans:'2',exp:'Two.'},{type:'click',q:'Which is the number 9?',opts:['6','8','9'],ans:'9',exp:'Nine.'},{type:'click',q:'What number comes after 4?',opts:['3','5','6'],ans:'5',exp:'After 4 comes 5.'},{type:'click',q:'What number is before 10?',opts:['8','9','11'],ans:'9',exp:'Nine is before ten.'},{type:'type',q:'Type the number 7',ans:'7',exp:'Seven.'},{type:'type',q:'Type the number 12',ans:'12',exp:'Twelve.'},{type:'type',q:'What number is 15?',ans:'15',exp:'Fifteen.'},{type:'type',q:'Type the number after 19',ans:'20',exp:'Twenty.'},{type:'type',q:'Type the number 1',ans:'1',exp:'One.'}]};
 
-DATA['MATHS_GRADE_R_SHAPES'] = {
-  title:'Shapes - Circle Square Triangle Rectangle',
-  steps:['A circle is round like a ball.','A square has 4 equal sides.','A triangle has 3 sides.','A rectangle has 4 sides, two long and two short.'],
-  examples:[{q:'⚽ is a circle',a:'circle'},{q:'📦 is a square or cube',a:'square'}],
-  quiz:[
-    {type:'click',q:'What shape is a ball? ⚽',opts:['Circle','Square','Triangle'],ans:'Circle',exp:'A ball is round - it is a circle.'},
-    {type:'click',q:'What shape has 3 sides?',opts:['Square','Triangle','Circle'],ans:'Triangle',exp:'Triangle has three sides and three corners.'},
-    {type:'click',q:'A window often looks like a...',opts:['Circle','Rectangle','Triangle'],ans:'Rectangle',exp:'Most windows are rectangles.'},
-    {type:'click',q:'What shape is a pizza slice?',opts:['Circle','Triangle','Square'],ans:'Triangle',exp:'A slice of pizza is a triangle.'},
-    {type:'click',q:'A dice is made of...',opts:['Circles','Squares','Triangles'],ans:'Squares',exp:'Each face of a dice is a square.'},
-    {type:'type',q:'Type the shape that is round',ans:'circle',exp:'Circle is the round shape.'},
-    {type:'type',q:'How many sides does a square have?',ans:'4',exp:'A square has 4 equal sides.'},
-    {type:'type',q:'How many sides does a triangle have?',ans:'3',exp:'Three sides make a triangle.'},
-    {type:'type',q:'Type the name of the 4-sided shape with equal sides',ans:'square',exp:'Square has four equal sides.'},
-    {type:'type',q:'Type the shape of a door',ans:'rectangle',exp:'Doors are usually rectangles.'}
-  ]
-};
+DATA['MATHS_GRADE_R_SHAPES'] = {title:'Shapes - Circle Square Triangle Rectangle',steps:['A circle is round like a ball.','A square has 4 equal sides.','A triangle has 3 sides.','A rectangle has 4 sides, two long and two short.'],examples:[{q:'⚽ is a circle',a:'circle'},{q:'📦 is a square',a:'square'}],quiz:[{type:'click',q:'What shape is a ball? ⚽',opts:['Circle','Square','Triangle'],ans:'Circle',exp:'A ball is a circle.'},{type:'click',q:'What shape has 3 sides?',opts:['Square','Triangle','Circle'],ans:'Triangle',exp:'Triangle has 3 sides.'},{type:'click',q:'A window often looks like a...',opts:['Circle','Rectangle','Triangle'],ans:'Rectangle',exp:'Windows are usually rectangles.'},{type:'click',q:'What shape is a pizza slice?',opts:['Circle','Triangle','Square'],ans:'Triangle',exp:'A slice is a triangle.'},{type:'click',q:'A dice is made of...',opts:['Circles','Squares','Triangles'],ans:'Squares',exp:'Each face is a square.'},{type:'type',q:'Type the shape that is round',ans:'circle',exp:'Circle.'},{type:'type',q:'How many sides does a square have?',ans:'4',exp:'Four sides.'},{type:'type',q:'How many sides does a triangle have?',ans:'3',exp:'Three sides.'},{type:'type',q:'Type the 4-sided equal shape',ans:'square',exp:'Square.'},{type:'type',q:'Type the shape of a door',ans:'rectangle',exp:'Rectangle.'}]};
 
-DATA['MATHS_GRADE_R_COLOURS'] = {
-  title:'Colours',
-  steps:['Red is the colour of an apple.','Blue is the colour of the sky.','Yellow is the colour of the sun.','Green is the colour of grass.'],
-  examples:[{q:'🍎 is red',a:'red'},{q:'🍌 is yellow',a:'yellow'}],
-  quiz:[
-    {type:'click',q:'What colour is the sun? ☀️',opts:['Red','Yellow','Blue'],ans:'Yellow',exp:'The sun is bright yellow.'},
-    {type:'click',q:'What colour is grass?',opts:['Blue','Green','Red'],ans:'Green',exp:'Grass is green.'},
-    {type:'click',q:'What colour is the sky on a clear day?',opts:['Blue','Green','Yellow'],ans:'Blue',exp:'The sky is blue.'},
-    {type:'click',q:'What colour is a ripe tomato?',opts:['Yellow','Red','Blue'],ans:'Red',exp:'Tomatoes are red when ripe.'},
-    {type:'click',q:'What colour is a banana?',opts:['Yellow','Green','Red'],ans:'Yellow',exp:'Bananas are yellow.'},
-    {type:'type',q:'Type the colour of an apple',ans:'red',exp:'Most apples are red.'},
-    {type:'type',q:'Type the colour of the ocean',ans:'blue',exp:'The ocean looks blue.'},
-    {type:'type',q:'Type the colour of a lemon',ans:'yellow',exp:'Lemons are yellow.'},
-    {type:'type',q:'Type the colour of leaves',ans:'green',exp:'Leaves are green.'},
-    {type:'type',q:'Type the colour of a strawberry',ans:'red',exp:'Strawberries are red and delicious.'}
-  ]
-};
+DATA['MATHS_GRADE_R_COLOURS'] = {title:'Colours',steps:['Red is the colour of an apple.','Blue is the colour of the sky.','Yellow is the colour of the sun.','Green is the colour of grass.'],examples:[{q:'🍎 is red',a:'red'},{q:'🍌 is yellow',a:'yellow'}],quiz:[{type:'click',q:'What colour is the sun? ☀️',opts:['Red','Yellow','Blue'],ans:'Yellow',exp:'The sun is yellow.'},{type:'click',q:'What colour is grass?',opts:['Blue','Green','Red'],ans:'Green',exp:'Grass is green.'},{type:'click',q:'What colour is the sky?',opts:['Blue','Green','Yellow'],ans:'Blue',exp:'The sky is blue.'},{type:'click',q:'What colour is a tomato?',opts:['Yellow','Red','Blue'],ans:'Red',exp:'Tomatoes are red.'},{type:'click',q:'What colour is a banana?',opts:['Yellow','Green','Red'],ans:'Yellow',exp:'Bananas are yellow.'},{type:'type',q:'Type the colour of an apple',ans:'red',exp:'Red.'},{type:'type',q:'Type the colour of the ocean',ans:'blue',exp:'Blue.'},{type:'type',q:'Type the colour of a lemon',ans:'yellow',exp:'Yellow.'},{type:'type',q:'Type the colour of leaves',ans:'green',exp:'Green.'},{type:'type',q:'Type the colour of a strawberry',ans:'red',exp:'Red.'}]};
 
-DATA['MATHS_GRADE_R_PATTERNS'] = {
-  title:'Patterns',
-  steps:['A pattern repeats again and again.','Look for what comes next.','Colour patterns and shape patterns are fun.','Try to continue the pattern yourself.'],
-  examples:[{q:'🔴🔵🔴🔵 → next is 🔴',a:'red'},{q:'⭐❤️⭐❤️ → next is ⭐',a:'star'}],
-  quiz:[
-    {type:'click',q:'🔴🔵🔴🔵 ? What comes next?',opts:['🔴','🔵','🟡'],ans:'🔴',exp:'The pattern is red-blue-red-blue, so red comes next.'},
-    {type:'click',q:'⭐⭐❤️⭐⭐❤️ ? What comes next?',opts:['⭐','❤️','🔵'],ans:'⭐',exp:'Two stars then a heart. Next is a star.'},
-    {type:'click',q:'🟡🟢🟡🟢 ?',opts:['🟡','🟢','🔴'],ans:'🟡',exp:'Yellow-green repeats. Next is yellow.'},
-    {type:'click',q:'A B A B ?',opts:['A','B','C'],ans:'A',exp:'A B A B, so A comes next.'},
-    {type:'click',q:'1 2 1 2 ?',opts:['1','2','3'],ans:'1',exp:'One two one two - next is one.'},
-    {type:'type',q:'Continue: red blue red blue ___',ans:'red',exp:'Red continues the pattern.'},
-    {type:'type',q:'Continue: 1 2 3 1 2 3 ___',ans:'1',exp:'The pattern restarts at 1.'},
-    {type:'type',q:'Continue: big small big small ___',ans:'big',exp:'Big comes next.'},
-    {type:'type',q:'Continue: circle square circle square ___',ans:'circle',exp:'Circle continues the pattern.'},
-    {type:'type',q:'Continue: 🍎🍌🍎🍌 ___',ans:'apple',exp:'Apple (or 🍎) comes next.'}
-  ]
-};
+DATA['MATHS_GRADE_R_PATTERNS'] = {title:'Patterns',steps:['A pattern repeats again and again.','Look for what comes next.','Colour patterns and shape patterns are fun.','Try to continue the pattern yourself.'],examples:[{q:'🔴🔵🔴🔵 → next is 🔴',a:'red'},{q:'⭐❤️⭐❤️ → next is ⭐',a:'star'}],quiz:[{type:'click',q:'🔴🔵🔴🔵 ? What comes next?',opts:['🔴','🔵','🟡'],ans:'🔴',exp:'Red comes next.'},{type:'click',q:'⭐⭐❤️⭐⭐❤️ ?',opts:['⭐','❤️','🔵'],ans:'⭐',exp:'Star comes next.'},{type:'click',q:'🟡🟢🟡🟢 ?',opts:['🟡','🟢','🔴'],ans:'🟡',exp:'Yellow comes next.'},{type:'click',q:'A B A B ?',opts:['A','B','C'],ans:'A',exp:'A comes next.'},{type:'click',q:'1 2 1 2 ?',opts:['1','2','3'],ans:'1',exp:'1 comes next.'},{type:'type',q:'Continue: red blue red blue ___',ans:'red',exp:'Red.'},{type:'type',q:'Continue: 1 2 3 1 2 3 ___',ans:'1',exp:'1.'},{type:'type',q:'Continue: big small big small ___',ans:'big',exp:'Big.'},{type:'type',q:'Continue: circle square circle square ___',ans:'circle',exp:'Circle.'},{type:'type',q:'Continue: 🍎🍌🍎🍌 ___',ans:'apple',exp:'Apple.'}]};
 
-DATA['MATHS_GRADE_R_BIG_SMALL'] = {
-  title:'Big and Small',
-  steps:['Big things take up more space.','Small things take up less space.','Compare two objects.','We can order objects from smallest to biggest.'],
-  examples:[{q:'Elephant is big, mouse is small',a:'elephant big'},{q:'A mountain is bigger than a hill',a:'mountain'}],
-  quiz:[
-    {type:'click',q:'Which is bigger?',opts:['Mouse','Elephant','Ant'],ans:'Elephant',exp:'An elephant is much bigger than a mouse or ant.'},
-    {type:'click',q:'Which is smaller?',opts:['House','Car','Ladybird'],ans:'Ladybird',exp:'A ladybird is very small.'},
-    {type:'click',q:'Which is the biggest?',opts:['Ball','Bus','Marble'],ans:'Bus',exp:'A bus is the biggest of the three.'},
-    {type:'click',q:'Which is the smallest?',opts:['Tree','Flower','Seed'],ans:'Seed',exp:'A seed is the smallest.'},
-    {type:'click',q:'A giant is ___ than a child',opts:['smaller','bigger','same'],ans:'bigger',exp:'A giant is bigger than a child.'},
-    {type:'type',q:'Type bigger or smaller: An ant is ___ than a dog',ans:'smaller',exp:'An ant is smaller than a dog.'},
-    {type:'type',q:'Type bigger or smaller: A whale is ___ than a fish',ans:'bigger',exp:'A whale is much bigger.'},
-    {type:'type',q:'Type the biggest animal: cat dog elephant',ans:'elephant',exp:'Elephant is the biggest.'},
-    {type:'type',q:'Type the smallest: mountain hill pebble',ans:'pebble',exp:'A pebble is the smallest.'},
-    {type:'type',q:'Is a book bigger or smaller than a library?',ans:'smaller',exp:'A book is smaller than a whole library.'}
-  ]
-};
+DATA['MATHS_GRADE_R_BIG_SMALL'] = {title:'Big and Small',steps:['Big things take up more space.','Small things take up less space.','Compare two objects.','We can order objects from smallest to biggest.'],examples:[{q:'Elephant is big, mouse is small',a:'elephant big'},{q:'A mountain is bigger than a hill',a:'mountain'}],quiz:[{type:'click',q:'Which is bigger?',opts:['Mouse','Elephant','Ant'],ans:'Elephant',exp:'Elephant is biggest.'},{type:'click',q:'Which is smaller?',opts:['House','Car','Ladybird'],ans:'Ladybird',exp:'Ladybird is smallest.'},{type:'click',q:'Which is the biggest?',opts:['Ball','Bus','Marble'],ans:'Bus',exp:'Bus is biggest.'},{type:'click',q:'Which is the smallest?',opts:['Tree','Flower','Seed'],ans:'Seed',exp:'Seed is smallest.'},{type:'click',q:'A giant is ___ than a child',opts:['smaller','bigger','same'],ans:'bigger',exp:'Bigger.'},{type:'type',q:'An ant is ___ than a dog',ans:'smaller',exp:'Smaller.'},{type:'type',q:'A whale is ___ than a fish',ans:'bigger',exp:'Bigger.'},{type:'type',q:'Biggest: cat dog elephant',ans:'elephant',exp:'Elephant.'},{type:'type',q:'Smallest: mountain hill pebble',ans:'pebble',exp:'Pebble.'},{type:'type',q:'Is a book bigger or smaller than a library?',ans:'smaller',exp:'Smaller.'}]};
 
-DATA['MATHS_GRADE_R_SORTING'] = {
-  title:'Sorting',
-  steps:['Sorting means putting things into groups.','We can sort by colour, size or shape.','All the same things go together.','Sorting helps us organise.'],
-  examples:[{q:'Sort apples and bananas into fruit groups',a:'fruit'},{q:'Sort red and blue blocks',a:'by colour'}],
-  quiz:[
-    {type:'click',q:'Which group do apples and bananas belong to?',opts:['Animals','Fruit','Cars'],ans:'Fruit',exp:'Apples and bananas are both fruit.'},
-    {type:'click',q:'Where do cats and dogs belong?',opts:['Fruit','Animals','Shapes'],ans:'Animals',exp:'Cats and dogs are animals.'},
-    {type:'click',q:'Sort by colour: red ball and red car go together because they are both...',opts:['round','red','toys'],ans:'red',exp:'They share the same colour - red.'},
-    {type:'click',q:'Which does not belong: apple banana car',opts:['apple','banana','car'],ans:'car',exp:'Car is not a fruit.'},
-    {type:'click',q:'Sort these: circle square triangle - they are all...',opts:['colours','shapes','numbers'],ans:'shapes',exp:'They are all shapes.'},
-    {type:'type',q:'Type the group: dog cat bird',ans:'animals',exp:'They are all animals.'},
-    {type:'type',q:'Type the group: red blue green',ans:'colours',exp:'They are all colours.'},
-    {type:'type',q:'What does not belong: rose daisy truck',ans:'truck',exp:'Truck is not a flower.'},
-    {type:'type',q:'Sort by size: we put big things and small things in different...',ans:'groups',exp:'We put them in different groups.'},
-    {type:'type',q:'Type one way we can sort toys',ans:'colour',exp:'We can sort by colour, size or shape.'}
-  ]
-};
+DATA['MATHS_GRADE_R_SORTING'] = {title:'Sorting',steps:['Sorting means putting things into groups.','We can sort by colour, size or shape.','All the same things go together.','Sorting helps us organise.'],examples:[{q:'Sort apples and bananas into fruit groups',a:'fruit'},{q:'Sort red and blue blocks',a:'by colour'}],quiz:[{type:'click',q:'Apples and bananas belong to?',opts:['Animals','Fruit','Cars'],ans:'Fruit',exp:'They are fruit.'},{type:'click',q:'Cats and dogs belong to?',opts:['Fruit','Animals','Shapes'],ans:'Animals',exp:'They are animals.'},{type:'click',q:'Red ball and red car go together because they are both...',opts:['round','red','toys'],ans:'red',exp:'Same colour.'},{type:'click',q:'Which does not belong: apple banana car',opts:['apple','banana','car'],ans:'car',exp:'Car is not fruit.'},{type:'click',q:'Circle square triangle are all...',opts:['colours','shapes','numbers'],ans:'shapes',exp:'They are shapes.'},{type:'type',q:'Group: dog cat bird',ans:'animals',exp:'Animals.'},{type:'type',q:'Group: red blue green',ans:'colours',exp:'Colours.'},{type:'type',q:'What does not belong: rose daisy truck',ans:'truck',exp:'Truck.'},{type:'type',q:'We put big and small things in different...',ans:'groups',exp:'Groups.'},{type:'type',q:'One way we can sort toys',ans:'colour',exp:'By colour.'}]};
 
-/* ===== GRADE 1 MATHS ===== */
-DATA['MATHS_GRADE_1_NUMBERS_1_100'] = {
-  title:'Numbers 1 to 100',
-  steps:['Numbers go from 1 to 100.','After 9 we write 10.','Tens help us count faster.','100 is a big number - one hundred.'],
-  examples:[{q:'What comes after 29?',a:'30'},{q:'What comes before 50?',a:'49'}],
-  quiz:[
-    {type:'click',q:'What number comes after 19?',opts:['18','20','21'],ans:'20',exp:'After 19 is 20.'},
-    {type:'click',q:'What number comes before 30?',opts:['29','31','20'],ans:'29',exp:'29 comes just before 30.'},
-    {type:'click',q:'Which is bigger: 45 or 54?',opts:['45','54','same'],ans:'54',exp:'54 is bigger than 45.'},
-    {type:'click',q:'How many tens in 40?',opts:['3','4','5'],ans:'4',exp:'40 has 4 tens.'},
-    {type:'click',q:'What is 10 more than 25?',opts:['15','35','30'],ans:'35',exp:'25 + 10 = 35.'},
-    {type:'type',q:'Type the number after 99',ans:'100',exp:'100 comes after 99.'},
-    {type:'type',q:'Type 10 less than 50',ans:'40',exp:'50 - 10 = 40.'},
-    {type:'type',q:'Type the number between 67 and 69',ans:'68',exp:'68 is between 67 and 69.'},
-    {type:'type',q:'How many tens in 70?',ans:'7',exp:'70 has 7 tens.'},
-    {type:'type',q:'Type the biggest number: 23 32 19',ans:'32',exp:'32 is the biggest.'}
-  ]
-};
+/* ========== GRADE 1 MATHS ========== */
+DATA['MATHS_GRADE_1_NUMBERS_1_100'] = {title:'Numbers 1 to 100',steps:['Numbers go from 1 to 100.','After 9 we write 10.','Tens help us count faster.','100 is one hundred.'],examples:[{q:'What comes after 29?',a:'30'},{q:'What comes before 50?',a:'49'}],quiz:[{type:'click',q:'What comes after 19?',opts:['18','20','21'],ans:'20',exp:'20.'},{type:'click',q:'What comes before 30?',opts:['29','31','20'],ans:'29',exp:'29.'},{type:'click',q:'Which is bigger: 45 or 54?',opts:['45','54','same'],ans:'54',exp:'54 is bigger.'},{type:'click',q:'How many tens in 40?',opts:['3','4','5'],ans:'4',exp:'4 tens.'},{type:'click',q:'10 more than 25?',opts:['15','35','30'],ans:'35',exp:'35.'},{type:'type',q:'Number after 99',ans:'100',exp:'100.'},{type:'type',q:'10 less than 50',ans:'40',exp:'40.'},{type:'type',q:'Number between 67 and 69',ans:'68',exp:'68.'},{type:'type',q:'How many tens in 70?',ans:'7',exp:'7.'},{type:'type',q:'Biggest: 23 32 19',ans:'32',exp:'32.'}]};
 
-DATA['MATHS_GRADE_1_COUNTING_2S_5S_10S'] = {
-  title:'Counting in 2s, 5s and 10s',
-  steps:['Counting in 2s: 2, 4, 6, 8...','Counting in 5s: 5, 10, 15, 20...','Counting in 10s: 10, 20, 30, 40...','These patterns help us count faster.'],
-  examples:[{q:'Count in 2s from 2 to 10',a:'2 4 6 8 10'},{q:'Count in 5s from 5 to 25',a:'5 10 15 20 25'}],
-  quiz:[
-    {type:'click',q:'What comes next when counting in 2s: 2, 4, 6, ?',opts:['7','8','9'],ans:'8',exp:'We add 2 each time. 6 + 2 = 8.'},
-    {type:'click',q:'Count in 5s: 5, 10, 15, ?',opts:['18','20','25'],ans:'20',exp:'15 + 5 = 20.'},
-    {type:'click',q:'Count in 10s: 10, 20, 30, ?',opts:['35','40','50'],ans:'40',exp:'30 + 10 = 40.'},
-    {type:'click',q:'What is 4 jumps of 2?',opts:['6','8','10'],ans:'8',exp:'2 + 2 + 2 + 2 = 8.'},
-    {type:'click',q:'How many 5s make 20?',opts:['3','4','5'],ans:'4',exp:'5 + 5 + 5 + 5 = 20.'},
-    {type:'type',q:'Type the next number: 6, 8, 10, ___',ans:'12',exp:'Counting in 2s, next is 12.'},
-    {type:'type',q:'Type the next number: 15, 20, 25, ___',ans:'30',exp:'Counting in 5s, next is 30.'},
-    {type:'type',q:'Type the next number: 40, 50, 60, ___',ans:'70',exp:'Counting in 10s, next is 70.'},
-    {type:'type',q:'How many 10s make 50?',ans:'5',exp:'10 five times is 50.'},
-    {type:'type',q:'Count in 2s: 2 4 6 8 10 ___',ans:'12',exp:'Next is 12.'}
-  ]
-};
+DATA['MATHS_GRADE_1_COUNTING_2S_5S_10S'] = {title:'Counting in 2s, 5s and 10s',steps:['Counting in 2s: 2, 4, 6, 8...','Counting in 5s: 5, 10, 15, 20...','Counting in 10s: 10, 20, 30, 40...','These patterns help us count faster.'],examples:[{q:'Count in 2s from 2 to 10',a:'2 4 6 8 10'},{q:'Count in 5s from 5 to 25',a:'5 10 15 20 25'}],quiz:[{type:'click',q:'2, 4, 6, ?',opts:['7','8','9'],ans:'8',exp:'8.'},{type:'click',q:'5, 10, 15, ?',opts:['18','20','25'],ans:'20',exp:'20.'},{type:'click',q:'10, 20, 30, ?',opts:['35','40','50'],ans:'40',exp:'40.'},{type:'click',q:'4 jumps of 2?',opts:['6','8','10'],ans:'8',exp:'8.'},{type:'click',q:'How many 5s make 20?',opts:['3','4','5'],ans:'4',exp:'4.'},{type:'type',q:'Next: 6, 8, 10, ___',ans:'12',exp:'12.'},{type:'type',q:'Next: 15, 20, 25, ___',ans:'30',exp:'30.'},{type:'type',q:'Next: 40, 50, 60, ___',ans:'70',exp:'70.'},{type:'type',q:'How many 10s make 50?',ans:'5',exp:'5.'},{type:'type',q:'2 4 6 8 10 ___',ans:'12',exp:'12.'}]};
 
-DATA['MATHS_GRADE_1_ADDITION_TO_20'] = {
-  title:'Addition to 20 with Pictures',
-  steps:['Addition means putting groups together.','Count all the objects.','Use your fingers if you need help.','The answer is the total.'],
-  examples:[{q:'🍎🍎 + 🍎🍎🍎 = ?',a:'5'},{q:'3 + 4 = 7',a:'7'}],
-  quiz:[
-    {type:'click',q:'2 + 3 = ?',opts:['4','5','6'],ans:'5',exp:'2 and 3 more make 5.'},
-    {type:'click',q:'5 + 4 = ?',opts:['8','9','10'],ans:'9',exp:'5 + 4 = 9.'},
-    {type:'click',q:'7 + 3 = ?',opts:['9','10','11'],ans:'10',exp:'7 + 3 = 10.'},
-    {type:'click',q:'6 + 6 = ?',opts:['10','12','14'],ans:'12',exp:'6 + 6 = 12.'},
-    {type:'click',q:'8 + 5 = ?',opts:['12','13','14'],ans:'13',exp:'8 + 5 = 13.'},
-    {type:'type',q:'Type the answer: 4 + 7',ans:'11',exp:'4 + 7 = 11.'},
-    {type:'type',q:'Type the answer: 9 + 6',ans:'15',exp:'9 + 6 = 15.'},
-    {type:'type',q:'Type the answer: 10 + 8',ans:'18',exp:'10 + 8 = 18.'},
-    {type:'type',q:'Type the answer: 5 + 9',ans:'14',exp:'5 + 9 = 14.'},
-    {type:'type',q:'Type the answer: 12 + 5',ans:'17',exp:'12 + 5 = 17.'}
-  ]
-};
+DATA['MATHS_GRADE_1_ADDITION_TO_20'] = {title:'Addition to 20 with Pictures',steps:['Addition means putting groups together.','Count all the objects.','Use your fingers if you need help.','The answer is the total.'],examples:[{q:'🍎🍎 + 🍎🍎🍎 = ?',a:'5'},{q:'3 + 4 = 7',a:'7'}],quiz:[{type:'click',q:'2 + 3 = ?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'5 + 4 = ?',opts:['8','9','10'],ans:'9',exp:'9.'},{type:'click',q:'7 + 3 = ?',opts:['9','10','11'],ans:'10',exp:'10.'},{type:'click',q:'6 + 6 = ?',opts:['10','12','14'],ans:'12',exp:'12.'},{type:'click',q:'8 + 5 = ?',opts:['12','13','14'],ans:'13',exp:'13.'},{type:'type',q:'4 + 7',ans:'11',exp:'11.'},{type:'type',q:'9 + 6',ans:'15',exp:'15.'},{type:'type',q:'10 + 8',ans:'18',exp:'18.'},{type:'type',q:'5 + 9',ans:'14',exp:'14.'},{type:'type',q:'12 + 5',ans:'17',exp:'17.'}]};
 
-DATA['MATHS_GRADE_1_SUBTRACTION_TO_20'] = {
-  title:'Subtraction to 20 with Pictures',
-  steps:['Subtraction means taking away.','Start with the bigger number.','Count backwards or cross out objects.','The answer is how many are left.'],
-  examples:[{q:'🍎🍎🍎🍎🍎 take away 2 = 3',a:'3'},{q:'9 - 4 = 5',a:'5'}],
-  quiz:[
-    {type:'click',q:'8 - 3 = ?',opts:['4','5','6'],ans:'5',exp:'8 take away 3 leaves 5.'},
-    {type:'click',q:'10 - 4 = ?',opts:['5','6','7'],ans:'6',exp:'10 - 4 = 6.'},
-    {type:'click',q:'7 - 2 = ?',opts:['4','5','6'],ans:'5',exp:'7 - 2 = 5.'},
-    {type:'click',q:'12 - 5 = ?',opts:['6','7','8'],ans:'7',exp:'12 - 5 = 7.'},
-    {type:'click',q:'15 - 6 = ?',opts:['8','9','10'],ans:'9',exp:'15 - 6 = 9.'},
-    {type:'type',q:'Type the answer: 9 - 5',ans:'4',exp:'9 - 5 = 4.'},
-    {type:'type',q:'Type the answer: 14 - 7',ans:'7',exp:'14 - 7 = 7.'},
-    {type:'type',q:'Type the answer: 11 - 3',ans:'8',exp:'11 - 3 = 8.'},
-    {type:'type',q:'Type the answer: 16 - 8',ans:'8',exp:'16 - 8 = 8.'},
-    {type:'type',q:'Type the answer: 20 - 9',ans:'11',exp:'20 - 9 = 11.'}
-  ]
-};
+DATA['MATHS_GRADE_1_SUBTRACTION_TO_20'] = {title:'Subtraction to 20 with Pictures',steps:['Subtraction means taking away.','Start with the bigger number.','Count backwards or cross out objects.','The answer is how many are left.'],examples:[{q:'🍎🍎🍎🍎🍎 take away 2 = 3',a:'3'},{q:'9 - 4 = 5',a:'5'}],quiz:[{type:'click',q:'8 - 3 = ?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'10 - 4 = ?',opts:['5','6','7'],ans:'6',exp:'6.'},{type:'click',q:'7 - 2 = ?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'12 - 5 = ?',opts:['6','7','8'],ans:'7',exp:'7.'},{type:'click',q:'15 - 6 = ?',opts:['8','9','10'],ans:'9',exp:'9.'},{type:'type',q:'9 - 5',ans:'4',exp:'4.'},{type:'type',q:'14 - 7',ans:'7',exp:'7.'},{type:'type',q:'11 - 3',ans:'8',exp:'8.'},{type:'type',q:'16 - 8',ans:'8',exp:'8.'},{type:'type',q:'20 - 9',ans:'11',exp:'11.'}]};
 
-DATA['MATHS_GRADE_1_NUMBER_BONDS_10'] = {
-  title:'Number Bonds to 10',
-  steps:['Number bonds are pairs that make 10.','1 + 9 = 10, 2 + 8 = 10, 3 + 7 = 10...','5 + 5 = 10 is a special one.','Knowing these helps with addition and subtraction.'],
-  examples:[{q:'6 + ? = 10',a:'4'},{q:'3 + 7 = 10',a:'10'}],
-  quiz:[
-    {type:'click',q:'What number with 3 makes 10?',opts:['6','7','8'],ans:'7',exp:'3 + 7 = 10.'},
-    {type:'click',q:'What number with 4 makes 10?',opts:['5','6','7'],ans:'6',exp:'4 + 6 = 10.'},
-    {type:'click',q:'What number with 8 makes 10?',opts:['1','2','3'],ans:'2',exp:'8 + 2 = 10.'},
-    {type:'click',q:'5 + 5 = ?',opts:['9','10','11'],ans:'10',exp:'5 + 5 = 10.'},
-    {type:'click',q:'9 + 1 = ?',opts:['9','10','11'],ans:'10',exp:'9 + 1 = 10.'},
-    {type:'type',q:'Type the missing number: 2 + ___ = 10',ans:'8',exp:'2 + 8 = 10.'},
-    {type:'type',q:'Type the missing number: 7 + ___ = 10',ans:'3',exp:'7 + 3 = 10.'},
-    {type:'type',q:'Type the missing number: ___ + 4 = 10',ans:'6',exp:'6 + 4 = 10.'},
-    {type:'type',q:'Type the missing number: ___ + 9 = 10',ans:'1',exp:'1 + 9 = 10.'},
-    {type:'type',q:'Type the missing number: 0 + ___ = 10',ans:'10',exp:'0 + 10 = 10.'}
-  ]
-};
+DATA['MATHS_GRADE_1_NUMBER_BONDS_10'] = {title:'Number Bonds to 10',steps:['Number bonds are pairs that make 10.','1 + 9 = 10, 2 + 8 = 10, 3 + 7 = 10...','5 + 5 = 10 is special.','Knowing these helps with addition and subtraction.'],examples:[{q:'6 + ? = 10',a:'4'},{q:'3 + 7 = 10',a:'10'}],quiz:[{type:'click',q:'What with 3 makes 10?',opts:['6','7','8'],ans:'7',exp:'3+7=10.'},{type:'click',q:'What with 4 makes 10?',opts:['5','6','7'],ans:'6',exp:'4+6=10.'},{type:'click',q:'What with 8 makes 10?',opts:['1','2','3'],ans:'2',exp:'8+2=10.'},{type:'click',q:'5 + 5 = ?',opts:['9','10','11'],ans:'10',exp:'10.'},{type:'click',q:'9 + 1 = ?',opts:['9','10','11'],ans:'10',exp:'10.'},{type:'type',q:'2 + ___ = 10',ans:'8',exp:'8.'},{type:'type',q:'7 + ___ = 10',ans:'3',exp:'3.'},{type:'type',q:'___ + 4 = 10',ans:'6',exp:'6.'},{type:'type',q:'___ + 9 = 10',ans:'1',exp:'1.'},{type:'type',q:'0 + ___ = 10',ans:'10',exp:'10.'}]};
 
-DATA['MATHS_GRADE_1_PLACE_VALUE'] = {
-  title:'Place Value - Tens and Units',
-  steps:['A two-digit number has tens and units.','In 23, the 2 is tens and the 3 is units.','10 units make 1 ten.','Understanding place value helps with bigger numbers.'],
-  examples:[{q:'In 45, how many tens?',a:'4'},{q:'In 45, how many units?',a:'5'}],
-  quiz:[
-    {type:'click',q:'In 37, the 3 is in the ___ place',opts:['units','tens','hundreds'],ans:'tens',exp:'3 is in the tens place.'},
-    {type:'click',q:'In 37, the 7 is in the ___ place',opts:['units','tens','hundreds'],ans:'units',exp:'7 is in the units place.'},
-    {type:'click',q:'How many tens in 50?',opts:['4','5','6'],ans:'5',exp:'50 has 5 tens.'},
-    {type:'click',q:'How many units in 28?',opts:['2','8','0'],ans:'8',exp:'28 has 8 units.'},
-    {type:'click',q:'What number has 6 tens and 4 units?',opts:['46','64','60'],ans:'64',exp:'6 tens and 4 units make 64.'},
-    {type:'type',q:'Type how many tens in 90',ans:'9',exp:'90 has 9 tens.'},
-    {type:'type',q:'Type how many units in 15',ans:'5',exp:'15 has 5 units.'},
-    {type:'type',q:'Type the number with 3 tens and 7 units',ans:'37',exp:'3 tens and 7 units = 37.'},
-    {type:'type',q:'Type the number with 8 tens and 0 units',ans:'80',exp:'8 tens and 0 units = 80.'},
-    {type:'type',q:'Type how many tens in 100',ans:'10',exp:'100 has 10 tens (or 1 hundred).'}
-  ]
-};
+DATA['MATHS_GRADE_1_PLACE_VALUE'] = {title:'Place Value - Tens and Units',steps:['A two-digit number has tens and units.','In 23, the 2 is tens and the 3 is units.','10 units make 1 ten.','Understanding place value helps with bigger numbers.'],examples:[{q:'In 45, how many tens?',a:'4'},{q:'In 45, how many units?',a:'5'}],quiz:[{type:'click',q:'In 37, the 3 is in the ___ place',opts:['units','tens','hundreds'],ans:'tens',exp:'Tens place.'},{type:'click',q:'In 37, the 7 is in the ___ place',opts:['units','tens','hundreds'],ans:'units',exp:'Units place.'},{type:'click',q:'How many tens in 50?',opts:['4','5','6'],ans:'5',exp:'5 tens.'},{type:'click',q:'How many units in 28?',opts:['2','8','0'],ans:'8',exp:'8 units.'},{type:'click',q:'6 tens and 4 units is?',opts:['46','64','60'],ans:'64',exp:'64.'},{type:'type',q:'How many tens in 90',ans:'9',exp:'9.'},{type:'type',q:'How many units in 15',ans:'5',exp:'5.'},{type:'type',q:'3 tens and 7 units',ans:'37',exp:'37.'},{type:'type',q:'8 tens and 0 units',ans:'80',exp:'80.'},{type:'type',q:'How many tens in 100',ans:'10',exp:'10.'}]};
 
-DATA['MATHS_GRADE_1_MONEY'] = {
-  title:'Money - Coins',
-  steps:['We use coins to buy things.','Know the value of each coin.','Add coins to find the total.','Make the same amount with different coins.'],
-  examples:[{q:'Two 5c coins make 10c',a:'10c'},{q:'A 20c and a 10c make 30c',a:'30c'}],
-  quiz:[
-    {type:'click',q:'How much is two 10c coins?',opts:['10c','20c','30c'],ans:'20c',exp:'10c + 10c = 20c.'},
-    {type:'click',q:'A 5c and a 10c make?',opts:['10c','15c','20c'],ans:'15c',exp:'5 + 10 = 15c.'},
-    {type:'click',q:'How many 5c coins make 20c?',opts:['2','3','4'],ans:'4',exp:'5 × 4 = 20.'},
-    {type:'click',q:'What is 50c + 20c?',opts:['60c','70c','80c'],ans:'70c',exp:'50 + 20 = 70c.'},
-    {type:'click',q:'Which is more: 30c or 50c?',opts:['30c','50c','same'],ans:'50c',exp:'50c is more than 30c.'},
-    {type:'type',q:'Type the total: 10c + 20c + 5c',ans:'35',exp:'10 + 20 + 5 = 35c.'},
-    {type:'type',q:'Type how many 10c coins make 50c',ans:'5',exp:'10 × 5 = 50.'},
-    {type:'type',q:'Type the total of three 20c coins',ans:'60',exp:'20 × 3 = 60c.'},
-    {type:'type',q:'Type 100c in rands (just the number)',ans:'1',exp:'100c = R1.'},
-    {type:'type',q:'Type the change from 50c if you spend 30c',ans:'20',exp:'50 - 30 = 20c change.'}
-  ]
-};
+DATA['MATHS_GRADE_1_MONEY'] = {title:'Money - Coins',steps:['We use coins to buy things.','Know the value of each coin.','Add coins to find the total.','Make the same amount with different coins.'],examples:[{q:'Two 5c coins make 10c',a:'10c'},{q:'A 20c and a 10c make 30c',a:'30c'}],quiz:[{type:'click',q:'Two 10c coins?',opts:['10c','20c','30c'],ans:'20c',exp:'20c.'},{type:'click',q:'5c + 10c = ?',opts:['10c','15c','20c'],ans:'15c',exp:'15c.'},{type:'click',q:'How many 5c make 20c?',opts:['2','3','4'],ans:'4',exp:'4.'},{type:'click',q:'50c + 20c = ?',opts:['60c','70c','80c'],ans:'70c',exp:'70c.'},{type:'click',q:'Which is more: 30c or 50c?',opts:['30c','50c','same'],ans:'50c',exp:'50c.'},{type:'type',q:'10c + 20c + 5c',ans:'35',exp:'35.'},{type:'type',q:'How many 10c make 50c',ans:'5',exp:'5.'},{type:'type',q:'Three 20c coins',ans:'60',exp:'60.'},{type:'type',q:'100c in rands',ans:'1',exp:'1.'},{type:'type',q:'Change from 50c if spend 30c',ans:'20',exp:'20.'}]};
 
-DATA['MATHS_GRADE_1_TIME'] = {
-  title:'Time - Oclock',
-  steps:['The short hand shows the hour.','The long hand shows the minutes.','When the long hand is on 12 it is oclock.','3 oclock means the short hand is on 3.'],
-  examples:[{q:'Short hand on 4, long on 12 → 4 oclock',a:'4'},{q:'Short hand on 9, long on 12 → 9 oclock',a:'9'}],
-  quiz:[
-    {type:'click',q:'When the short hand is on 2 and long hand on 12, the time is',opts:['2 oclock','12 oclock','1 oclock'],ans:'2 oclock',exp:'Short hand on 2 means 2 oclock.'},
-    {type:'click',q:'What time is it when both hands are on 12?',opts:['12 oclock','6 oclock','3 oclock'],ans:'12 oclock',exp:'Both hands on 12 means 12 oclock.'},
-    {type:'click',q:'The short hand on 7 and long hand on 12 is',opts:['7 oclock','12 oclock','6 oclock'],ans:'7 oclock',exp:'Short hand on 7 = 7 oclock.'},
-    {type:'click',q:'How many hours are in a day?',opts:['12','24','60'],ans:'24',exp:'A full day has 24 hours.'},
-    {type:'click',q:'What comes after 3 oclock?',opts:['2 oclock','4 oclock','5 oclock'],ans:'4 oclock',exp:'After 3 comes 4 oclock.'},
-    {type:'type',q:'Type the hour when short hand is on 5 (oclock)',ans:'5',exp:'5 oclock.'},
-    {type:'type',q:'Type the hour when short hand is on 11',ans:'11',exp:'11 oclock.'},
-    {type:'type',q:'How many minutes in one hour?',ans:'60',exp:'There are 60 minutes in an hour.'},
-    {type:'type',q:'Type the time that comes before 10 oclock',ans:'9',exp:'9 oclock comes before 10.'},
-    {type:'type',q:'Type how many hours from 2 oclock to 5 oclock',ans:'3',exp:'From 2 to 5 is 3 hours.'}
-  ]
-};
+DATA['MATHS_GRADE_1_TIME'] = {title:'Time - Oclock',steps:['The short hand shows the hour.','The long hand shows the minutes.','When the long hand is on 12 it is oclock.','3 oclock means the short hand is on 3.'],examples:[{q:'Short hand on 4, long on 12 → 4 oclock',a:'4'},{q:'Short hand on 9, long on 12 → 9 oclock',a:'9'}],quiz:[{type:'click',q:'Short hand on 2, long on 12 is',opts:['2 oclock','12 oclock','1 oclock'],ans:'2 oclock',exp:'2 oclock.'},{type:'click',q:'Both hands on 12 is',opts:['12 oclock','6 oclock','3 oclock'],ans:'12 oclock',exp:'12 oclock.'},{type:'click',q:'Short hand on 7, long on 12 is',opts:['7 oclock','12 oclock','6 oclock'],ans:'7 oclock',exp:'7 oclock.'},{type:'click',q:'Hours in a day?',opts:['12','24','60'],ans:'24',exp:'24 hours.'},{type:'click',q:'After 3 oclock?',opts:['2 oclock','4 oclock','5 oclock'],ans:'4 oclock',exp:'4 oclock.'},{type:'type',q:'Hour when short hand on 5',ans:'5',exp:'5.'},{type:'type',q:'Hour when short hand on 11',ans:'11',exp:'11.'},{type:'type',q:'Minutes in one hour',ans:'60',exp:'60.'},{type:'type',q:'Time before 10 oclock',ans:'9',exp:'9.'},{type:'type',q:'Hours from 2 to 5 oclock',ans:'3',exp:'3.'}]};
 
-DATA['MATHS_GRADE_1_MEASUREMENT'] = {
-  title:'Measurement',
-  steps:['We measure length, mass and capacity.','Length tells us how long.','Mass tells us how heavy.','Capacity tells us how much liquid fits.'],
-  examples:[{q:'A ruler measures length',a:'length'},{q:'A scale measures mass',a:'mass'}],
-  quiz:[
-    {type:'click',q:'What do we use to measure how long a pencil is?',opts:['Scale','Ruler','Cup'],ans:'Ruler',exp:'A ruler measures length.'},
-    {type:'click',q:'What do we use to measure how heavy a bag is?',opts:['Ruler','Scale','Clock'],ans:'Scale',exp:'A scale measures mass (weight).'},
-    {type:'click',q:'Which is longer: a pencil or a bus?',opts:['Pencil','Bus','Same'],ans:'Bus',exp:'A bus is much longer.'},
-    {type:'click',q:'Which is heavier: a feather or a book?',opts:['Feather','Book','Same'],ans:'Book',exp:'A book is heavier than a feather.'},
-    {type:'click',q:'What measures how much water a bottle holds?',opts:['Length','Mass','Capacity'],ans:'Capacity',exp:'Capacity is how much liquid something holds.'},
-    {type:'type',q:'Type what a ruler measures',ans:'length',exp:'A ruler measures length.'},
-    {type:'type',q:'Type which is shorter: ant or elephant',ans:'ant',exp:'An ant is shorter.'},
-    {type:'type',q:'Type which is lighter: balloon or brick',ans:'balloon',exp:'A balloon is lighter.'},
-    {type:'type',q:'Type the unit we often use for length (cm or kg)',ans:'cm',exp:'Centimetres (cm) measure length.'},
-    {type:'type',q:'Type the unit we often use for mass (cm or kg)',ans:'kg',exp:'Kilograms (kg) measure mass.'}
-  ]
-};
+DATA['MATHS_GRADE_1_MEASUREMENT'] = {title:'Measurement',steps:['We measure length, mass and capacity.','Length tells us how long.','Mass tells us how heavy.','Capacity tells us how much liquid fits.'],examples:[{q:'A ruler measures length',a:'length'},{q:'A scale measures mass',a:'mass'}],quiz:[{type:'click',q:'What measures length of a pencil?',opts:['Scale','Ruler','Cup'],ans:'Ruler',exp:'Ruler.'},{type:'click',q:'What measures how heavy a bag is?',opts:['Ruler','Scale','Clock'],ans:'Scale',exp:'Scale.'},{type:'click',q:'Which is longer: pencil or bus?',opts:['Pencil','Bus','Same'],ans:'Bus',exp:'Bus.'},{type:'click',q:'Which is heavier: feather or book?',opts:['Feather','Book','Same'],ans:'Book',exp:'Book.'},{type:'click',q:'What measures how much water a bottle holds?',opts:['Length','Mass','Capacity'],ans:'Capacity',exp:'Capacity.'},{type:'type',q:'What a ruler measures',ans:'length',exp:'Length.'},{type:'type',q:'Shorter: ant or elephant',ans:'ant',exp:'Ant.'},{type:'type',q:'Lighter: balloon or brick',ans:'balloon',exp:'Balloon.'},{type:'type',q:'Unit for length (cm or kg)',ans:'cm',exp:'cm.'},{type:'type',q:'Unit for mass (cm or kg)',ans:'kg',exp:'kg.'}]};
 
-DATA['MATHS_GRADE_1_SHAPES_2D_3D'] = {
-  title:'Shapes 2D and 3D',
-  steps:['2D shapes are flat.','3D shapes are solid and have thickness.','A circle is 2D, a sphere is 3D.','A square is 2D, a cube is 3D.'],
-  examples:[{q:'A ball is a sphere (3D)',a:'sphere'},{q:'A piece of paper is flat (2D)',a:'2D'}],
-  quiz:[
-    {type:'click',q:'Is a circle 2D or 3D?',opts:['2D','3D','Both'],ans:'2D',exp:'A circle is flat - 2D.'},
-    {type:'click',q:'Is a ball 2D or 3D?',opts:['2D','3D','Both'],ans:'3D',exp:'A ball is solid - a sphere (3D).'},
-    {type:'click',q:'A cube looks like a...',opts:['Circle','Square box','Triangle'],ans:'Square box',exp:'A cube has square faces.'},
-    {type:'click',q:'How many faces does a cube have?',opts:['4','6','8'],ans:'6',exp:'A cube has 6 square faces.'},
-    {type:'click',q:'A can of cool drink is a...',opts:['Sphere','Cylinder','Cube'],ans:'Cylinder',exp:'A can is a cylinder.'},
-    {type:'type',q:'Type 2D or 3D for a triangle',ans:'2D',exp:'A triangle is flat - 2D.'},
-    {type:'type',q:'Type 2D or 3D for a box',ans:'3D',exp:'A box is solid - 3D.'},
-    {type:'type',q:'Type the 3D name for a ball shape',ans:'sphere',exp:'A ball is a sphere.'},
-    {type:'type',q:'How many faces does a cube have?',ans:'6',exp:'Six faces.'},
-    {type:'type',q:'Type the shape of a dice',ans:'cube',exp:'A dice is a cube.'}
-  ]
-};
+DATA['MATHS_GRADE_1_SHAPES_2D_3D'] = {title:'Shapes 2D and 3D',steps:['2D shapes are flat.','3D shapes are solid and have thickness.','A circle is 2D, a sphere is 3D.','A square is 2D, a cube is 3D.'],examples:[{q:'A ball is a sphere (3D)',a:'sphere'},{q:'A piece of paper is flat (2D)',a:'2D'}],quiz:[{type:'click',q:'Is a circle 2D or 3D?',opts:['2D','3D','Both'],ans:'2D',exp:'2D.'},{type:'click',q:'Is a ball 2D or 3D?',opts:['2D','3D','Both'],ans:'3D',exp:'3D.'},{type:'click',q:'A cube looks like a...',opts:['Circle','Square box','Triangle'],ans:'Square box',exp:'Square box.'},{type:'click',q:'How many faces does a cube have?',opts:['4','6','8'],ans:'6',exp:'6 faces.'},{type:'click',q:'A can of cool drink is a...',opts:['Sphere','Cylinder','Cube'],ans:'Cylinder',exp:'Cylinder.'},{type:'type',q:'2D or 3D for a triangle',ans:'2D',exp:'2D.'},{type:'type',q:'2D or 3D for a box',ans:'3D',exp:'3D.'},{type:'type',q:'3D name for a ball',ans:'sphere',exp:'Sphere.'},{type:'type',q:'How many faces does a cube have?',ans:'6',exp:'6.'},{type:'type',q:'Shape of a dice',ans:'cube',exp:'Cube.'}]};
 
-/* ===== GRADE 2 MATHS (sample of full unique set) ===== */
-DATA['MATHS_GRADE_2_NUMBERS_TO_200'] = {
-  title:'Numbers to 200',
-  steps:['We can count past 100.','150 is one hundred and fifty.','200 is two hundred.','Place value still works: hundreds, tens, units.'],
-  examples:[{q:'What comes after 199?',a:'200'},{q:'100 + 50 = 150',a:'150'}],
-  quiz:[
-    {type:'click',q:'What number comes after 149?',opts:['148','150','160'],ans:'150',exp:'After 149 is 150.'},
-    {type:'click',q:'What is 100 + 70?',opts:['160','170','180'],ans:'170',exp:'100 + 70 = 170.'},
-    {type:'click',q:'Which is bigger: 185 or 158?',opts:['185','158','same'],ans:'185',exp:'185 is bigger.'},
-    {type:'click',q:'How many tens in 140?',opts:['4','14','40'],ans:'14',exp:'140 has 14 tens (or 1 hundred and 4 tens).'},
-    {type:'click',q:'What is 10 more than 190?',opts:['180','200','210'],ans:'200',exp:'190 + 10 = 200.'},
-    {type:'type',q:'Type the number after 199',ans:'200',exp:'200 comes after 199.'},
-    {type:'type',q:'Type 20 less than 180',ans:'160',exp:'180 - 20 = 160.'},
-    {type:'type',q:'Type the number between 124 and 126',ans:'125',exp:'125 is between them.'},
-    {type:'type',q:'How many hundreds in 200?',ans:'2',exp:'200 has 2 hundreds.'},
-    {type:'type',q:'Type 50 more than 130',ans:'180',exp:'130 + 50 = 180.'}
-  ]
-};
+/* ========== GRADE 2-6 KEY TOPICS ========== */
+DATA['MATHS_GRADE_2_NUMBERS_TO_200'] = {title:'Numbers to 200',steps:['We can count past 100.','150 is one hundred and fifty.','200 is two hundred.','Place value: hundreds, tens, units.'],examples:[{q:'What comes after 199?',a:'200'},{q:'100 + 50 = 150',a:'150'}],quiz:[{type:'click',q:'After 149?',opts:['148','150','160'],ans:'150',exp:'150.'},{type:'click',q:'100 + 70 = ?',opts:['160','170','180'],ans:'170',exp:'170.'},{type:'click',q:'Bigger: 185 or 158?',opts:['185','158','same'],ans:'185',exp:'185.'},{type:'click',q:'Tens in 140?',opts:['4','14','40'],ans:'14',exp:'14 tens.'},{type:'click',q:'10 more than 190?',opts:['180','200','210'],ans:'200',exp:'200.'},{type:'type',q:'After 199',ans:'200',exp:'200.'},{type:'type',q:'20 less than 180',ans:'160',exp:'160.'},{type:'type',q:'Between 124 and 126',ans:'125',exp:'125.'},{type:'type',q:'Hundreds in 200',ans:'2',exp:'2.'},{type:'type',q:'50 more than 130',ans:'180',exp:'180.'}]};
 
-DATA['MATHS_GRADE_2_ADDITION_2DIGIT'] = {
-  title:'Addition of 2-digit Numbers',
-  steps:['Line up the tens and units.','Add the units first.','Then add the tens.','If units make 10 or more, carry 1 ten.'],
-  examples:[{q:'23 + 14 = 37',a:'37'},{q:'45 + 27 = 72',a:'72'}],
-  quiz:[
-    {type:'click',q:'25 + 13 = ?',opts:['37','38','48'],ans:'38',exp:'25 + 13 = 38.'},
-    {type:'click',q:'42 + 35 = ?',opts:['76','77','87'],ans:'77',exp:'42 + 35 = 77.'},
-    {type:'click',q:'56 + 23 = ?',opts:['78','79','89'],ans:'79',exp:'56 + 23 = 79.'},
-    {type:'click',q:'34 + 48 = ?',opts:['72','82','84'],ans:'82',exp:'34 + 48 = 82 (carry 1).'},
-    {type:'click',q:'67 + 15 = ?',opts:['72','82','92'],ans:'82',exp:'67 + 15 = 82.'},
-    {type:'type',q:'Type the answer: 31 + 26',ans:'57',exp:'31 + 26 = 57.'},
-    {type:'type',q:'Type the answer: 54 + 29',ans:'83',exp:'54 + 29 = 83.'},
-    {type:'type',q:'Type the answer: 48 + 37',ans:'85',exp:'48 + 37 = 85.'},
-    {type:'type',q:'Type the answer: 62 + 19',ans:'81',exp:'62 + 19 = 81.'},
-    {type:'type',q:'Type the answer: 75 + 16',ans:'91',exp:'75 + 16 = 91.'}
-  ]
-};
+DATA['MATHS_GRADE_2_ADDITION_2DIGIT'] = {title:'Addition of 2-digit Numbers',steps:['Line up the tens and units.','Add the units first.','Then add the tens.','If units make 10 or more, carry 1 ten.'],examples:[{q:'23 + 14 = 37',a:'37'},{q:'45 + 27 = 72',a:'72'}],quiz:[{type:'click',q:'25 + 13 = ?',opts:['37','38','48'],ans:'38',exp:'38.'},{type:'click',q:'42 + 35 = ?',opts:['76','77','87'],ans:'77',exp:'77.'},{type:'click',q:'56 + 23 = ?',opts:['78','79','89'],ans:'79',exp:'79.'},{type:'click',q:'34 + 48 = ?',opts:['72','82','84'],ans:'82',exp:'82.'},{type:'click',q:'67 + 15 = ?',opts:['72','82','92'],ans:'82',exp:'82.'},{type:'type',q:'31 + 26',ans:'57',exp:'57.'},{type:'type',q:'54 + 29',ans:'83',exp:'83.'},{type:'type',q:'48 + 37',ans:'85',exp:'85.'},{type:'type',q:'62 + 19',ans:'81',exp:'81.'},{type:'type',q:'75 + 16',ans:'91',exp:'91.'}]};
 
-DATA['MATHS_GRADE_2_SUBTRACTION_2DIGIT'] = {
-  title:'Subtraction of 2-digit Numbers',
-  steps:['Line up the numbers.','Subtract units first.','Then subtract tens.','If you cannot subtract units, borrow from the tens.'],
-  examples:[{q:'45 - 12 = 33',a:'33'},{q:'50 - 17 = 33',a:'33'}],
-  quiz:[
-    {type:'click',q:'48 - 15 = ?',opts:['32','33','34'],ans:'33',exp:'48 - 15 = 33.'},
-    {type:'click',q:'56 - 23 = ?',opts:['32','33','34'],ans:'33',exp:'56 - 23 = 33.'},
-    {type:'click',q:'70 - 25 = ?',opts:['45','55','35'],ans:'45',exp:'70 - 25 = 45.'},
-    {type:'click',q:'63 - 28 = ?',opts:['35','45','25'],ans:'35',exp:'63 - 28 = 35 (borrow).'},
-    {type:'click',q:'82 - 47 = ?',opts:['35','45','25'],ans:'35',exp:'82 - 47 = 35.'},
-    {type:'type',q:'Type the answer: 59 - 14',ans:'45',exp:'59 - 14 = 45.'},
-    {type:'type',q:'Type the answer: 76 - 39',ans:'37',exp:'76 - 39 = 37.'},
-    {type:'type',q:'Type the answer: 90 - 46',ans:'44',exp:'90 - 46 = 44.'},
-    {type:'type',q:'Type the answer: 65 - 27',ans:'38',exp:'65 - 27 = 38.'},
-    {type:'type',q:'Type the answer: 81 - 35',ans:'46',exp:'81 - 35 = 46.'}
-  ]
-};
+DATA['MATHS_GRADE_2_SUBTRACTION_2DIGIT'] = {title:'Subtraction of 2-digit Numbers',steps:['Line up the numbers.','Subtract units first.','Then subtract tens.','If you cannot subtract units, borrow from the tens.'],examples:[{q:'45 - 12 = 33',a:'33'},{q:'50 - 17 = 33',a:'33'}],quiz:[{type:'click',q:'48 - 15 = ?',opts:['32','33','34'],ans:'33',exp:'33.'},{type:'click',q:'56 - 23 = ?',opts:['32','33','34'],ans:'33',exp:'33.'},{type:'click',q:'70 - 25 = ?',opts:['45','55','35'],ans:'45',exp:'45.'},{type:'click',q:'63 - 28 = ?',opts:['35','45','25'],ans:'35',exp:'35.'},{type:'click',q:'82 - 47 = ?',opts:['35','45','25'],ans:'35',exp:'35.'},{type:'type',q:'59 - 14',ans:'45',exp:'45.'},{type:'type',q:'76 - 39',ans:'37',exp:'37.'},{type:'type',q:'90 - 46',ans:'44',exp:'44.'},{type:'type',q:'65 - 27',ans:'38',exp:'38.'},{type:'type',q:'81 - 35',ans:'46',exp:'46.'}]};
 
-DATA['MATHS_GRADE_2_MULTIPLICATION_2_5_10'] = {
-  title:'Multiplication ×2, ×5, ×10',
-  steps:['Multiplication is repeated addition.','2 × 4 means 2 + 2 + 2 + 2.','×5 and ×10 follow patterns.','Learn the tables by heart.'],
-  examples:[{q:'3 × 2 = 6',a:'6'},{q:'4 × 5 = 20',a:'20'}],
-  quiz:[
-    {type:'click',q:'4 × 2 = ?',opts:['6','8','10'],ans:'8',exp:'4 × 2 = 8.'},
-    {type:'click',q:'3 × 5 = ?',opts:['12','15','18'],ans:'15',exp:'3 × 5 = 15.'},
-    {type:'click',q:'6 × 10 = ?',opts:['50','60','70'],ans:'60',exp:'6 × 10 = 60.'},
-    {type:'click',q:'7 × 2 = ?',opts:['12','14','16'],ans:'14',exp:'7 × 2 = 14.'},
-    {type:'click',q:'5 × 5 = ?',opts:['20','25','30'],ans:'25',exp:'5 × 5 = 25.'},
-    {type:'type',q:'Type the answer: 8 × 2',ans:'16',exp:'8 × 2 = 16.'},
-    {type:'type',q:'Type the answer: 4 × 5',ans:'20',exp:'4 × 5 = 20.'},
-    {type:'type',q:'Type the answer: 9 × 10',ans:'90',exp:'9 × 10 = 90.'},
-    {type:'type',q:'Type the answer: 6 × 5',ans:'30',exp:'6 × 5 = 30.'},
-    {type:'type',q:'Type the answer: 10 × 10',ans:'100',exp:'10 × 10 = 100.'}
-  ]
-};
+DATA['MATHS_GRADE_2_MULTIPLICATION_2_5_10'] = {title:'Multiplication ×2, ×5, ×10',steps:['Multiplication is repeated addition.','2 × 4 means 2 + 2 + 2 + 2.','×5 and ×10 follow patterns.','Learn the tables by heart.'],examples:[{q:'3 × 2 = 6',a:'6'},{q:'4 × 5 = 20',a:'20'}],quiz:[{type:'click',q:'4 × 2 = ?',opts:['6','8','10'],ans:'8',exp:'8.'},{type:'click',q:'3 × 5 = ?',opts:['12','15','18'],ans:'15',exp:'15.'},{type:'click',q:'6 × 10 = ?',opts:['50','60','70'],ans:'60',exp:'60.'},{type:'click',q:'7 × 2 = ?',opts:['12','14','16'],ans:'14',exp:'14.'},{type:'click',q:'5 × 5 = ?',opts:['20','25','30'],ans:'25',exp:'25.'},{type:'type',q:'8 × 2',ans:'16',exp:'16.'},{type:'type',q:'4 × 5',ans:'20',exp:'20.'},{type:'type',q:'9 × 10',ans:'90',exp:'90.'},{type:'type',q:'6 × 5',ans:'30',exp:'30.'},{type:'type',q:'10 × 10',ans:'100',exp:'100.'}]};
 
-DATA['MATHS_GRADE_2_DIVISION_SHARING'] = {
-  title:'Division - Sharing',
-  steps:['Division is sharing equally.','12 shared by 3 means 3 groups of 4.','The answer is how many in each group.','Or how many groups you can make.'],
-  examples:[{q:'10 shared by 2 = 5',a:'5'},{q:'15 ÷ 5 = 3',a:'3'}],
-  quiz:[
-    {type:'click',q:'8 shared by 2 = ?',opts:['3','4','5'],ans:'4',exp:'8 ÷ 2 = 4.'},
-    {type:'click',q:'12 ÷ 3 = ?',opts:['3','4','6'],ans:'4',exp:'12 ÷ 3 = 4.'},
-    {type:'click',q:'20 ÷ 5 = ?',opts:['3','4','5'],ans:'4',exp:'20 ÷ 5 = 4.'},
-    {type:'click',q:'16 ÷ 4 = ?',opts:['3','4','5'],ans:'4',exp:'16 ÷ 4 = 4.'},
-    {type:'click',q:'18 ÷ 2 = ?',opts:['8','9','10'],ans:'9',exp:'18 ÷ 2 = 9.'},
-    {type:'type',q:'Type the answer: 14 ÷ 2',ans:'7',exp:'14 ÷ 2 = 7.'},
-    {type:'type',q:'Type the answer: 15 ÷ 3',ans:'5',exp:'15 ÷ 3 = 5.'},
-    {type:'type',q:'Type the answer: 25 ÷ 5',ans:'5',exp:'25 ÷ 5 = 5.'},
-    {type:'type',q:'Type the answer: 30 ÷ 10',ans:'3',exp:'30 ÷ 10 = 3.'},
-    {type:'type',q:'Type the answer: 24 ÷ 4',ans:'6',exp:'24 ÷ 4 = 6.'}
-  ]
-};
+DATA['MATHS_GRADE_2_DIVISION_SHARING'] = {title:'Division - Sharing',steps:['Division is sharing equally.','12 shared by 3 means 3 groups of 4.','The answer is how many in each group.'],examples:[{q:'10 shared by 2 = 5',a:'5'},{q:'15 ÷ 5 = 3',a:'3'}],quiz:[{type:'click',q:'8 shared by 2 = ?',opts:['3','4','5'],ans:'4',exp:'4.'},{type:'click',q:'12 ÷ 3 = ?',opts:['3','4','6'],ans:'4',exp:'4.'},{type:'click',q:'20 ÷ 5 = ?',opts:['3','4','5'],ans:'4',exp:'4.'},{type:'click',q:'16 ÷ 4 = ?',opts:['3','4','5'],ans:'4',exp:'4.'},{type:'click',q:'18 ÷ 2 = ?',opts:['8','9','10'],ans:'9',exp:'9.'},{type:'type',q:'14 ÷ 2',ans:'7',exp:'7.'},{type:'type',q:'15 ÷ 3',ans:'5',exp:'5.'},{type:'type',q:'25 ÷ 5',ans:'5',exp:'5.'},{type:'type',q:'30 ÷ 10',ans:'3',exp:'3.'},{type:'type',q:'24 ÷ 4',ans:'6',exp:'6.'}]};
 
-DATA['MATHS_GRADE_2_FRACTIONS'] = {
-  title:'Fractions - Halves and Quarters',
-  steps:['A half is one of two equal parts.','A quarter is one of four equal parts.','1/2 + 1/2 = 1 whole.','1/4 + 1/4 + 1/4 + 1/4 = 1 whole.'],
-  examples:[{q:'Half of 8 is 4',a:'4'},{q:'A quarter of 12 is 3',a:'3'}],
-  quiz:[
-    {type:'click',q:'What is half of 6?',opts:['2','3','4'],ans:'3',exp:'Half of 6 is 3.'},
-    {type:'click',q:'What is a quarter of 8?',opts:['1','2','4'],ans:'2',exp:'A quarter of 8 is 2.'},
-    {type:'click',q:'How many halves make a whole?',opts:['1','2','4'],ans:'2',exp:'Two halves make one whole.'},
-    {type:'click',q:'How many quarters make a whole?',opts:['2','3','4'],ans:'4',exp:'Four quarters make one whole.'},
-    {type:'click',q:'Half of 10 is?',opts:['4','5','6'],ans:'5',exp:'Half of 10 is 5.'},
-    {type:'type',q:'Type half of 12',ans:'6',exp:'Half of 12 is 6.'},
-    {type:'type',q:'Type a quarter of 16',ans:'4',exp:'A quarter of 16 is 4.'},
-    {type:'type',q:'Type how many halves in 1 whole',ans:'2',exp:'Two halves.'},
-    {type:'type',q:'Type how many quarters in 1 whole',ans:'4',exp:'Four quarters.'},
-    {type:'type',q:'Type half of 20',ans:'10',exp:'Half of 20 is 10.'}
-  ]
-};
+DATA['MATHS_GRADE_2_FRACTIONS'] = {title:'Fractions - Halves and Quarters',steps:['A half is one of two equal parts.','A quarter is one of four equal parts.','1/2 + 1/2 = 1 whole.','1/4 + 1/4 + 1/4 + 1/4 = 1 whole.'],examples:[{q:'Half of 8 is 4',a:'4'},{q:'A quarter of 12 is 3',a:'3'}],quiz:[{type:'click',q:'Half of 6?',opts:['2','3','4'],ans:'3',exp:'3.'},{type:'click',q:'Quarter of 8?',opts:['1','2','4'],ans:'2',exp:'2.'},{type:'click',q:'How many halves make a whole?',opts:['1','2','4'],ans:'2',exp:'2.'},{type:'click',q:'How many quarters make a whole?',opts:['2','3','4'],ans:'4',exp:'4.'},{type:'click',q:'Half of 10?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'type',q:'Half of 12',ans:'6',exp:'6.'},{type:'type',q:'Quarter of 16',ans:'4',exp:'4.'},{type:'type',q:'Halves in 1 whole',ans:'2',exp:'2.'},{type:'type',q:'Quarters in 1 whole',ans:'4',exp:'4.'},{type:'type',q:'Half of 20',ans:'10',exp:'10.'}]};
 
-/* ===== GRADE 3-6 MATHS - KEY TOPICS (unique IDs) ===== */
-DATA['MATHS_GRADE_3_MULTIPLICATION_TABLES'] = {
-  title:'Multiplication Tables 1-10',
-  steps:['Learn each table from 1 to 10.','Practice until you know them by heart.','Use patterns to help remember.','×1 is easy, ×10 ends with 0.'],
-  examples:[{q:'7 × 8 = 56',a:'56'},{q:'9 × 6 = 54',a:'54'}],
-  quiz:[
-    {type:'click',q:'6 × 7 = ?',opts:['40','42','48'],ans:'42',exp:'6 × 7 = 42.'},
-    {type:'click',q:'8 × 8 = ?',opts:['56','64','72'],ans:'64',exp:'8 × 8 = 64.'},
-    {type:'click',q:'9 × 5 = ?',opts:['40','45','50'],ans:'45',exp:'9 × 5 = 45.'},
-    {type:'click',q:'7 × 9 = ?',opts:['56','63','72'],ans:'63',exp:'7 × 9 = 63.'},
-    {type:'click',q:'4 × 9 = ?',opts:['32','36','40'],ans:'36',exp:'4 × 9 = 36.'},
-    {type:'type',q:'Type the answer: 8 × 6',ans:'48',exp:'8 × 6 = 48.'},
-    {type:'type',q:'Type the answer: 9 × 7',ans:'63',exp:'9 × 7 = 63.'},
-    {type:'type',q:'Type the answer: 5 × 8',ans:'40',exp:'5 × 8 = 40.'},
-    {type:'type',q:'Type the answer: 3 × 9',ans:'27',exp:'3 × 9 = 27.'},
-    {type:'type',q:'Type the answer: 10 × 7',ans:'70',exp:'10 × 7 = 70.'}
-  ]
-};
+DATA['MATHS_GRADE_3_MULTIPLICATION_TABLES'] = {title:'Multiplication Tables 1-10',steps:['Learn each table from 1 to 10.','Practice until you know them by heart.','Use patterns to help remember.','×1 is easy, ×10 ends with 0.'],examples:[{q:'7 × 8 = 56',a:'56'},{q:'9 × 6 = 54',a:'54'}],quiz:[{type:'click',q:'6 × 7 = ?',opts:['40','42','48'],ans:'42',exp:'42.'},{type:'click',q:'8 × 8 = ?',opts:['56','64','72'],ans:'64',exp:'64.'},{type:'click',q:'9 × 5 = ?',opts:['40','45','50'],ans:'45',exp:'45.'},{type:'click',q:'7 × 9 = ?',opts:['56','63','72'],ans:'63',exp:'63.'},{type:'click',q:'4 × 9 = ?',opts:['32','36','40'],ans:'36',exp:'36.'},{type:'type',q:'8 × 6',ans:'48',exp:'48.'},{type:'type',q:'9 × 7',ans:'63',exp:'63.'},{type:'type',q:'5 × 8',ans:'40',exp:'40.'},{type:'type',q:'3 × 9',ans:'27',exp:'27.'},{type:'type',q:'10 × 7',ans:'70',exp:'70.'}]};
 
-DATA['MATHS_GRADE_4_VERTICAL_ADDITION'] = {
-  title:'Vertical Addition 4-digit',
-  steps:['Write the numbers one under the other.','Line up units, tens, hundreds, thousands.','Add from right to left.','Carry when the sum is 10 or more.'],
-  examples:[{q:'2345 + 1678',a:'4023'},{q:'1567 + 2890',a:'4457'}],
-  quiz:[
-    {type:'click',q:'1234 + 2567 = ?',opts:['3701','3801','3901'],ans:'3801',exp:'1234 + 2567 = 3801.'},
-    {type:'click',q:'3456 + 1234 = ?',opts:['4680','4690','4780'],ans:'4690',exp:'3456 + 1234 = 4690.'},
-    {type:'click',q:'5678 + 2111 = ?',opts:['7789','7799','7889'],ans:'7789',exp:'5678 + 2111 = 7789.'},
-    {type:'click',q:'999 + 1 = ?',opts:['1000','999','1001'],ans:'1000',exp:'999 + 1 = 1000.'},
-    {type:'click',q:'2500 + 3500 = ?',opts:['5000','6000','7000'],ans:'6000',exp:'2500 + 3500 = 6000.'},
-    {type:'type',q:'Type the answer: 1425 + 2536',ans:'3961',exp:'1425 + 2536 = 3961.'},
-    {type:'type',q:'Type the answer: 3089 + 1702',ans:'4791',exp:'3089 + 1702 = 4791.'},
-    {type:'type',q:'Type the answer: 4567 + 3210',ans:'7777',exp:'4567 + 3210 = 7777.'},
-    {type:'type',q:'Type the answer: 1890 + 2110',ans:'4000',exp:'1890 + 2110 = 4000.'},
-    {type:'type',q:'Type the answer: 6754 + 2145',ans:'8899',exp:'6754 + 2145 = 8899.'}
-  ]
-};
+DATA['MATHS_GRADE_4_VERTICAL_ADDITION'] = {title:'Vertical Addition 4-digit',steps:['Write the numbers one under the other.','Line up units, tens, hundreds, thousands.','Add from right to left.','Carry when the sum is 10 or more.'],examples:[{q:'2345 + 1678',a:'4023'},{q:'1567 + 2890',a:'4457'}],quiz:[{type:'click',q:'1234 + 2567 = ?',opts:['3701','3801','3901'],ans:'3801',exp:'3801.'},{type:'click',q:'3456 + 1234 = ?',opts:['4680','4690','4780'],ans:'4690',exp:'4690.'},{type:'click',q:'5678 + 2111 = ?',opts:['7789','7799','7889'],ans:'7789',exp:'7789.'},{type:'click',q:'999 + 1 = ?',opts:['1000','999','1001'],ans:'1000',exp:'1000.'},{type:'click',q:'2500 + 3500 = ?',opts:['5000','6000','7000'],ans:'6000',exp:'6000.'},{type:'type',q:'1425 + 2536',ans:'3961',exp:'3961.'},{type:'type',q:'3089 + 1702',ans:'4791',exp:'4791.'},{type:'type',q:'4567 + 3210',ans:'7777',exp:'7777.'},{type:'type',q:'1890 + 2110',ans:'4000',exp:'4000.'},{type:'type',q:'6754 + 2145',ans:'8899',exp:'8899.'}]};
 
-DATA['MATHS_GRADE_4_VERTICAL_SUBTRACTION'] = {
-  title:'Vertical Subtraction 4-digit',
-  steps:['Write the larger number on top.','Subtract from right to left.','Borrow when the top digit is smaller.','Check by adding your answer to the bottom number.'],
-  examples:[{q:'4567 - 1234 = 3333',a:'3333'},{q:'5000 - 1234 = 3766',a:'3766'}],
-  quiz:[
-    {type:'click',q:'4567 - 1234 = ?',opts:['3333','3233','3433'],ans:'3333',exp:'4567 - 1234 = 3333.'},
-    {type:'click',q:'8000 - 3456 = ?',opts:['4544','4545','4554'],ans:'4544',exp:'8000 - 3456 = 4544.'},
-    {type:'click',q:'6723 - 2510 = ?',opts:['4213','4212','4313'],ans:'4213',exp:'6723 - 2510 = 4213.'},
-    {type:'click',q:'9000 - 1 = ?',opts:['8999','9001','8998'],ans:'8999',exp:'9000 - 1 = 8999.'},
-    {type:'click',q:'5555 - 2222 = ?',opts:['3333','3332','3233'],ans:'3333',exp:'5555 - 2222 = 3333.'},
-    {type:'type',q:'Type the answer: 7845 - 3621',ans:'4224',exp:'7845 - 3621 = 4224.'},
-    {type:'type',q:'Type the answer: 6000 - 2789',ans:'3211',exp:'6000 - 2789 = 3211.'},
-    {type:'type',q:'Type the answer: 9123 - 4500',ans:'4623',exp:'9123 - 4500 = 4623.'},
-    {type:'type',q:'Type the answer: 7777 - 3333',ans:'4444',exp:'7777 - 3333 = 4444.'},
-    {type:'type',q:'Type the answer: 5000 - 1234',ans:'3766',exp:'5000 - 1234 = 3766.'}
-  ]
-};
+DATA['MATHS_GRADE_4_VERTICAL_SUBTRACTION'] = {title:'Vertical Subtraction 4-digit',steps:['Write the larger number on top.','Subtract from right to left.','Borrow when the top digit is smaller.','Check by adding your answer to the bottom number.'],examples:[{q:'4567 - 1234 = 3333',a:'3333'},{q:'5000 - 1234 = 3766',a:'3766'}],quiz:[{type:'click',q:'4567 - 1234 = ?',opts:['3333','3233','3433'],ans:'3333',exp:'3333.'},{type:'click',q:'8000 - 3456 = ?',opts:['4544','4545','4554'],ans:'4544',exp:'4544.'},{type:'click',q:'6723 - 2510 = ?',opts:['4213','4212','4313'],ans:'4213',exp:'4213.'},{type:'click',q:'9000 - 1 = ?',opts:['8999','9001','8998'],ans:'8999',exp:'8999.'},{type:'click',q:'5555 - 2222 = ?',opts:['3333','3332','3233'],ans:'3333',exp:'3333.'},{type:'type',q:'7845 - 3621',ans:'4224',exp:'4224.'},{type:'type',q:'6000 - 2789',ans:'3211',exp:'3211.'},{type:'type',q:'9123 - 4500',ans:'4623',exp:'4623.'},{type:'type',q:'7777 - 3333',ans:'4444',exp:'4444.'},{type:'type',q:'5000 - 1234',ans:'3766',exp:'3766.'}]};
 
-DATA['MATHS_GRADE_5_VERTICAL_MULTIPLICATION'] = {
-  title:'Vertical Multiplication',
-  steps:['Write the numbers one under the other.','Multiply the top number by the units digit first.','Then multiply by the tens digit (remember the place).','Add the two partial products.'],
-  examples:[{q:'23 × 4 = 92',a:'92'},{q:'45 × 12 = 540',a:'540'}],
-  quiz:[
-    {type:'click',q:'24 × 3 = ?',opts:['62','72','82'],ans:'72',exp:'24 × 3 = 72.'},
-    {type:'click',q:'35 × 4 = ?',opts:['130','140','150'],ans:'140',exp:'35 × 4 = 140.'},
-    {type:'click',q:'16 × 5 = ?',opts:['70','80','90'],ans:'80',exp:'16 × 5 = 80.'},
-    {type:'click',q:'42 × 6 = ?',opts:['242','252','262'],ans:'252',exp:'42 × 6 = 252.'},
-    {type:'click',q:'28 × 7 = ?',opts:['186','196','206'],ans:'196',exp:'28 × 7 = 196.'},
-    {type:'type',q:'Type the answer: 33 × 4',ans:'132',exp:'33 × 4 = 132.'},
-    {type:'type',q:'Type the answer: 25 × 8',ans:'200',exp:'25 × 8 = 200.'},
-    {type:'type',q:'Type the answer: 47 × 5',ans:'235',exp:'47 × 5 = 235.'},
-    {type:'type',q:'Type the answer: 36 × 9',ans:'324',exp:'36 × 9 = 324.'},
-    {type:'type',q:'Type the answer: 15 × 12',ans:'180',exp:'15 × 12 = 180.'}
-  ]
-};
+DATA['MATHS_GRADE_5_VERTICAL_MULTIPLICATION'] = {title:'Vertical Multiplication',steps:['Write the numbers one under the other.','Multiply the top number by the units digit first.','Then multiply by the tens digit.','Add the two partial products.'],examples:[{q:'23 × 4 = 92',a:'92'},{q:'45 × 12 = 540',a:'540'}],quiz:[{type:'click',q:'24 × 3 = ?',opts:['62','72','82'],ans:'72',exp:'72.'},{type:'click',q:'35 × 4 = ?',opts:['130','140','150'],ans:'140',exp:'140.'},{type:'click',q:'16 × 5 = ?',opts:['70','80','90'],ans:'80',exp:'80.'},{type:'click',q:'42 × 6 = ?',opts:['242','252','262'],ans:'252',exp:'252.'},{type:'click',q:'28 × 7 = ?',opts:['186','196','206'],ans:'196',exp:'196.'},{type:'type',q:'33 × 4',ans:'132',exp:'132.'},{type:'type',q:'25 × 8',ans:'200',exp:'200.'},{type:'type',q:'47 × 5',ans:'235',exp:'235.'},{type:'type',q:'36 × 9',ans:'324',exp:'324.'},{type:'type',q:'15 × 12',ans:'180',exp:'180.'}]};
 
-DATA['MATHS_GRADE_5_LONG_DIVISION'] = {
-  title:'Long Division',
-  steps:[
-    'Write the dividend inside the division bracket and the divisor outside.',
-    'Ask: How many times does the divisor go into the first digit(s)?',
-    'Multiply and subtract. Bring down the next digit.',
-    'Repeat until there are no more digits. Write the remainder if any.'
-  ],
-  examples:[
-    {q:'How many times does 6 go into 12? → 2 times. 2 × 6 = 12.',a:'2'},
-    {q:'84 ÷ 4 = 21 (step by step)',a:'21'}
-  ],
-  quiz:[
-    {type:'click',q:'How many times does 5 go into 15?',opts:['2','3','4'],ans:'3',exp:'5 × 3 = 15. So 3 times.'},
-    {type:'click',q:'How many times does 6 go into 24?',opts:['3','4','5'],ans:'4',exp:'6 × 4 = 24.'},
-    {type:'click',q:'72 ÷ 8 = ?',opts:['8','9','10'],ans:'9',exp:'8 × 9 = 72.'},
-    {type:'click',q:'56 ÷ 7 = ?',opts:['7','8','9'],ans:'8',exp:'7 × 8 = 56.'},
-    {type:'click',q:'How many times does 4 go into 36?',opts:['8','9','10'],ans:'9',exp:'4 × 9 = 36.'},
-    {type:'type',q:'Type how many times 3 goes into 21',ans:'7',exp:'3 × 7 = 21.'},
-    {type:'type',q:'Type the answer: 48 ÷ 6',ans:'8',exp:'6 × 8 = 48.'},
-    {type:'type',q:'Type the answer: 63 ÷ 9',ans:'7',exp:'9 × 7 = 63.'},
-    {type:'type',q:'Type the answer: 45 ÷ 5',ans:'9',exp:'5 × 9 = 45.'},
-    {type:'type',q:'Type the answer: 81 ÷ 9',ans:'9',exp:'9 × 9 = 81.'}
-  ]
-};
+DATA['MATHS_GRADE_5_LONG_DIVISION'] = {title:'Long Division',steps:['Write the dividend inside the division bracket and the divisor outside.','Ask: How many times does the divisor go into the first digit(s)?','Multiply and subtract. Bring down the next digit.','Repeat until there are no more digits.'],examples:[{q:'How many times does 6 go into 12? → 2 times.',a:'2'},{q:'84 ÷ 4 = 21',a:'21'}],quiz:[{type:'click',q:'How many times does 5 go into 15?',opts:['2','3','4'],ans:'3',exp:'3 times.'},{type:'click',q:'How many times does 6 go into 24?',opts:['3','4','5'],ans:'4',exp:'4 times.'},{type:'click',q:'72 ÷ 8 = ?',opts:['8','9','10'],ans:'9',exp:'9.'},{type:'click',q:'56 ÷ 7 = ?',opts:['7','8','9'],ans:'8',exp:'8.'},{type:'click',q:'How many times does 4 go into 36?',opts:['8','9','10'],ans:'9',exp:'9 times.'},{type:'type',q:'How many times 3 goes into 21',ans:'7',exp:'7.'},{type:'type',q:'48 ÷ 6',ans:'8',exp:'8.'},{type:'type',q:'63 ÷ 9',ans:'7',exp:'7.'},{type:'type',q:'45 ÷ 5',ans:'9',exp:'9.'},{type:'type',q:'81 ÷ 9',ans:'9',exp:'9.'}]};
 
-DATA['MATHS_GRADE_5_FRACTIONS'] = {
-  title:'Fractions',
-  steps:['A fraction has a numerator (top) and denominator (bottom).','The denominator tells how many equal parts.','Equivalent fractions are the same value.','Add and subtract fractions with the same denominator.'],
-  examples:[{q:'1/2 = 2/4',a:'equivalent'},{q:'2/5 + 1/5 = 3/5',a:'3/5'}],
-  quiz:[
-    {type:'click',q:'What is 1/2 of 10?',opts:['4','5','6'],ans:'5',exp:'Half of 10 is 5.'},
-    {type:'click',q:'Which is equivalent to 1/2?',opts:['1/3','2/4','3/5'],ans:'2/4',exp:'2/4 is the same as 1/2.'},
-    {type:'click',q:'2/8 + 3/8 = ?',opts:['4/8','5/8','6/8'],ans:'5/8',exp:'2 + 3 = 5, so 5/8.'},
-    {type:'click',q:'Which fraction is bigger: 1/3 or 1/4?',opts:['1/3','1/4','same'],ans:'1/3',exp:'1/3 is bigger than 1/4.'},
-    {type:'click',q:'3/4 of 20 = ?',opts:['12','15','18'],ans:'15',exp:'20 ÷ 4 = 5, 5 × 3 = 15.'},
-    {type:'type',q:'Type 1/2 of 16',ans:'8',exp:'Half of 16 is 8.'},
-    {type:'type',q:'Type the missing number: 1/3 = ?/6',ans:'2',exp:'1/3 = 2/6.'},
-    {type:'type',q:'Type the answer: 3/7 + 2/7',ans:'5/7',exp:'3 + 2 = 5, so 5/7.'},
-    {type:'type',q:'Type 2/5 of 25',ans:'10',exp:'25 ÷ 5 = 5, 5 × 2 = 10.'},
-    {type:'type',q:'Type the bigger fraction: 2/5 or 3/5',ans:'3/5',exp:'3/5 is bigger.'}
-  ]
-};
+DATA['MATHS_GRADE_5_FRACTIONS'] = {title:'Fractions',steps:['A fraction has a numerator (top) and denominator (bottom).','The denominator tells how many equal parts.','Equivalent fractions are the same value.','Add and subtract fractions with the same denominator.'],examples:[{q:'1/2 = 2/4',a:'equivalent'},{q:'2/5 + 1/5 = 3/5',a:'3/5'}],quiz:[{type:'click',q:'1/2 of 10?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'Equivalent to 1/2?',opts:['1/3','2/4','3/5'],ans:'2/4',exp:'2/4.'},{type:'click',q:'2/8 + 3/8 = ?',opts:['4/8','5/8','6/8'],ans:'5/8',exp:'5/8.'},{type:'click',q:'Bigger: 1/3 or 1/4?',opts:['1/3','1/4','same'],ans:'1/3',exp:'1/3.'},{type:'click',q:'3/4 of 20 = ?',opts:['12','15','18'],ans:'15',exp:'15.'},{type:'type',q:'1/2 of 16',ans:'8',exp:'8.'},{type:'type',q:'1/3 = ?/6',ans:'2',exp:'2.'},{type:'type',q:'3/7 + 2/7',ans:'5/7',exp:'5/7.'},{type:'type',q:'2/5 of 25',ans:'10',exp:'10.'},{type:'type',q:'Bigger: 2/5 or 3/5',ans:'3/5',exp:'3/5.'}]};
 
-DATA['MATHS_GRADE_5_DECIMALS'] = {
-  title:'Decimals',
-  steps:['Decimals are parts of a whole.','The first digit after the point is tenths.','The second digit is hundredths.','0.5 is the same as 1/2.'],
-  examples:[{q:'0.3 + 0.4 = 0.7',a:'0.7'},{q:'1.5 is one and a half',a:'1.5'}],
-  quiz:[
-    {type:'click',q:'0.2 + 0.3 = ?',opts:['0.4','0.5','0.6'],ans:'0.5',exp:'0.2 + 0.3 = 0.5.'},
-    {type:'click',q:'What is 0.5 as a fraction?',opts:['1/4','1/2','1/5'],ans:'1/2',exp:'0.5 = 1/2.'},
-    {type:'click',q:'1.2 + 0.4 = ?',opts:['1.5','1.6','1.7'],ans:'1.6',exp:'1.2 + 0.4 = 1.6.'},
-    {type:'click',q:'Which is bigger: 0.7 or 0.07?',opts:['0.7','0.07','same'],ans:'0.7',exp:'0.7 is bigger.'},
-    {type:'click',q:'0.25 is the same as',opts:['1/2','1/4','1/5'],ans:'1/4',exp:'0.25 = 1/4.'},
-    {type:'type',q:'Type 0.4 + 0.5',ans:'0.9',exp:'0.4 + 0.5 = 0.9.'},
-    {type:'type',q:'Type 1.8 - 0.3',ans:'1.5',exp:'1.8 - 0.3 = 1.5.'},
-    {type:'type',q:'Type 0.6 as a fraction (over 10)',ans:'6/10',exp:'0.6 = 6/10.'},
-    {type:'type',q:'Type the bigger: 0.9 or 0.89',ans:'0.9',exp:'0.9 is bigger.'},
-    {type:'type',q:'Type 2.5 + 1.5',ans:'4',exp:'2.5 + 1.5 = 4.'}
-  ]
-};
+DATA['MATHS_GRADE_5_DECIMALS'] = {title:'Decimals',steps:['Decimals are parts of a whole.','The first digit after the point is tenths.','The second digit is hundredths.','0.5 is the same as 1/2.'],examples:[{q:'0.3 + 0.4 = 0.7',a:'0.7'},{q:'1.5 is one and a half',a:'1.5'}],quiz:[{type:'click',q:'0.2 + 0.3 = ?',opts:['0.4','0.5','0.6'],ans:'0.5',exp:'0.5.'},{type:'click',q:'0.5 as a fraction?',opts:['1/4','1/2','1/5'],ans:'1/2',exp:'1/2.'},{type:'click',q:'1.2 + 0.4 = ?',opts:['1.5','1.6','1.7'],ans:'1.6',exp:'1.6.'},{type:'click',q:'Bigger: 0.7 or 0.07?',opts:['0.7','0.07','same'],ans:'0.7',exp:'0.7.'},{type:'click',q:'0.25 is the same as',opts:['1/2','1/4','1/5'],ans:'1/4',exp:'1/4.'},{type:'type',q:'0.4 + 0.5',ans:'0.9',exp:'0.9.'},{type:'type',q:'1.8 - 0.3',ans:'1.5',exp:'1.5.'},{type:'type',q:'0.6 as fraction over 10',ans:'6/10',exp:'6/10.'},{type:'type',q:'Bigger: 0.9 or 0.89',ans:'0.9',exp:'0.9.'},{type:'type',q:'2.5 + 1.5',ans:'4',exp:'4.'}]};
 
-DATA['MATHS_GRADE_5_PERCENTAGES'] = {
-  title:'Percentages',
-  steps:['Percent means out of 100.','50% is half.','25% is a quarter.','100% is the whole.'],
-  examples:[{q:'50% of 20 = 10',a:'10'},{q:'25% of 40 = 10',a:'10'}],
-  quiz:[
-    {type:'click',q:'50% of 30 = ?',opts:['10','15','20'],ans:'15',exp:'Half of 30 is 15.'},
-    {type:'click',q:'25% of 20 = ?',opts:['4','5','6'],ans:'5',exp:'A quarter of 20 is 5.'},
-    {type:'click',q:'10% of 50 = ?',opts:['4','5','6'],ans:'5',exp:'10% of 50 is 5.'},
-    {type:'click',q:'100% of 17 = ?',opts:['0','17','100'],ans:'17',exp:'100% is the whole amount.'},
-    {type:'click',q:'75% of 40 = ?',opts:['20','30','35'],ans:'30',exp:'75% of 40 is 30.'},
-    {type:'type',q:'Type 50% of 60',ans:'30',exp:'Half of 60 is 30.'},
-    {type:'type',q:'Type 25% of 80',ans:'20',exp:'A quarter of 80 is 20.'},
-    {type:'type',q:'Type 10% of 90',ans:'9',exp:'10% of 90 is 9.'},
-    {type:'type',q:'Type 20% of 50',ans:'10',exp:'20% of 50 is 10.'},
-    {type:'type',q:'Type 100% of 45',ans:'45',exp:'100% is 45.'}
-  ]
-};
+DATA['MATHS_GRADE_5_PERCENTAGES'] = {title:'Percentages',steps:['Percent means out of 100.','50% is half.','25% is a quarter.','100% is the whole.'],examples:[{q:'50% of 20 = 10',a:'10'},{q:'25% of 40 = 10',a:'10'}],quiz:[{type:'click',q:'50% of 30 = ?',opts:['10','15','20'],ans:'15',exp:'15.'},{type:'click',q:'25% of 20 = ?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'10% of 50 = ?',opts:['4','5','6'],ans:'5',exp:'5.'},{type:'click',q:'100% of 17 = ?',opts:['0','17','100'],ans:'17',exp:'17.'},{type:'click',q:'75% of 40 = ?',opts:['20','30','35'],ans:'30',exp:'30.'},{type:'type',q:'50% of 60',ans:'30',exp:'30.'},{type:'type',q:'25% of 80',ans:'20',exp:'20.'},{type:'type',q:'10% of 90',ans:'9',exp:'9.'},{type:'type',q:'20% of 50',ans:'10',exp:'10.'},{type:'type',q:'100% of 45',ans:'45',exp:'45.'}]};
 
-DATA['MATHS_GRADE_6_INTEGERS'] = {
-  title:'Integers',
-  steps:['Integers include positive and negative numbers and zero.','Negative numbers are less than zero.','On a number line, left is smaller.','Adding a negative is like subtracting.'],
-  examples:[{q:'3 + (-2) = 1',a:'1'},{q:'-5 + 8 = 3',a:'3'}],
-  quiz:[
-    {type:'click',q:'What is 5 + (-3)?',opts:['2','8','-2'],ans:'2',exp:'5 + (-3) = 2.'},
-    {type:'click',q:'What is -4 + 7?',opts:['-3','3','11'],ans:'3',exp:'-4 + 7 = 3.'},
-    {type:'click',q:'Which is smaller: -2 or 1?',opts:['-2','1','same'],ans:'-2',exp:'-2 is to the left of 1.'},
-    {type:'click',q:'What is 0 + (-6)?',opts:['6','-6','0'],ans:'-6',exp:'0 + (-6) = -6.'},
-    {type:'click',q:'What is -3 + (-2)?',opts:['-5','-1','5'],ans:'-5',exp:'-3 + (-2) = -5.'},
-    {type:'type',q:'Type the answer: 8 + (-5)',ans:'3',exp:'8 + (-5) = 3.'},
-    {type:'type',q:'Type the answer: -7 + 10',ans:'3',exp:'-7 + 10 = 3.'},
-    {type:'type',q:'Type the answer: -4 + (-6)',ans:'-10',exp:'-4 + (-6) = -10.'},
-    {type:'type',q:'Type the smaller number: -8 or -3',ans:'-8',exp:'-8 is smaller.'},
-    {type:'type',q:'Type the answer: 2 + (-2)',ans:'0',exp:'2 + (-2) = 0.'}
-  ]
-};
+DATA['MATHS_GRADE_6_INTEGERS'] = {title:'Integers',steps:['Integers include positive and negative numbers and zero.','Negative numbers are less than zero.','On a number line, left is smaller.','Adding a negative is like subtracting.'],examples:[{q:'3 + (-2) = 1',a:'1'},{q:'-5 + 8 = 3',a:'3'}],quiz:[{type:'click',q:'5 + (-3) = ?',opts:['2','8','-2'],ans:'2',exp:'2.'},{type:'click',q:'-4 + 7 = ?',opts:['-3','3','11'],ans:'3',exp:'3.'},{type:'click',q:'Smaller: -2 or 1?',opts:['-2','1','same'],ans:'-2',exp:'-2.'},{type:'click',q:'0 + (-6) = ?',opts:['6','-6','0'],ans:'-6',exp:'-6.'},{type:'click',q:'-3 + (-2) = ?',opts:['-5','-1','5'],ans:'-5',exp:'-5.'},{type:'type',q:'8 + (-5)',ans:'3',exp:'3.'},{type:'type',q:'-7 + 10',ans:'3',exp:'3.'},{type:'type',q:'-4 + (-6)',ans:'-10',exp:'-10.'},{type:'type',q:'Smaller: -8 or -3',ans:'-8',exp:'-8.'},{type:'type',q:'2 + (-2)',ans:'0',exp:'0.'}]};
 
-/* English, Science, Accounting structure - unique IDs so engine never mixes */
-DATA['ENGLISH_GRADE_R_PHONICS'] = {
-  title:'Phonics A-Z with Jolly Actions',
-  steps:['A is for Apple - bite the apple.','B is for Ball - bounce the ball.','C is for Cat - meow like a cat.','Say the sound and do the action.'],
-  examples:[{q:'A says /a/ like apple',a:'a'},{q:'B says /b/ like ball',a:'b'}],
-  quiz:[
-    {type:'click',q:'What sound does A make?',opts:['/a/','/b/','/c/'],ans:'/a/',exp:'A says /a/ as in apple.'},
-    {type:'click',q:'What sound does B make?',opts:['/a/','/b/','/s/'],ans:'/b/',exp:'B says /b/ as in ball.'},
-    {type:'click',q:'C is for...',opts:['Cat','Dog','Fish'],ans:'Cat',exp:'C is for Cat - meow!'},
-    {type:'click',q:'What action for S?',opts:['Snake','Sun','Star'],ans:'Snake',exp:'S is for snake - sssss.'},
-    {type:'click',q:'D is for...',opts:['Dog','Duck','Door'],ans:'Dog',exp:'D is for Dog - woof!'},
-    {type:'type',q:'Type the letter that says /m/',ans:'m',exp:'M says /m/ as in mouse.'},
-    {type:'type',q:'Type the letter that says /t/',ans:'t',exp:'T says /t/ as in teddy.'},
-    {type:'type',q:'Type the first letter of Apple',ans:'a',exp:'Apple starts with A.'},
-    {type:'type',q:'Type the first letter of Ball',ans:'b',exp:'Ball starts with B.'},
-    {type:'type',q:'Type the letter for the /s/ sound',ans:'s',exp:'S makes the /s/ sound.'}
-  ]
-};
+/* ========== GRADE 7-12 KEY TOPICS ========== */
+DATA['MATHS_GRADE_7_INTEGERS'] = {title:'Integers Grade 7',steps:['Integers are whole numbers including negatives.','Adding and subtracting with negatives.','Multiplying and dividing integers.','Order of operations with integers.'],examples:[{q:'-8 + 12 = 4',a:'4'},{q:'-3 × 4 = -12',a:'-12'}],quiz:[{type:'click',q:'-6 + 9 = ?',opts:['-3','3','15'],ans:'3',exp:'3.'},{type:'click',q:'-5 × 3 = ?',opts:['-15','15','-8'],ans:'-15',exp:'-15.'},{type:'click',q:'12 ÷ (-3) = ?',opts:['-4','4','-9'],ans:'-4',exp:'-4.'},{type:'click',q:'-7 - 4 = ?',opts:['-11','-3','11'],ans:'-11',exp:'-11.'},{type:'click',q:'(-2) × (-5) = ?',opts:['-10','10','-7'],ans:'10',exp:'10.'},{type:'type',q:'-9 + 15',ans:'6',exp:'6.'},{type:'type',q:'-4 × 6',ans:'-24',exp:'-24.'},{type:'type',q:'20 ÷ (-5)',ans:'-4',exp:'-4.'},{type:'type',q:'-8 - 3',ans:'-11',exp:'-11.'},{type:'type',q:'(-3) × (-7)',ans:'21',exp:'21.'}]};
 
-DATA['SCIENCE_GRADE_R_ANIMALS'] = {
-  title:'Animals',
-  steps:['Animals live in different places.','Some animals are pets, some are wild.','Animals need food, water and shelter.','We must be kind to animals.'],
-  examples:[{q:'A dog says woof',a:'dog'},{q:'A cow says moo',a:'cow'}],
-  quiz:[
-    {type:'click',q:'What sound does a dog make?',opts:['Meow','Woof','Moo'],ans:'Woof',exp:'Dogs say woof!'},
-    {type:'click',q:'What sound does a cat make?',opts:['Woof','Meow','Roar'],ans:'Meow',exp:'Cats say meow.'},
-    {type:'click',q:'What sound does a cow make?',opts:['Moo','Baa','Neigh'],ans:'Moo',exp:'Cows say moo.'},
-    {type:'click',q:'Which animal is a pet?',opts:['Lion','Dog','Elephant'],ans:'Dog',exp:'Dogs are common pets.'},
-    {type:'click',q:'Which animal lives in the sea?',opts:['Cat','Fish','Bird'],ans:'Fish',exp:'Fish live in water.'},
-    {type:'type',q:'Type the animal that says moo',ans:'cow',exp:'A cow says moo.'},
-    {type:'type',q:'Type the animal that says meow',ans:'cat',exp:'A cat says meow.'},
-    {type:'type',q:'Type the animal that says woof',ans:'dog',exp:'A dog says woof.'},
-    {type:'type',q:'Type one farm animal',ans:'cow',exp:'Cow, pig, sheep, chicken are farm animals.'},
-    {type:'type',q:'Type the animal that roars',ans:'lion',exp:'A lion roars.'}
-  ]
-};
+DATA['MATHS_GRADE_7_EXPONENTS'] = {title:'Exponents',steps:['An exponent tells how many times to multiply the base.','2³ = 2 × 2 × 2 = 8.','Any number to the power of 0 is 1.','Negative exponents give fractions.'],examples:[{q:'3² = 9',a:'9'},{q:'5³ = 125',a:'125'}],quiz:[{type:'click',q:'4² = ?',opts:['8','16','12'],ans:'16',exp:'16.'},{type:'click',q:'2⁵ = ?',opts:['10','32','16'],ans:'32',exp:'32.'},{type:'click',q:'10³ = ?',opts:['30','100','1000'],ans:'1000',exp:'1000.'},{type:'click',q:'Any number to the power 0 is?',opts:['0','1','itself'],ans:'1',exp:'1.'},{type:'click',q:'3³ = ?',opts:['9','27','6'],ans:'27',exp:'27.'},{type:'type',q:'5²',ans:'25',exp:'25.'},{type:'type',q:'2⁴',ans:'16',exp:'16.'},{type:'type',q:'10²',ans:'100',exp:'100.'},{type:'type',q:'6²',ans:'36',exp:'36.'},{type:'type',q:'2⁶',ans:'64',exp:'64.'}]};
 
-DATA['ACCOUNTING_GRADE_10_EQUATION'] = {
-  title:'Accounting Equation',
-  steps:['Assets = Equity + Liabilities.','Everything the business owns is balanced by claims.','If assets increase, equity or liabilities must increase.','This equation always stays in balance.'],
-  examples:[{q:'Assets R100, Liabilities R40 → Equity R60',a:'60'},{q:'Buy equipment with cash: Assets stay the same',a:'same'}],
-  quiz:[
-    {type:'click',q:'The accounting equation is Assets = ?',opts:['Equity only','Equity + Liabilities','Liabilities only'],ans:'Equity + Liabilities',exp:'Assets = Equity + Liabilities.'},
-    {type:'click',q:'If Assets are R200 and Liabilities R50, Equity is?',opts:['R150','R250','R50'],ans:'R150',exp:'200 - 50 = 150.'},
-    {type:'click',q:'When you buy a car with a loan, what increases?',opts:['Only Assets','Assets and Liabilities','Only Equity'],ans:'Assets and Liabilities',exp:'Car (asset) and loan (liability) both increase.'},
-    {type:'click',q:'Owner invests cash. What happens?',opts:['Assets and Equity up','Only Liabilities up','Assets down'],ans:'Assets and Equity up',exp:'Cash (asset) and capital (equity) increase.'},
-    {type:'click',q:'The equation must always...',opts:['Change','Balance','Be zero'],ans:'Balance',exp:'It must always balance.'},
-    {type:'type',q:'Type the missing: Assets = Equity + ___',ans:'liabilities',exp:'Liabilities complete the equation.'},
-    {type:'type',q:'Assets 500, Liabilities 200, Equity = ?',ans:'300',exp:'500 - 200 = 300.'},
-    {type:'type',q:'Assets 800, Equity 500, Liabilities = ?',ans:'300',exp:'800 - 500 = 300.'},
-    {type:'type',q:'Type the word for things the business owns',ans:'assets',exp:'Assets are what the business owns.'},
-    {type:'type',q:'Type the word for amounts the business owes',ans:'liabilities',exp:'Liabilities are amounts owed.'}
-  ]
-};
+DATA['MATHS_GRADE_7_ALGEBRAIC_EXPRESSIONS'] = {title:'Algebraic Expressions',steps:['Letters represent unknown numbers.','Like terms have the same variable.','We can simplify expressions by combining like terms.','Substitution means replacing letters with numbers.'],examples:[{q:'3x + 2x = 5x',a:'5x'},{q:'If x = 4, then 2x + 1 = 9',a:'9'}],quiz:[{type:'click',q:'3a + 5a = ?',opts:['8a','15a','2a'],ans:'8a',exp:'8a.'},{type:'click',q:'7x - 2x = ?',opts:['5x','9x','14x'],ans:'5x',exp:'5x.'},{type:'click',q:'If y = 3, then 4y = ?',opts:['7','12','1'],ans:'12',exp:'12.'},{type:'click',q:'2x + 3x + x = ?',opts:['5x','6x','7x'],ans:'6x',exp:'6x.'},{type:'click',q:'If a = 5, then a + 7 = ?',opts:['12','2','35'],ans:'12',exp:'12.'},{type:'type',q:'4b + 3b',ans:'7b',exp:'7b.'},{type:'type',q:'9m - 4m',ans:'5m',exp:'5m.'},{type:'type',q:'If x = 6, then 3x',ans:'18',exp:'18.'},{type:'type',q:'5p + p',ans:'6p',exp:'6p.'},{type:'type',q:'If n = 2, then 5n + 1',ans:'11',exp:'11.'}]};
 
-/* Topic lists per grade/subject - used by UI */
+DATA['MATHS_GRADE_8_PYTHAGORAS'] = {title:'Pythagoras Theorem',steps:['In a right-angled triangle, a² + b² = c².','c is the hypotenuse (longest side).','Use the theorem to find missing sides.','Always check that the triangle is right-angled.'],examples:[{q:'If a=3, b=4, then c=5',a:'5'},{q:'If a=5, b=12, then c=13',a:'13'}],quiz:[{type:'click',q:'If a=3, b=4, c=?',opts:['5','6','7'],ans:'5',exp:'3²+4²=9+16=25, √25=5.'},{type:'click',q:'If a=6, b=8, c=?',opts:['10','12','14'],ans:'10',exp:'6²+8²=36+64=100, √100=10.'},{type:'click',q:'If a=5, b=12, c=?',opts:['13','15','17'],ans:'13',exp:'25+144=169, √169=13.'},{type:'click',q:'The longest side is called the...',opts:['adjacent','hypotenuse','opposite'],ans:'hypotenuse',exp:'Hypotenuse.'},{type:'click',q:'Pythagoras works only in...',opts:['all triangles','right-angled triangles','equilateral triangles'],ans:'right-angled triangles',exp:'Right-angled triangles.'},{type:'type',q:'If a=9, b=12, c=?',ans:'15',exp:'15.'},{type:'type',q:'If a=8, b=15, c=?',ans:'17',exp:'17.'},{type:'type',q:'Name of the longest side',ans:'hypotenuse',exp:'Hypotenuse.'},{type:'type',q:'3² + 4² =',ans:'25',exp:'25.'},{type:'type',q:'If a=7, b=24, c=?',ans:'25',exp:'25.'}]};
+
+DATA['MATHS_GRADE_9_ALGEBRA'] = {title:'Algebra Grade 9',steps:['Solve equations by doing the same to both sides.','Factorise where possible.','Expand brackets carefully.','Check your solutions by substitution.'],examples:[{q:'2x + 5 = 13 → x = 4',a:'4'},{q:'3(x + 2) = 15 → x = 3',a:'3'}],quiz:[{type:'click',q:'2x + 6 = 14, x = ?',opts:['3','4','5'],ans:'4',exp:'2x=8, x=4.'},{type:'click',q:'5x - 10 = 15, x = ?',opts:['3','5','7'],ans:'5',exp:'5x=25, x=5.'},{type:'click',q:'3(x + 1) = 12, x = ?',opts:['2','3','4'],ans:'3',exp:'x+1=4, x=3.'},{type:'click',q:'x/2 = 9, x = ?',opts:['4.5','18','11'],ans:'18',exp:'x=18.'},{type:'click',q:'4x + 8 = 0, x = ?',opts:['-2','2','0'],ans:'-2',exp:'4x=-8, x=-2.'},{type:'type',q:'3x + 9 = 21, x=',ans:'4',exp:'4.'},{type:'type',q:'2(x - 3) = 10, x=',ans:'8',exp:'8.'},{type:'type',q:'x/5 = 4, x=',ans:'20',exp:'20.'},{type:'type',q:'7x - 14 = 0, x=',ans:'2',exp:'2.'},{type:'type',q:'5x + 5 = 30, x=',ans:'5',exp:'5.'}]};
+
+DATA['MATHS_GRADE_10_FUNCTIONS'] = {title:'Functions Grade 10',steps:['A function assigns exactly one output to each input.','We write y = f(x).','Linear functions have the form y = mx + c.','The graph of a linear function is a straight line.'],examples:[{q:'If f(x) = 2x + 1, f(3) = 7',a:'7'},{q:'Gradient of y = 3x - 2 is 3',a:'3'}],quiz:[{type:'click',q:'f(x)=2x+1, f(4)=?',opts:['7','8','9'],ans:'9',exp:'2×4+1=9.'},{type:'click',q:'Gradient of y=5x-3 is?',opts:['5','-3','3'],ans:'5',exp:'5.'},{type:'click',q:'f(x)=x², f(3)=?',opts:['6','9','12'],ans:'9',exp:'9.'},{type:'click',q:'y-intercept of y=2x+7 is?',opts:['2','7','0'],ans:'7',exp:'7.'},{type:'click',q:'If f(x)=3x, f(0)=?',opts:['0','3','1'],ans:'0',exp:'0.'},{type:'type',q:'f(x)=4x-1, f(2)=',ans:'7',exp:'7.'},{type:'type',q:'Gradient of y=-2x+5',ans:'-2',exp:'-2.'},{type:'type',q:'f(x)=x+8, f(5)=',ans:'13',exp:'13.'},{type:'type',q:'y-intercept of y=x-4',ans:'-4',exp:'-4.'},{type:'type',q:'f(x)=x², f(4)=',ans:'16',exp:'16.'}]};
+
+DATA['MATHS_GRADE_11_TRIGONOMETRY'] = {title:'Trigonometry Grade 11',steps:['sin, cos and tan are ratios in right triangles.','SOH CAH TOA helps remember.','We can find angles or sides.','The unit circle extends the definitions.'],examples:[{q:'sin 30° = 0.5',a:'0.5'},{q:'cos 60° = 0.5',a:'0.5'}],quiz:[{type:'click',q:'sin 30° = ?',opts:['0.5','0.866','1'],ans:'0.5',exp:'0.5.'},{type:'click',q:'cos 60° = ?',opts:['0.5','0.866','0'],ans:'0.5',exp:'0.5.'},{type:'click',q:'tan 45° = ?',opts:['0','1','0.5'],ans:'1',exp:'1.'},{type:'click',q:'sin 90° = ?',opts:['0','1','0.5'],ans:'1',exp:'1.'},{type:'click',q:'cos 0° = ?',opts:['0','1','0.5'],ans:'1',exp:'1.'},{type:'type',q:'sin 30',ans:'0.5',exp:'0.5.'},{type:'type',q:'cos 60',ans:'0.5',exp:'0.5.'},{type:'type',q:'tan 45',ans:'1',exp:'1.'},{type:'type',q:'sin 90',ans:'1',exp:'1.'},{type:'type',q:'cos 0',ans:'1',exp:'1.'}]};
+
+DATA['MATHS_GRADE_12_CALCULUS'] = {title:'Calculus Intro',steps:['The derivative measures rate of change.','If y = x² then dy/dx = 2x.','The gradient of a curve at a point is the derivative.','We use first principles or rules.'],examples:[{q:'Derivative of x³ is 3x²',a:'3x²'},{q:'Derivative of 5x is 5',a:'5'}],quiz:[{type:'click',q:'Derivative of x² is?',opts:['x','2x','2'],ans:'2x',exp:'2x.'},{type:'click',q:'Derivative of x³ is?',opts:['3x','3x²','x²'],ans:'3x²',exp:'3x².'},{type:'click',q:'Derivative of 7x is?',opts:['7','x','0'],ans:'7',exp:'7.'},{type:'click',q:'Derivative of a constant is?',opts:['1','0','the constant'],ans:'0',exp:'0.'},{type:'click',q:'Derivative of 4x² is?',opts:['4x','8x','8'],ans:'8x',exp:'8x.'},{type:'type',q:'Derivative of x^4',ans:'4x^3',exp:'4x³.'},{type:'type',q:'Derivative of 6x',ans:'6',exp:'6.'},{type:'type',q:'Derivative of 3x²',ans:'6x',exp:'6x.'},{type:'type',q:'Derivative of 9',ans:'0',exp:'0.'},{type:'type',q:'Derivative of x',ans:'1',exp:'1.'}]};
+
+/* English / Science / Accounting samples */
+DATA['ENGLISH_GRADE_R_PHONICS'] = {title:'Phonics A-Z with Jolly Actions',steps:['A is for Apple - bite the apple.','B is for Ball - bounce the ball.','C is for Cat - meow like a cat.','Say the sound and do the action.'],examples:[{q:'A says /a/ like apple',a:'a'},{q:'B says /b/ like ball',a:'b'}],quiz:[{type:'click',q:'What sound does A make?',opts:['/a/','/b/','/c/'],ans:'/a/',exp:'/a/ as in apple.'},{type:'click',q:'What sound does B make?',opts:['/a/','/b/','/s/'],ans:'/b/',exp:'/b/ as in ball.'},{type:'click',q:'C is for...',opts:['Cat','Dog','Fish'],ans:'Cat',exp:'Cat.'},{type:'click',q:'What action for S?',opts:['Snake','Sun','Star'],ans:'Snake',exp:'Snake - sssss.'},{type:'click',q:'D is for...',opts:['Dog','Duck','Door'],ans:'Dog',exp:'Dog.'},{type:'type',q:'Letter that says /m/',ans:'m',exp:'m.'},{type:'type',q:'Letter that says /t/',ans:'t',exp:'t.'},{type:'type',q:'First letter of Apple',ans:'a',exp:'a.'},{type:'type',q:'First letter of Ball',ans:'b',exp:'b.'},{type:'type',q:'Letter for /s/ sound',ans:'s',exp:'s.'}]};
+
+DATA['SCIENCE_GRADE_R_ANIMALS'] = {title:'Animals',steps:['Animals live in different places.','Some animals are pets, some are wild.','Animals need food, water and shelter.','We must be kind to animals.'],examples:[{q:'A dog says woof',a:'dog'},{q:'A cow says moo',a:'cow'}],quiz:[{type:'click',q:'What sound does a dog make?',opts:['Meow','Woof','Moo'],ans:'Woof',exp:'Woof.'},{type:'click',q:'What sound does a cat make?',opts:['Woof','Meow','Roar'],ans:'Meow',exp:'Meow.'},{type:'click',q:'What sound does a cow make?',opts:['Moo','Baa','Neigh'],ans:'Moo',exp:'Moo.'},{type:'click',q:'Which animal is a pet?',opts:['Lion','Dog','Elephant'],ans:'Dog',exp:'Dog.'},{type:'click',q:'Which animal lives in the sea?',opts:['Cat','Fish','Bird'],ans:'Fish',exp:'Fish.'},{type:'type',q:'Animal that says moo',ans:'cow',exp:'Cow.'},{type:'type',q:'Animal that says meow',ans:'cat',exp:'Cat.'},{type:'type',q:'Animal that says woof',ans:'dog',exp:'Dog.'},{type:'type',q:'One farm animal',ans:'cow',exp:'Cow.'},{type:'type',q:'Animal that roars',ans:'lion',exp:'Lion.'}]};
+
+DATA['ACCOUNTING_GRADE_10_EQUATION'] = {title:'Accounting Equation',steps:['Assets = Equity + Liabilities.','Everything the business owns is balanced by claims.','If assets increase, equity or liabilities must increase.','This equation always stays in balance.'],examples:[{q:'Assets R100, Liabilities R40 → Equity R60',a:'60'},{q:'Buy equipment with cash: Assets stay the same',a:'same'}],quiz:[{type:'click',q:'Assets = ?',opts:['Equity only','Equity + Liabilities','Liabilities only'],ans:'Equity + Liabilities',exp:'Equity + Liabilities.'},{type:'click',q:'Assets R200, Liabilities R50, Equity = ?',opts:['R150','R250','R50'],ans:'R150',exp:'150.'},{type:'click',q:'Buy car with loan, what increases?',opts:['Only Assets','Assets and Liabilities','Only Equity'],ans:'Assets and Liabilities',exp:'Both.'},{type:'click',q:'Owner invests cash. What happens?',opts:['Assets and Equity up','Only Liabilities up','Assets down'],ans:'Assets and Equity up',exp:'Both up.'},{type:'click',q:'The equation must always...',opts:['Change','Balance','Be zero'],ans:'Balance',exp:'Balance.'},{type:'type',q:'Assets = Equity + ___',ans:'liabilities',exp:'Liabilities.'},{type:'type',q:'Assets 500, Liabilities 200, Equity =',ans:'300',exp:'300.'},{type:'type',q:'Assets 800, Equity 500, Liabilities =',ans:'300',exp:'300.'},{type:'type',q:'Things the business owns',ans:'assets',exp:'Assets.'},{type:'type',q:'Amounts the business owes',ans:'liabilities',exp:'Liabilities.'}]};
+
+/* TOPIC MAP */
 var TOPIC_MAP = {
   'Maths': {
     0: ['Counting 1-20 with Pictures','Number Symbols 1-20','Shapes Circle/Square/Triangle/Rectangle','Colours','Patterns','Big/Small','Sorting'],
     1: ['Numbers 1-100','Counting in 2s,5s,10s','Addition to 20 with pictures','Subtraction to 20 with pictures','Number Bonds to 10','Place Value Tens/Units','Money Coins','Time Oclock','Measurement','Shapes 2D/3D'],
     2: ['Numbers to 200','Addition 2-digit','Subtraction 2-digit','Multiplication x2,x5,x10','Division sharing','Fractions halves/quarters'],
-    3: ['Multiplication Tables 1-10','Numbers to 1000','Division','Fractions','Measurement Length/Mass/Capacity'],
-    4: ['Vertical Addition 4-digit','Vertical Subtraction 4-digit','Numbers to 10000','Multiplication 2-digit x 1-digit'],
-    5: ['Vertical Multiplication','LONG DIVISION','Fractions','Decimals','Percentages','Factors','Multiples','Area/Perimeter'],
-    6: ['Integers','Prime Numbers','HCF/LCM','Fractions/Decimals/Percentages','Ratio','Algebra Patterns']
+    3: ['Multiplication Tables 1-10'],
+    4: ['Vertical Addition 4-digit','Vertical Subtraction 4-digit'],
+    5: ['Vertical Multiplication','LONG DIVISION','Fractions','Decimals','Percentages'],
+    6: ['Integers'],
+    7: ['Integers Grade 7','Exponents','Algebraic Expressions'],
+    8: ['Pythagoras Theorem'],
+    9: ['Algebra Grade 9'],
+    10: ['Functions Grade 10'],
+    11: ['Trigonometry Grade 11'],
+    12: ['Calculus Intro']
   },
   'English': {
-    0: ['Phonics A-Z with Jolly actions','Sight Words','Listening Stories','Rhymes'],
-    1: ['Phonics','Blends','Nouns','Verbs','Adjectives'],
-    2: ['Phonics','Sentences','Spelling','Writing'],
-    3: ['Tenses','Paragraphs','Comprehension'],
-    4: ['Nouns','Pronouns','Verbs','Adjectives','Adverbs'],
-    5: ['Tenses','Prepositions','Punctuation','Comprehension'],
-    6: ['Essay Writing','Letter Writing','Grammar']
+    0: ['Phonics A-Z with Jolly actions']
   },
   'Science': {
-    0: ['Animals','Body Parts','Plants','Weather','Seasons','Healthy Habits'],
-    1: ['Animals','Body Parts','Plants','Weather'],
-    2: ['Animals','Plants','Healthy Habits','Safety'],
-    3: ['Animals','Plants','Weather','My Family'],
-    4: ['Plants','Animals','Food Chains','Energy'],
-    5: ['Materials','Earth','Moon','Water'],
-    6: ['Electricity intro','Energy','Materials']
+    0: ['Animals']
   },
   'Accounting': {
-    10: ['Accounting Equation','Source Documents','Journals','Ledgers','Trial Balance'],
-    11: ['Journals','Ledgers','Trial Balance','Financial Statements','Bank Reconciliation'],
-    12: ['Financial Statements','Cash Flow','Ratio Analysis','VAT','Cost Accounting']
+    10: ['Accounting Equation']
   }
 };
 
-/* Map topic title to unique DATA id */
 function getTopicId(subject, grade, topicTitle) {
-  var g = grade === 0 ? 'R' : String(grade);
-  var key = subject.toUpperCase() + '_GRADE_' + g + '_' + topicTitle.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
-  if (DATA[key]) return key;
-  /* Fallbacks for shortened titles */
   if (subject === 'Maths' && grade === 0) {
     if (topicTitle.indexOf('Counting') > -1) return 'MATHS_GRADE_R_COUNTING';
     if (topicTitle.indexOf('Number Symbols') > -1) return 'MATHS_GRADE_R_NUMBER_SYMBOLS';
@@ -925,13 +327,21 @@ function getTopicId(subject, grade, topicTitle) {
   if (subject === 'Maths' && grade === 5 && topicTitle.indexOf('Decimals') > -1) return 'MATHS_GRADE_5_DECIMALS';
   if (subject === 'Maths' && grade === 5 && topicTitle.indexOf('Percentages') > -1) return 'MATHS_GRADE_5_PERCENTAGES';
   if (subject === 'Maths' && grade === 6 && topicTitle.indexOf('Integers') > -1) return 'MATHS_GRADE_6_INTEGERS';
+  if (subject === 'Maths' && grade === 7 && topicTitle.indexOf('Integers') > -1) return 'MATHS_GRADE_7_INTEGERS';
+  if (subject === 'Maths' && grade === 7 && topicTitle.indexOf('Exponents') > -1) return 'MATHS_GRADE_7_EXPONENTS';
+  if (subject === 'Maths' && grade === 7 && topicTitle.indexOf('Algebraic') > -1) return 'MATHS_GRADE_7_ALGEBRAIC_EXPRESSIONS';
+  if (subject === 'Maths' && grade === 8 && topicTitle.indexOf('Pythagoras') > -1) return 'MATHS_GRADE_8_PYTHAGORAS';
+  if (subject === 'Maths' && grade === 9 && topicTitle.indexOf('Algebra') > -1) return 'MATHS_GRADE_9_ALGEBRA';
+  if (subject === 'Maths' && grade === 10 && topicTitle.indexOf('Functions') > -1) return 'MATHS_GRADE_10_FUNCTIONS';
+  if (subject === 'Maths' && grade === 11 && topicTitle.indexOf('Trigonometry') > -1) return 'MATHS_GRADE_11_TRIGONOMETRY';
+  if (subject === 'Maths' && grade === 12 && topicTitle.indexOf('Calculus') > -1) return 'MATHS_GRADE_12_CALCULUS';
   if (subject === 'English' && grade === 0) return 'ENGLISH_GRADE_R_PHONICS';
   if (subject === 'Science' && grade === 0) return 'SCIENCE_GRADE_R_ANIMALS';
   if (subject === 'Accounting' && grade === 10) return 'ACCOUNTING_GRADE_10_EQUATION';
   return null;
 }
 
-/* ---------- ENGINE ---------- */
+/* ENGINE (same as Part 1) */
 function initSky() {
   var sky = document.getElementById('sky');
   var i;
@@ -942,7 +352,6 @@ function initSky() {
     c.style.height = (20 + Math.random() * 30) + 'px';
     c.style.left = Math.random() * 100 + '%';
     c.style.top = Math.random() * 40 + '%';
-    c.style.opacity = 0.3 + Math.random() * 0.4;
     sky.appendChild(c);
     gsap.to(c, {x: 100 + Math.random() * 150, duration: 20 + Math.random() * 30, repeat: -1, yoyo: true, ease: 'sine.inOut'});
   }
@@ -1050,7 +459,6 @@ function goProfile() {
     var b = document.createElement('button');
     b.className = 'grade-btn';
     b.textContent = 'Grade ' + labels[i];
-    b.setAttribute('data-g', i);
     b.onclick = (function(idx) { return function() { pickGrade(idx); }; })(i);
     grid.appendChild(b);
   }
@@ -1104,7 +512,11 @@ function goTopics() {
   document.getElementById('topicsTitle').textContent = subj + ' Topics - Grade ' + (learner.grade === 0 ? 'R' : learner.grade);
   var list = document.getElementById('topicList');
   list.innerHTML = '';
-  var topics = (TOPIC_MAP[subj] && TOPIC_MAP[subj][learner.grade]) ? TOPIC_MAP[subj][learner.grade] : ['Sample Topic'];
+  var topics = (TOPIC_MAP[subj] && TOPIC_MAP[subj][learner.grade]) ? TOPIC_MAP[subj][learner.grade] : [];
+  if (topics.length === 0) {
+    list.innerHTML = '<p style="text-align:center;grid-column:1/-1">More topics for this grade are being added. Try Maths Grade R-6 or the available higher grade topics.</p>';
+    return;
+  }
   var i;
   for (i = 0; i < topics.length; i++) {
     var b = document.createElement('button');
@@ -1122,11 +534,10 @@ function startLesson(topicTitle) {
   score = 0;
   topicStartTime = Date.now();
   if (!currentTopicId || !DATA[currentTopicId]) {
-    document.getElementById('lessonContent').innerHTML = '<div class="loading">Lumi is getting your lesson ready... ✨<br><br>This topic is being polished. Please choose another for now.</div>';
+    document.getElementById('lessonContent').innerHTML = '<div class="loading">Lumi is getting your lesson ready... ✨<br><br>This exact topic is still being expanded. Please choose another available topic.</div>';
     showScreen('lesson');
     return;
   }
-  usedQuestions[currentTopicId] = usedQuestions[currentTopicId] || [];
   showScreen('lesson');
   renderLessonIntro();
 }
@@ -1158,7 +569,6 @@ function renderLessonIntro() {
   if (currentTopicId.indexOf('VERTICAL_MULTIPLICATION') > -1) setTimeout(drawVerticalMultIntro, 300);
 }
 
-var mathAnimStep = 0;
 function drawLongDivisionIntro() {
   var c = document.getElementById('mathCanvas');
   if (!c) return;
@@ -1319,7 +729,6 @@ function showFeedback(correct, q) {
   for (i = 0; i < opts.length; i++) {
     opts[i].disabled = true;
     if (opts[i].textContent.toLowerCase() === q.ans.toString().toLowerCase()) opts[i].classList.add('correct');
-    else if (opts[i].textContent.toLowerCase() === (arguments[0] || '').toString().toLowerCase()) opts[i].classList.add('wrong');
   }
   setTimeout(function() {
     qi++;
@@ -1378,7 +787,7 @@ function goReport() {
       if (results[i].percent >= 80) strong.push(results[i].topic);
     }
     if (weak.length) {
-      html += '<div class="red-box"><strong>Struggling With (below 50%)</strong><br>' + weak.slice(0, 5).join(', ') + '<br><button class="btn btn-red" style="margin-top:10px" onclick="goSubjects()">Practice Again</button></div>';
+      html += '<div class="red-box"><strong>Struggling With (below 50%)</strong><br>' + weak.slice(0, 5).join(', ') + '</div>';
     }
     if (strong.length) {
       html += '<div class="green-box"><strong>Mastered (80%+)</strong><br>' + strong.slice(0, 5).join(', ') + '</div>';
@@ -1433,7 +842,6 @@ function confettiBurst() {
   }
 }
 
-/* Boot */
 window.onload = function() {
   initSky();
   if (window.speechSynthesis) window.speechSynthesis.getVoices();
