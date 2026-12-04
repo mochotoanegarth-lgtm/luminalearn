@@ -7,73 +7,71 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 45%,#312e81 100%);color:#fff;min-height:100vh;font-size:18px;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(180deg,#0c4a6e 0%,#1e1b4b 50%,#4c1d95 100%);color:#fff;min-height:100vh;font-size:18px;overflow-x:hidden}
 #app{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
 .screen{display:none;padding:16px;min-height:100vh}
 .screen.active{display:block}
-.btn{display:block;width:100%;padding:16px 18px;margin:10px 0;border:none;border-radius:20px;font-size:18px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,0.2);transition:transform 0.1s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,0.2)}
-.btn-yellow{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e1b4b}
-.btn-pink{background:linear-gradient(135deg,#f472b6,#ec4899);color:#fff}
-.btn-teal{background:linear-gradient(135deg,#2dd4bf,#14b8a6);color:#fff}
-.btn-purple{background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#fff}
-.btn-green{background:linear-gradient(135deg,#4ade80,#22c55e);color:#fff}
-.btn-orange{background:linear-gradient(135deg,#fb923c,#f97316);color:#fff}
-.card{background:rgba(255,255,255,0.1);border-radius:20px;padding:18px;margin:12px 0;border:1px solid rgba(255,255,255,0.15)}
-h1{font-size:28px;color:#fbbf24;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,0.3)}
-h2{font-size:22px;color:#2dd4bf;text-align:center;margin:10px 0}
+.btn{display:block;width:100%;padding:16px 18px;margin:10px 0;border:none;border-radius:22px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,0.25);transition:transform 0.1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,0.25)}
+.btn-yellow{background:linear-gradient(135deg,#fde047,#facc15);color:#1e1b4b}
+.btn-pink{background:linear-gradient(135deg,#f472b6,#db2777);color:#fff}
+.btn-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#fff}
+.btn-purple{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff}
+.btn-green{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff}
+.btn-orange{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
+.card{background:rgba(255,255,255,0.12);border-radius:22px;padding:18px;margin:12px 0;border:1px solid rgba(255,255,255,0.18)}
+h1{font-size:30px;color:#fde047;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,0.4)}
+h2{font-size:23px;color:#2dd4bf;text-align:center;margin:10px 0}
 h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
-.mascot{font-size:52px;text-align:center;margin:12px 0}
-.brand{text-align:center;font-size:13px;color:#a5b4fc;margin-top:6px}
-.input{width:100%;padding:14px;border-radius:16px;border:2px solid #a78bfa;font-size:17px;margin:8px 0;text-align:center;font-weight:600;background:#fff;color:#1e1b4b}
-.grade-grid,.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.grade-btn,.topic-btn{padding:16px 8px;border-radius:16px;font-size:16px;font-weight:700;border:none;cursor:pointer;color:#1e1b4b}
-.grade-btn:nth-child(odd){background:linear-gradient(135deg,#fbbf24,#f59e0b)}
-.grade-btn:nth-child(even){background:linear-gradient(135deg,#2dd4bf,#14b8a6)}
-.topic-btn{background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#fff;font-size:15px}
-.quiz-opt{display:block;width:100%;padding:14px;margin:8px 0;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,0.12);color:#fff;font-size:16px;text-align:left;cursor:pointer;font-weight:600}
-.quiz-opt.correct{border-color:#4ade80;background:rgba(74,222,128,0.25)}
-.quiz-opt.wrong{border-color:#f87171;background:rgba(248,113,113,0.25)}
-.type-box{width:100%;padding:14px;border-radius:14px;border:2px solid #2dd4bf;font-size:18px;text-align:center;margin:10px 0;font-weight:600}
-.step-box{background:rgba(45,212,191,0.15);border-left:5px solid #2dd4bf;padding:12px;margin:10px 0;border-radius:0 12px 12px 0;font-size:15px}
-.example-box{background:rgba(251,191,36,0.15);border-left:5px solid #fbbf24;padding:12px;margin:10px 0;border-radius:0 12px 12px 0;font-size:15px}
-.hint-box{background:rgba(167,139,250,0.2);border:2px solid #a78bfa;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:15px}
-.green-box{background:rgba(74,222,128,0.2);border:2px solid #4ade80;border-radius:14px;padding:12px;margin:10px 0;font-size:15px}
-.red-box{background:rgba(248,113,113,0.2);border:2px solid #f87171;border-radius:14px;padding:12px;margin:10px 0;font-size:15px}
-.speech{background:#fff;color:#1e1b4b;padding:12px 16px;border-radius:18px;margin:10px auto;max-width:90%;font-weight:600;text-align:center;font-size:15px}
-.nav{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
-.nav .btn{flex:1;min-width:110px;padding:12px;font-size:15px}
-#soundBtn{position:fixed;top:10px;right:10px;z-index:40;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#f472b6,#a78bfa);color:#fff;font-size:20px;cursor:pointer}
-.progress-bar{height:14px;background:rgba(255,255,255,0.15);border-radius:8px;overflow:hidden;margin:8px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,#4ade80,#2dd4bf);border-radius:8px;transition:width 0.3s}
-.attempt{text-align:center;color:#fbbf24;font-size:14px;margin:6px 0}
-.footer{text-align:center;font-size:12px;color:#a5b4fc;margin-top:20px;padding-bottom:10px}
+.mascot{font-size:56px;text-align:center;margin:14px 0}
+.brand{text-align:center;font-size:13px;color:#c4b5fd;margin-top:6px}
+.input{width:100%;padding:15px;border-radius:16px;border:3px solid #a78bfa;font-size:17px;margin:8px 0;text-align:center;font-weight:700;background:#fff;color:#1e1b4b}
+.grade-grid,.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.grade-btn,.topic-btn{padding:17px 8px;border-radius:18px;font-size:16px;font-weight:800;border:none;cursor:pointer;color:#1e1b4b}
+.grade-btn:nth-child(odd){background:linear-gradient(135deg,#fde047,#facc15)}
+.grade-btn:nth-child(even){background:linear-gradient(135deg,#2dd4bf,#0d9488)}
+.topic-btn{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff;font-size:15px}
+.quiz-opt{display:block;width:100%;padding:15px;margin:9px 0;border-radius:16px;border:3px solid transparent;background:rgba(255,255,255,0.14);color:#fff;font-size:17px;text-align:left;cursor:pointer;font-weight:700}
+.quiz-opt.correct{border-color:#4ade80;background:rgba(74,222,128,0.3)}
+.quiz-opt.wrong{border-color:#f87171;background:rgba(248,113,113,0.3)}
+.type-box{width:100%;padding:15px;border-radius:16px;border:3px solid #2dd4bf;font-size:19px;text-align:center;margin:10px 0;font-weight:700}
+.step-box{background:rgba(45,212,191,0.18);border-left:6px solid #2dd4bf;padding:13px;margin:10px 0;border-radius:0 14px 14px 0;font-size:15px}
+.example-box{background:rgba(253,224,71,0.18);border-left:6px solid #fde047;padding:13px;margin:10px 0;border-radius:0 14px 14px 0;font-size:15px}
+.hint-box{background:rgba(192,132,252,0.25);border:3px solid #c084fc;border-radius:16px;padding:13px;margin:10px 0;text-align:center;font-size:15px}
+.green-box{background:rgba(74,222,128,0.25);border:3px solid #4ade80;border-radius:16px;padding:13px;margin:10px 0;font-size:15px}
+.red-box{background:rgba(248,113,113,0.25);border:3px solid #f87171;border-radius:16px;padding:13px;margin:10px 0;font-size:15px}
+.speech{background:#fff;color:#1e1b4b;padding:13px 17px;border-radius:20px;margin:11px auto;max-width:92%;font-weight:700;text-align:center;font-size:15px}
+.nav{display:flex;gap:9px;margin:14px 0;flex-wrap:wrap}
+.nav .btn{flex:1;min-width:110px;padding:13px;font-size:15px}
+#soundBtn{position:fixed;top:11px;right:11px;z-index:40;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,#f472b6,#7c3aed);color:#fff;font-size:21px;cursor:pointer}
+.progress-bar{height:15px;background:rgba(255,255,255,0.18);border-radius:9px;overflow:hidden;margin:9px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4ade80,#2dd4bf);border-radius:9px;transition:width 0.35s}
+.attempt{text-align:center;color:#fde047;font-size:15px;margin:7px 0;font-weight:700}
+.footer{text-align:center;font-size:12px;color:#c4b5fd;margin-top:22px;padding-bottom:12px}
 </style>
 </head>
 <body>
 <button id="soundBtn" onclick="toggleSound()">🔊</button>
 <div id="app">
 
-  <!-- SPLASH -->
   <div id="splash" class="screen active">
-    <div style="text-align:center;padding-top:40px">
+    <div style="text-align:center;padding-top:42px">
       <div class="mascot">🌟🧸</div>
       <h1>LuminaLearn</h1>
-      <p style="color:#2dd4bf;font-size:15px;margin:4px 0">Where Learning Shines Bright!</p>
+      <p style="color:#2dd4bf;font-size:16px;margin:5px 0;font-weight:700">Where Learning Shines Bright!</p>
       <p class="brand">Powered by Zenithora Elevate Partners</p>
-      <div class="speech" style="margin-top:18px">Helloooo my superstar! Ready to shine today?</div>
-      <button class="btn btn-yellow" onclick="startApp()" style="margin-top:24px;font-size:19px">▶ TAP TO START THE MAGIC!</button>
-      <button class="btn btn-purple" onclick="toggleSound()" style="margin-top:10px">🔊 TURN ON MAGIC SOUND</button>
-      <p class="footer">Grade R – 7 • South African CAPS-aligned foundation</p>
+      <div class="speech" style="margin-top:20px">Helloooo my superstar! Ready to shine today?</div>
+      <button class="btn btn-yellow" onclick="startApp()" style="margin-top:26px;font-size:20px">▶ TAP TO START THE MAGIC!</button>
+      <button class="btn btn-purple" onclick="toggleSound()" style="margin-top:11px">🔊 TURN ON MAGIC SOUND</button>
+      <p class="footer">Grade R – 7 • South African Primary Learning</p>
     </div>
   </div>
 
-  <!-- PROFILE -->
   <div id="profile" class="screen">
     <div class="mascot">🌟</div>
     <h2>Hello Superstar!</h2>
     <div class="card">
-      <p style="text-align:center;margin-bottom:10px;font-size:15px">Tell Lumi and Teddy your name</p>
+      <p style="text-align:center;margin-bottom:11px;font-size:15px">Tell Lumi and Teddy your name</p>
       <input class="input" id="learnerName" placeholder="Your first name" maxlength="18">
       <input class="input" id="learnerSchool" placeholder="Your school (optional)" maxlength="30">
       <h3>Choose your Grade</h3>
@@ -82,11 +80,10 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     <p class="footer">Powered by Zenithora Elevate Partners</p>
   </div>
 
-  <!-- HOME / DASHBOARD -->
   <div id="home" class="screen">
     <div class="mascot">🌟🧸</div>
     <h2 id="homeHello">Welcome back!</h2>
-    <p style="text-align:center;color:#2dd4bf;font-size:15px" id="homeGrade"></p>
+    <p style="text-align:center;color:#2dd4bf;font-size:16px" id="homeGrade"></p>
     <div class="card">
       <button class="btn btn-yellow" onclick="goSubjects()">📚 START LEARNING</button>
       <button class="btn btn-green" onclick="goReport()">📊 MY PROGRESS</button>
@@ -95,7 +92,6 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     <p class="footer">LuminaLearn • Where Learning Shines Bright!<br>Powered by Zenithora Elevate Partners</p>
   </div>
 
-  <!-- SUBJECTS -->
   <div id="subjects" class="screen">
     <h2>Choose a Subject</h2>
     <div id="subjectList"></div>
@@ -103,7 +99,6 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     <p class="footer">Powered by Zenithora Elevate Partners</p>
   </div>
 
-  <!-- TOPICS -->
   <div id="topics" class="screen">
     <h2 id="topicsTitle">Topics</h2>
     <div class="topic-grid" id="topicList"></div>
@@ -113,7 +108,6 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     </div>
   </div>
 
-  <!-- LESSON -->
   <div id="lesson" class="screen">
     <div id="lessonContent"></div>
     <div class="nav">
@@ -122,7 +116,6 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     </div>
   </div>
 
-  <!-- REPORT -->
   <div id="report" class="screen">
     <h2>📊 My Progress</h2>
     <div id="reportContent"></div>
@@ -130,7 +123,6 @@ h3{font-size:18px;color:#f472b6;text-align:center;margin:8px 0}
     <p class="footer">Powered by Zenithora Elevate Partners</p>
   </div>
 
-  <!-- FINISH -->
   <div id="finish" class="screen">
     <div class="mascot">🌟🧸</div>
     <h1 id="finishTitle">Well done!</h1>
@@ -155,160 +147,155 @@ var currentQuiz = [];
 
 var DATA = {};
 
-/* ========== GRADE R ========== */
 DATA["MATHS_R_COUNTING"] = {
   title: "Counting 1–20",
-  steps: [
-    "Look carefully at the pictures.",
-    "Point to each object and count out loud: one, two, three...",
-    "The last number you say is how many there are.",
-    "Count slowly so you do not miss any."
-  ],
-  examples: [
-    {q:"🍎🍎🍎 How many apples?", a:"3"},
-    {q:"🌟🌟🌟🌟🌟 How many stars?", a:"5"},
-    {q:"🎈🎈🎈🎈 How many balloons?", a:"4"}
-  ],
+  steps: ["Look carefully at the pictures.","Point to each object and count out loud.","The last number you say is how many there are.","Count slowly so you do not miss any."],
+  examples: [{q:"🍎🍎🍎 How many apples?",a:"3"},{q:"🌟🌟🌟🌟🌟 How many stars?",a:"5"},{q:"🎈🎈🎈🎈 How many balloons?",a:"4"}],
   quiz: [
-    {type:"click", q:"Count the apples 🍎🍎🍎🍎", opts:["3","4","5"], ans:"4", hint:"Point to each apple and count carefully", exp:"There are 4 apples."},
-    {type:"click", q:"How many balloons? 🎈🎈🎈", opts:["2","3","4"], ans:"3", hint:"Count the balloons one by one", exp:"There are 3 balloons."},
-    {type:"click", q:"Count the stars 🌟🌟🌟🌟🌟🌟", opts:["5","6","7"], ans:"6", hint:"Count up to six", exp:"There are 6 stars."},
-    {type:"click", q:"How many teddies? 🧸🧸", opts:["1","2","3"], ans:"2", hint:"There are two soft teddies", exp:"There are 2 teddies."},
-    {type:"click", q:"Count the flowers 🌸🌸🌸🌸🌸", opts:["4","5","6"], ans:"5", hint:"Five pretty flowers", exp:"There are 5 flowers."},
-    {type:"type", q:"Type how many cats: 🐱🐱🐱🐱", ans:"4", hint:"Count the cats: 1 2 3 4", exp:"There are 4 cats."},
-    {type:"type", q:"How many suns? ☀️☀️☀️", ans:"3", hint:"Three bright suns", exp:"There are 3 suns."},
-    {type:"type", q:"Count the cars 🚗🚗🚗🚗🚗", ans:"5", hint:"Five cars", exp:"There are 5 cars."},
-    {type:"type", q:"How many books? 📚📚", ans:"2", hint:"Two books", exp:"There are 2 books."},
-    {type:"type", q:"Count the hearts ❤️❤️❤️❤️❤️❤️❤️", ans:"7", hint:"Seven hearts", exp:"There are 7 hearts."}
+    {type:"click",q:"Count the apples 🍎🍎🍎🍎",opts:["3","4","5"],ans:"4",hint:"Point to each apple and count carefully",exp:"There are 4 apples."},
+    {type:"click",q:"How many balloons? 🎈🎈🎈",opts:["2","3","4"],ans:"3",hint:"Count the balloons one by one",exp:"There are 3 balloons."},
+    {type:"click",q:"Count the stars 🌟🌟🌟🌟🌟🌟",opts:["5","6","7"],ans:"6",hint:"Count up to six",exp:"There are 6 stars."},
+    {type:"click",q:"How many teddies? 🧸🧸",opts:["1","2","3"],ans:"2",hint:"There are two soft teddies",exp:"There are 2 teddies."},
+    {type:"click",q:"Count the flowers 🌸🌸🌸🌸🌸",opts:["4","5","6"],ans:"5",hint:"Five pretty flowers",exp:"There are 5 flowers."},
+    {type:"type",q:"Type how many cats: 🐱🐱🐱🐱",ans:"4",hint:"Count the cats: 1 2 3 4",exp:"There are 4 cats."},
+    {type:"type",q:"How many suns? ☀️☀️☀️",ans:"3",hint:"Three bright suns",exp:"There are 3 suns."},
+    {type:"type",q:"Count the cars 🚗🚗🚗🚗🚗",ans:"5",hint:"Five cars",exp:"There are 5 cars."},
+    {type:"type",q:"How many books? 📚📚",ans:"2",hint:"Two books",exp:"There are 2 books."},
+    {type:"type",q:"Count the hearts ❤️❤️❤️❤️❤️❤️❤️",ans:"7",hint:"Seven hearts",exp:"There are 7 hearts."}
   ]
 };
 
 DATA["MATHS_R_COLOURS"] = {
   title: "Colours",
-  steps: [
-    "Red is the colour of a ripe apple and a fire engine.",
-    "Blue is the colour of the sky and the sea.",
-    "Yellow is the colour of the sun and bananas.",
-    "Green is the colour of grass and leaves."
-  ],
-  examples: [
-    {q:"🍎 is red", a:"red"},
-    {q:"🍌 is yellow", a:"yellow"},
-    {q:"🌳 is green", a:"green"}
-  ],
+  steps: ["Red is the colour of a ripe apple.","Blue is the colour of the sky.","Yellow is the colour of the sun.","Green is the colour of grass."],
+  examples: [{q:"🍎 is red",a:"red"},{q:"🍌 is yellow",a:"yellow"},{q:"🌳 is green",a:"green"}],
   quiz: [
-    {type:"click", q:"What colour is the sun? ☀️", opts:["Red","Yellow","Blue"], ans:"Yellow", hint:"The sun is bright and yellow", exp:"The sun is yellow."},
-    {type:"click", q:"What colour is grass?", opts:["Blue","Green","Red"], ans:"Green", hint:"Look at the grass outside", exp:"Grass is green."},
-    {type:"click", q:"What colour is the sky?", opts:["Blue","Green","Yellow"], ans:"Blue", hint:"Look up at the sky", exp:"The sky is blue."},
-    {type:"click", q:"What colour is a tomato?", opts:["Yellow","Red","Blue"], ans:"Red", hint:"Ripe tomatoes are red", exp:"A tomato is red."},
-    {type:"click", q:"What colour is a banana?", opts:["Yellow","Green","Red"], ans:"Yellow", hint:"Bananas are yellow when ready", exp:"A banana is yellow."},
-    {type:"type", q:"Type the colour of an apple", ans:"red", hint:"Most apples are this colour", exp:"Red."},
-    {type:"type", q:"Type the colour of the ocean", ans:"blue", hint:"The big blue sea", exp:"Blue."},
-    {type:"type", q:"Type the colour of a lemon", ans:"yellow", hint:"Sour and yellow", exp:"Yellow."},
-    {type:"type", q:"Type the colour of leaves", ans:"green", hint:"Trees have green leaves", exp:"Green."},
-    {type:"type", q:"Type the colour of a strawberry", ans:"red", hint:"Sweet red berries", exp:"Red."}
+    {type:"click",q:"What colour is the sun? ☀️",opts:["Red","Yellow","Blue"],ans:"Yellow",hint:"The sun is bright and yellow",exp:"The sun is yellow."},
+    {type:"click",q:"What colour is grass?",opts:["Blue","Green","Red"],ans:"Green",hint:"Look at the grass outside",exp:"Grass is green."},
+    {type:"click",q:"What colour is the sky?",opts:["Blue","Green","Yellow"],ans:"Blue",hint:"Look up at the sky",exp:"The sky is blue."},
+    {type:"click",q:"What colour is a tomato?",opts:["Yellow","Red","Blue"],ans:"Red",hint:"Ripe tomatoes are red",exp:"A tomato is red."},
+    {type:"click",q:"What colour is a banana?",opts:["Yellow","Green","Red"],ans:"Yellow",hint:"Bananas are yellow when ready",exp:"A banana is yellow."},
+    {type:"type",q:"Type the colour of an apple",ans:"red",hint:"Most apples are this colour",exp:"Red."},
+    {type:"type",q:"Type the colour of the ocean",ans:"blue",hint:"The big blue sea",exp:"Blue."},
+    {type:"type",q:"Type the colour of a lemon",ans:"yellow",hint:"Sour and yellow",exp:"Yellow."},
+    {type:"type",q:"Type the colour of leaves",ans:"green",hint:"Trees have green leaves",exp:"Green."},
+    {type:"type",q:"Type the colour of a strawberry",ans:"red",hint:"Sweet red berries",exp:"Red."}
+  ]
+};
+
+DATA["MATHS_R_SHAPES"] = {
+  title: "Shapes",
+  steps: ["A circle is round like a ball.","A square has 4 equal sides.","A triangle has 3 sides.","A rectangle has 4 sides – two long and two short."],
+  examples: [{q:"⚽ is a circle",a:"circle"},{q:"📦 is a square",a:"square"},{q:"🔺 is a triangle",a:"triangle"}],
+  quiz: [
+    {type:"click",q:"Which shape is round like a ball?",opts:["Square","Circle","Triangle"],ans:"Circle",hint:"It has no corners",exp:"A circle is round."},
+    {type:"click",q:"Which shape has 3 sides?",opts:["Square","Circle","Triangle"],ans:"Triangle",hint:"Count the sides",exp:"A triangle has 3 sides."},
+    {type:"click",q:"Which shape has 4 equal sides?",opts:["Rectangle","Square","Circle"],ans:"Square",hint:"All sides are the same length",exp:"A square has 4 equal sides."},
+    {type:"click",q:"What shape is a wheel?",opts:["Square","Triangle","Circle"],ans:"Circle",hint:"Wheels are round",exp:"A wheel is a circle."},
+    {type:"click",q:"What shape is a pizza slice?",opts:["Circle","Triangle","Square"],ans:"Triangle",hint:"It has 3 sides",exp:"A pizza slice is a triangle."},
+    {type:"type",q:"Type the shape that is round",ans:"circle",hint:"Like a ball",exp:"Circle."},
+    {type:"type",q:"Type the shape with 3 sides",ans:"triangle",hint:"Three sides",exp:"Triangle."},
+    {type:"type",q:"Type the shape with 4 equal sides",ans:"square",hint:"All sides same",exp:"Square."},
+    {type:"click",q:"Which shape looks like a door?",opts:["Circle","Rectangle","Triangle"],ans:"Rectangle",hint:"Long and tall",exp:"A door is a rectangle."},
+    {type:"click",q:"Which shape has no corners?",opts:["Square","Triangle","Circle"],ans:"Circle",hint:"It is smooth and round",exp:"A circle has no corners."}
   ]
 };
 
 DATA["ENGLISH_R_PHONICS"] = {
   title: "Phonics Fun (A–E)",
-  steps: [
-    "Every letter makes a special sound.",
-    "A is for Apple 🍎 – pretend to bite an apple and say /a/.",
-    "B is for Ball ⚽ – pretend to bounce a ball and say /b/.",
-    "C is for Cat 🐱 – pretend to meow and say /c/."
-  ],
-  examples: [
-    {q:"A for Apple 🍎", a:"a"},
-    {q:"B for Ball ⚽", a:"b"},
-    {q:"C for Cat 🐱", a:"c"}
-  ],
+  steps: ["Every letter makes a special sound.","A is for Apple 🍎 – say /a/.","B is for Ball ⚽ – say /b/.","C is for Cat 🐱 – say /c/."],
+  examples: [{q:"A for Apple 🍎",a:"a"},{q:"B for Ball ⚽",a:"b"},{q:"C for Cat 🐱",a:"c"}],
   quiz: [
-    {type:"click", q:"A is for ... 🍎", opts:["Apple","Ball","Cat"], ans:"Apple", hint:"The red fruit that starts with A", exp:"A for Apple!"},
-    {type:"click", q:"B is for ... ⚽", opts:["Apple","Ball","Dog"], ans:"Ball", hint:"You can bounce it", exp:"B for Ball!"},
-    {type:"click", q:"C is for ... 🐱", opts:["Cat","Fish","Sun"], ans:"Cat", hint:"It says meow", exp:"C for Cat!"},
-    {type:"click", q:"D is for ... 🐶", opts:["Dog","Bird","Moon"], ans:"Dog", hint:"It says woof", exp:"D for Dog!"},
-    {type:"click", q:"E is for ... 🐘", opts:["Elephant","Ant","Fish"], ans:"Elephant", hint:"It has a long trunk", exp:"E for Elephant!"},
-    {type:"type", q:"Type the letter for Apple", ans:"a", hint:"The first letter of the alphabet", exp:"A"},
-    {type:"type", q:"Type the letter for Ball", ans:"b", hint:"The second letter", exp:"B"},
-    {type:"click", q:"Which animal says MOO?", opts:["Cow 🐄","Dog 🐶","Cat 🐱"], ans:"Cow 🐄", hint:"Farm animal that gives milk", exp:"Cow says MOO!"},
-    {type:"click", q:"Which animal says WOOF?", opts:["Cat 🐱","Dog 🐶","Duck 🦆"], ans:"Dog 🐶", hint:"Man's best friend", exp:"Dog says WOOF!"},
-    {type:"click", q:"Which animal says MEOW?", opts:["Dog 🐶","Cat 🐱","Cow 🐄"], ans:"Cat 🐱", hint:"Soft animal that likes milk", exp:"Cat says MEOW!"}
+    {type:"click",q:"A is for ... 🍎",opts:["Apple","Ball","Cat"],ans:"Apple",hint:"The red fruit",exp:"A for Apple!"},
+    {type:"click",q:"B is for ... ⚽",opts:["Apple","Ball","Dog"],ans:"Ball",hint:"You can bounce it",exp:"B for Ball!"},
+    {type:"click",q:"C is for ... 🐱",opts:["Cat","Fish","Sun"],ans:"Cat",hint:"It says meow",exp:"C for Cat!"},
+    {type:"click",q:"D is for ... 🐶",opts:["Dog","Bird","Moon"],ans:"Dog",hint:"It says woof",exp:"D for Dog!"},
+    {type:"click",q:"E is for ... 🐘",opts:["Elephant","Ant","Fish"],ans:"Elephant",hint:"It has a long trunk",exp:"E for Elephant!"},
+    {type:"type",q:"Type the letter for Apple",ans:"a",hint:"First letter",exp:"A"},
+    {type:"type",q:"Type the letter for Ball",ans:"b",hint:"Second letter",exp:"B"},
+    {type:"click",q:"Which animal says MOO?",opts:["Cow 🐄","Dog 🐶","Cat 🐱"],ans:"Cow 🐄",hint:"Farm animal",exp:"Cow says MOO!"},
+    {type:"click",q:"Which animal says WOOF?",opts:["Cat 🐱","Dog 🐶","Duck 🦆"],ans:"Dog 🐶",hint:"Man's best friend",exp:"Dog says WOOF!"},
+    {type:"click",q:"Which animal says MEOW?",opts:["Dog 🐶","Cat 🐱","Cow 🐄"],ans:"Cat 🐱",hint:"Soft animal",exp:"Cat says MEOW!"}
   ]
 };
 
-/* ========== GRADE 1 ========== */
 DATA["MATHS_1_ADDITION"] = {
   title: "Addition to 20",
-  steps: [
-    "Addition means putting groups together.",
-    "Start with the bigger number and count on.",
-    "You can use your fingers or draw pictures.",
-    "The answer is called the total or the sum."
-  ],
-  examples: [
-    {q:"3 + 4 = 7", a:"7"},
-    {q:"5 + 6 = 11", a:"11"},
-    {q:"8 + 5 = 13", a:"13"}
-  ],
+  steps: ["Addition means putting groups together.","Start with the bigger number and count on.","You can use your fingers or draw pictures.","The answer is the total."],
+  examples: [{q:"3 + 4 = 7",a:"7"},{q:"5 + 6 = 11",a:"11"},{q:"8 + 5 = 13",a:"13"}],
   quiz: [
-    {type:"click", q:"2 + 3 = ?", opts:["4","5","6"], ans:"5", hint:"Start at 2 and count on 3 more", exp:"2 + 3 = 5"},
-    {type:"click", q:"5 + 4 = ?", opts:["8","9","10"], ans:"9", hint:"5 and 4 more make 9", exp:"5 + 4 = 9"},
-    {type:"click", q:"7 + 3 = ?", opts:["9","10","11"], ans:"10", hint:"7 + 3 is a number bond to 10", exp:"7 + 3 = 10"},
-    {type:"click", q:"6 + 6 = ?", opts:["10","12","14"], ans:"12", hint:"Double 6", exp:"6 + 6 = 12"},
-    {type:"click", q:"8 + 5 = ?", opts:["12","13","14"], ans:"13", hint:"8 + 2 = 10, then add 3 more", exp:"8 + 5 = 13"},
-    {type:"type", q:"Type 4 + 7", ans:"11", hint:"4 + 6 = 10, then +1", exp:"4 + 7 = 11"},
-    {type:"type", q:"Type 9 + 6", ans:"15", hint:"9 + 1 = 10, then +5", exp:"9 + 6 = 15"},
-    {type:"type", q:"Type 10 + 8", ans:"18", hint:"10 plus 8", exp:"10 + 8 = 18"},
-    {type:"type", q:"Type 5 + 9", ans:"14", hint:"5 + 5 = 10, then +4", exp:"5 + 9 = 14"},
-    {type:"type", q:"Type 12 + 5", ans:"17", hint:"12 + 5", exp:"12 + 5 = 17"}
+    {type:"click",q:"2 + 3 = ?",opts:["4","5","6"],ans:"5",hint:"Start at 2 and count on 3",exp:"2 + 3 = 5"},
+    {type:"click",q:"5 + 4 = ?",opts:["8","9","10"],ans:"9",hint:"5 and 4 more",exp:"5 + 4 = 9"},
+    {type:"click",q:"7 + 3 = ?",opts:["9","10","11"],ans:"10",hint:"Number bond to 10",exp:"7 + 3 = 10"},
+    {type:"click",q:"6 + 6 = ?",opts:["10","12","14"],ans:"12",hint:"Double 6",exp:"6 + 6 = 12"},
+    {type:"click",q:"8 + 5 = ?",opts:["12","13","14"],ans:"13",hint:"8 + 2 = 10, then +3",exp:"8 + 5 = 13"},
+    {type:"type",q:"Type 4 + 7",ans:"11",hint:"4 + 6 = 10 +1",exp:"4 + 7 = 11"},
+    {type:"type",q:"Type 9 + 6",ans:"15",hint:"9 + 1 = 10 +5",exp:"9 + 6 = 15"},
+    {type:"type",q:"Type 10 + 8",ans:"18",hint:"10 plus 8",exp:"10 + 8 = 18"},
+    {type:"type",q:"Type 5 + 9",ans:"14",hint:"5 + 5 = 10 +4",exp:"5 + 9 = 14"},
+    {type:"type",q:"Type 12 + 5",ans:"17",hint:"12 + 5",exp:"12 + 5 = 17"}
   ]
 };
 
 DATA["MATHS_1_SUBTRACTION"] = {
   title: "Subtraction to 20",
-  steps: [
-    "Subtraction means taking away.",
-    "Start with the bigger number.",
-    "Count backwards or cross out pictures.",
-    "The answer is how many are left."
-  ],
-  examples: [
-    {q:"9 - 4 = 5", a:"5"},
-    {q:"12 - 5 = 7", a:"7"},
-    {q:"15 - 6 = 9", a:"9"}
-  ],
+  steps: ["Subtraction means taking away.","Start with the bigger number.","Count backwards or cross out.","The answer is how many are left."],
+  examples: [{q:"9 - 4 = 5",a:"5"},{q:"12 - 5 = 7",a:"7"},{q:"15 - 6 = 9",a:"9"}],
   quiz: [
-    {type:"click", q:"8 - 3 = ?", opts:["4","5","6"], ans:"5", hint:"Start at 8 and count back 3", exp:"8 - 3 = 5"},
-    {type:"click", q:"10 - 4 = ?", opts:["5","6","7"], ans:"6", hint:"10 take away 4", exp:"10 - 4 = 6"},
-    {type:"click", q:"7 - 2 = ?", opts:["4","5","6"], ans:"5", hint:"7 take away 2", exp:"7 - 2 = 5"},
-    {type:"click", q:"12 - 5 = ?", opts:["6","7","8"], ans:"7", hint:"12 take away 5", exp:"12 - 5 = 7"},
-    {type:"click", q:"15 - 6 = ?", opts:["8","9","10"], ans:"9", hint:"15 - 5 = 10, then take 1 more", exp:"15 - 6 = 9"},
-    {type:"type", q:"Type 9 - 5", ans:"4", hint:"9 take away 5", exp:"9 - 5 = 4"},
-    {type:"type", q:"Type 14 - 7", ans:"7", hint:"14 take away 7", exp:"14 - 7 = 7"},
-    {type:"type", q:"Type 11 - 3", ans:"8", hint:"11 take away 3", exp:"11 - 3 = 8"},
-    {type:"type", q:"Type 16 - 8", ans:"8", hint:"16 take away 8", exp:"16 - 8 = 8"},
-    {type:"type", q:"Type 20 - 9", ans:"11", hint:"20 take away 9", exp:"20 - 9 = 11"}
+    {type:"click",q:"8 - 3 = ?",opts:["4","5","6"],ans:"5",hint:"Start at 8 and count back 3",exp:"8 - 3 = 5"},
+    {type:"click",q:"10 - 4 = ?",opts:["5","6","7"],ans:"6",hint:"10 take away 4",exp:"10 - 4 = 6"},
+    {type:"click",q:"7 - 2 = ?",opts:["4","5","6"],ans:"5",hint:"7 take away 2",exp:"7 - 2 = 5"},
+    {type:"click",q:"12 - 5 = ?",opts:["6","7","8"],ans:"7",hint:"12 take away 5",exp:"12 - 5 = 7"},
+    {type:"click",q:"15 - 6 = ?",opts:["8","9","10"],ans:"9",hint:"15 - 5 = 10, then -1",exp:"15 - 6 = 9"},
+    {type:"type",q:"Type 9 - 5",ans:"4",hint:"9 take away 5",exp:"9 - 5 = 4"},
+    {type:"type",q:"Type 14 - 7",ans:"7",hint:"14 take away 7",exp:"14 - 7 = 7"},
+    {type:"type",q:"Type 11 - 3",ans:"8",hint:"11 take away 3",exp:"11 - 3 = 8"},
+    {type:"type",q:"Type 16 - 8",ans:"8",hint:"16 take away 8",exp:"16 - 8 = 8"},
+    {type:"type",q:"Type 20 - 9",ans:"11",hint:"20 take away 9",exp:"20 - 9 = 11"}
+  ]
+};
+
+DATA["SCIENCE_R_ANIMALS"] = {
+  title: "Animals",
+  steps: ["Animals are living things.","Some animals live on land, some in water.","Animals make different sounds.","We must be kind to animals."],
+  examples: [{q:"A dog says woof",a:"dog"},{q:"A cat says meow",a:"cat"},{q:"A cow says moo",a:"cow"}],
+  quiz: [
+    {type:"click",q:"Which animal says WOOF?",opts:["Cat","Dog","Cow"],ans:"Dog",hint:"Man's best friend",exp:"A dog says woof."},
+    {type:"click",q:"Which animal says MEOW?",opts:["Dog","Cat","Bird"],ans:"Cat",hint:"Soft and likes milk",exp:"A cat says meow."},
+    {type:"click",q:"Which animal says MOO?",opts:["Sheep","Cow","Horse"],ans:"Cow",hint:"Gives us milk",exp:"A cow says moo."},
+    {type:"click",q:"Which animal has a long trunk?",opts:["Lion","Elephant","Zebra"],ans:"Elephant",hint:"Very big animal",exp:"An elephant has a trunk."},
+    {type:"click",q:"Which animal can fly?",opts:["Fish","Bird","Snake"],ans:"Bird",hint:"It has wings",exp:"Birds can fly."},
+    {type:"type",q:"Type the animal that says woof",ans:"dog",hint:"Starts with D",exp:"Dog."},
+    {type:"type",q:"Type the animal that says meow",ans:"cat",hint:"Starts with C",exp:"Cat."},
+    {type:"click",q:"Which animal lives in water?",opts:["Lion","Fish","Chicken"],ans:"Fish",hint:"It swims",exp:"Fish live in water."},
+    {type:"click",q:"Which animal has stripes?",opts:["Elephant","Zebra","Hippo"],ans:"Zebra",hint:"Black and white lines",exp:"A zebra has stripes."},
+    {type:"click",q:"Which animal is the king of the jungle?",opts:["Monkey","Lion","Giraffe"],ans:"Lion",hint:"It has a mane",exp:"The lion is the king of the jungle."}
   ]
 };
 
 var TOPIC_MAP = {
   "Maths": {
-    0: ["Counting 1–20", "Colours"],
+    0: ["Counting 1–20", "Colours", "Shapes"],
     1: ["Addition to 20", "Subtraction to 20"]
   },
   "English": {
     0: ["Phonics Fun (A–E)"],
     1: ["Phonics"]
+  },
+  "Natural Sciences": {
+    0: ["Animals"],
+    1: ["My Body"]
   }
 };
 
 function getTopicId(subject, grade, title) {
   if (subject === "Maths" && grade === 0 && title.indexOf("Counting") > -1) return "MATHS_R_COUNTING";
   if (subject === "Maths" && grade === 0 && title.indexOf("Colours") > -1) return "MATHS_R_COLOURS";
+  if (subject === "Maths" && grade === 0 && title.indexOf("Shapes") > -1) return "MATHS_R_SHAPES";
   if (subject === "English" && grade === 0) return "ENGLISH_R_PHONICS";
   if (subject === "Maths" && grade === 1 && title.indexOf("Addition") > -1) return "MATHS_1_ADDITION";
   if (subject === "Maths" && grade === 1 && title.indexOf("Subtraction") > -1) return "MATHS_1_SUBTRACTION";
+  if (subject === "Natural Sciences" && grade === 0) return "SCIENCE_R_ANIMALS";
   return null;
 }
 
@@ -387,11 +374,11 @@ function goSubjects() {
   showScreen("subjects");
   var list = document.getElementById("subjectList");
   list.innerHTML = "";
-  var subjects = ["Maths", "English"];
+  var subjects = ["Maths", "English", "Natural Sciences"];
   for (var i = 0; i < subjects.length; i++) {
     var b = document.createElement("button");
-    b.className = "btn " + (i === 0 ? "btn-yellow" : "btn-pink");
-    b.textContent = (i === 0 ? "🔢 " : "📖 ") + subjects[i];
+    b.className = "btn " + (i === 0 ? "btn-yellow" : i === 1 ? "btn-pink" : "btn-teal");
+    b.textContent = (i === 0 ? "🔢 " : i === 1 ? "📖 " : "🔬 ") + subjects[i];
     b.onclick = (function(s){ return function(){ subj = s; goTopics(); }; })(subjects[i]);
     list.appendChild(b);
   }
@@ -404,7 +391,7 @@ function goTopics() {
   list.innerHTML = "";
   var topics = (TOPIC_MAP[subj] && TOPIC_MAP[subj][learner.grade]) ? TOPIC_MAP[subj][learner.grade] : [];
   if (topics.length === 0) {
-    list.innerHTML = "<p style='text-align:center;grid-column:1/-1;padding:24px'>More topics for this grade are being prepared.<br>Please try Grade R or Grade 1 for now.</p>";
+    list.innerHTML = "<p style='text-align:center;grid-column:1/-1;padding:24px'>More topics for this grade are coming soon.<br>Please try Grade R or Grade 1.</p>";
     return;
   }
   for (var i = 0; i < topics.length; i++) {
@@ -444,7 +431,7 @@ function renderLessonIntro() {
   for (var i = 0; i < d.examples.length; i++) {
     html += "<div class='example-box'><strong>Example " + (i+1) + ":</strong> " + d.examples[i].q + "<br>Answer: <strong>" + d.examples[i].a + "</strong></div>";
   }
-  html += "<button class='btn btn-green' onclick='startQuiz()' style='margin-top:16px'>🎯 START QUIZ</button>";
+  html += "<button class='btn btn-green' onclick='startQuiz()' style='margin-top:16px'>🎯 START THE EXERCISES</button>";
   document.getElementById("lessonContent").innerHTML = html;
   speak("Here is your lesson on " + d.title + ", " + learner.name);
 }
@@ -465,7 +452,7 @@ function renderQuizQuestion() {
   attempts = 0;
   var html = "<h2>" + DATA[currentTopicId].title + "</h2>";
   html += "<div class='progress-bar'><div class='progress-fill' style='width:" + ((qi / currentQuiz.length) * 100) + "%'></div></div>";
-  html += "<p style='text-align:center;font-size:14px'>Question " + (qi+1) + " of " + currentQuiz.length + " • Score: " + score + "</p>";
+  html += "<p style='text-align:center;font-size:15px'>Question " + (qi+1) + " of " + currentQuiz.length + " • Score: " + score + "</p>";
   html += "<p class='attempt' id='attemptInfo'>Attempts left: 3</p>";
   html += "<div class='card'><h3>" + q.q + "</h3>";
   if (q.type === "click") {
@@ -504,13 +491,13 @@ function handleAnswer(correct, q) {
   if (correct) {
     score++;
     speak("Correct! Well done " + learner.name + "! " + q.exp);
-    fb.innerHTML = "<div class='green-box'>✅ Well done, " + learner.name + "! " + q.exp + "</div>";
+    fb.innerHTML = "<div class='green-box'>✅ Brilliant, " + learner.name + "! " + q.exp + "</div>";
     setTimeout(function(){ qi++; renderQuizQuestion(); }, 1600);
   } else {
     attempts++;
     if (attempts < maxAttempts) {
       speak("Try again " + learner.name + ". Here is a hint.");
-      fb.innerHTML = "<div class='hint-box'>💡 Hint: " + q.hint + "</div>";
+      fb.innerHTML = "<div class='hint-box'>💡 Teddy says: " + q.hint + "</div>";
       if (info) info.textContent = "Attempts left: " + (maxAttempts - attempts);
     } else {
       speak("The answer is " + q.ans + ", " + learner.name + ". " + q.exp);
@@ -525,13 +512,13 @@ function finishTopic() {
   var pct = Math.round((score / total) * 100);
   showScreen("finish");
   document.getElementById("finishTitle").textContent = score >= total * 0.8 ? "🌟 Superstar " + learner.name + "!" : "👍 Well done " + learner.name + "!";
-  document.getElementById("finishBody").innerHTML = "<p style='font-size:20px;text-align:center'>You got <strong>" + score + "/" + total + "</strong> (" + pct + "%)</p><p style='text-align:center'>Topic: " + top + "</p>";
+  document.getElementById("finishBody").innerHTML = "<p style='font-size:21px;text-align:center'>You got <strong>" + score + "/" + total + "</strong> (" + pct + "%)</p><p style='text-align:center'>Topic: " + top + "</p>";
   speak("You scored " + score + " out of " + total + ", " + learner.name + "!");
 }
 
 function goReport() {
   showScreen("report");
-  document.getElementById("reportContent").innerHTML = "<div class='card'><p><strong>Name:</strong> " + learner.name + "</p><p><strong>School:</strong> " + learner.school + "</p><p><strong>Grade:</strong> " + (learner.grade === 0 ? "R" : learner.grade) + "</p><p style='margin-top:10px'>Keep practising every day, " + learner.name + "!</p></div>";
+  document.getElementById("reportContent").innerHTML = "<div class='card'><p><strong>Name:</strong> " + learner.name + "</p><p><strong>School:</strong> " + learner.school + "</p><p><strong>Grade:</strong> " + (learner.grade === 0 ? "R" : learner.grade) + "</p><p style='margin-top:12px'>Keep practising every day, " + learner.name + "!</p></div>";
 }
 
 window.onload = function() {
