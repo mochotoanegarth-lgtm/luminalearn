@@ -1,1 +1,534 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LuminaLearn – Where Learning Shines Bright!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f0f9ff;color:#1e293b;min-height:100vh;font-size:16px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#f0f9ff;position:relative}
+.screen{display:none;padding:16px;min-height:100vh;padding-bottom:40px}
+.screen.active{display:block}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 16px;position:sticky;top:0;background:#f0f9ff;z-index:30}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#0f172a}
+.logo-star{font-size:24px}
+.star-badge{background:#fef08a;color:#854d0e;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.topic-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.07);cursor:pointer;transition:transform 0.15s}
+.topic-card:active{transform:scale(0.97)}
+.topic-icon{height:100px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.topic-body{padding:12px 14px 16px}
+.topic-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px}
+.topic-title{font-size:15px;font-weight:800;color:#0f172a;margin-bottom:3px}
+.topic-desc{font-size:12px;color:#64748b;line-height:1.35}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grade-card{border-radius:22px;padding:22px 18px;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:transform 0.15s}
+.grade-card:active{transform:scale(0.98)}
+.grade-card h3{font-size:24px;margin:8px 0 4px}
+.grade-card p{font-size:13px;opacity:0.95;margin-bottom:14px;line-height:1.4}
+.progress-mini{height:8px;background:rgba(255,255,255,0.3);border-radius:6px;overflow:hidden}
+.progress-mini-fill{height:100%;background:#fff;border-radius:6px;width:0%}
+.btn{display:block;width:100%;padding:14px 16px;margin:8px 0;border:none;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.btn-primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff}
+.btn-yellow{background:linear-gradient(135deg,#fde047,#eab308);color:#1e293b}
+.btn-green{background:linear-gradient(135deg,#86efac,#22c55e);color:#fff}
+.btn-outline{background:#fff;border:2px solid #e2e8f0;color:#334155}
+.input{width:100%;padding:14px;border-radius:14px;border:2px solid #e2e8f0;font-size:16px;margin:8px 0;text-align:center;font-weight:600;background:#fff;color:#0f172a}
+.quiz-opt{display:block;width:100%;padding:14px;margin:8px 0;border-radius:14px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;font-size:16px;text-align:left;cursor:pointer;font-weight:600}
+.quiz-opt.correct{border-color:#22c55e;background:#dcfce7}
+.quiz-opt.wrong{border-color:#ef4444;background:#fee2e2}
+.hint-box{background:#f3e8ff;border:2px solid #c4b5fd;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:14px;color:#5b21b6}
+.green-box{background:#dcfce7;border:2px solid #86efac;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;color:#166534}
+.red-box{background:#fee2e2;border:2px solid #fca5a5;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;color:#991b1b}
+.speech{background:#fff;color:#0f172a;padding:12px 16px;border-radius:16px;margin:10px 0;font-weight:600;text-align:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.progress-bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);border-radius:6px;transition:width 0.3s}
+.footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:24px;padding-bottom:12px}
+h1{font-size:26px;color:#0f172a;text-align:center}
+h2{font-size:20px;color:#0f172a;text-align:center;margin:8px 0}
+h3{font-size:16px;color:#334155;margin:6px 0}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-radius:24px;padding:24px 20px;color:#fff;margin:12px 0;position:relative;overflow:hidden}
+.hero h2{color:#fff;text-align:left;font-size:22px;margin-bottom:6px}
+.hero p{opacity:0.95;font-size:14px;margin-bottom:14px}
+.lumi-bubble{background:#fff;color:#0f172a;border-radius:16px;padding:12px 14px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.achievements{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ach-item{background:#f8fafc;border-radius:14px;padding:14px;text-align:center;border:2px solid #e2e8f0}
+.ach-item.earned{border-color:#fde047;background:#fefce8}
+.ach-item .icon{font-size:28px;margin-bottom:4px}
+.ach-item .label{font-size:12px;font-weight:700;color:#64748b}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="splash" class="screen active">
+    <div style="text-align:center;padding-top:60px">
+      <div style="font-size:72px;margin-bottom:12px">🌟</div>
+      <h1 style="color:#0ea5e9;font-size:32px">LuminaLearn</h1>
+      <p style="color:#64748b;font-size:15px;margin:8px 0;font-weight:600">Where Learning Shines Bright!</p>
+      <p class="footer">Powered by Zenithora Elevate Partners</p>
+      <div class="speech" style="margin:28px 12px">Helloooo my superstar! Ready to shine today?</div>
+      <button class="btn btn-yellow" onclick="startApp()" style="margin-top:20px;font-size:18px">▶ Start Learning</button>
+      <p class="footer" style="margin-top:40px">Grade R – 7 • South African CAPS</p>
+    </div>
+  </div>
+
+  <div id="profile" class="screen">
+    <div class="header">
+      <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+    </div>
+    <div class="card">
+      <h2>What's your name?</h2>
+      <p style="text-align:center;color:#64748b;font-size:14px;margin-bottom:12px">Lumi wants to know who you are!</p>
+      <input class="input" id="learnerName" placeholder="Type your first name" maxlength="18">
+      <input class="input" id="learnerSchool" placeholder="Your school (optional)" maxlength="30">
+      <button class="btn btn-primary" onclick="saveName()" style="margin-top:12px">Continue ▶</button>
+    </div>
+  </div>
+
+  <div id="home" class="screen">
+    <div class="header">
+      <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+      <div class="star-badge">★ <span id="starCount">0</span></div>
+    </div>
+
+    <div class="hero">
+      <h2 id="homeHello">Welcome!</h2>
+      <p id="homeGrade">You're in Grade R. Pick an adventure below!</p>
+      <div style="margin:12px 0 8px;font-size:13px;opacity:0.9">Learning progress</div>
+      <div class="progress-bar" style="background:rgba(255,255,255,0.25);height:12px">
+        <div class="progress-fill" id="homeProgress" style="width:0%;background:#fde047"></div>
+      </div>
+      <div style="text-align:right;font-size:13px;margin-top:4px" id="homePct">0%</div>
+      <div class="lumi-bubble" style="margin-top:16px">
+        <span style="font-size:28px">🌟</span>
+        <div><strong style="color:#0ea5e9">LUMI</strong><br><span id="lumiMsg">You are getting smarter every day!</span></div>
+      </div>
+    </div>
+
+    <h2 style="text-align:left;margin:20px 0 8px;font-size:18px">Choose your grade</h2>
+    <div class="grid-2">
+      <div class="grade-card" style="background:linear-gradient(135deg,#fde047,#eab308)" onclick="pickGrade('R')">
+        <div style="font-size:32px">🌈</div>
+        <h3>Grade R</h3>
+        <p>Alphabet, sounds, shapes, colours, tracing and stories.</p>
+        <div class="progress-mini"><div class="progress-mini-fill" id="progR" style="width:0%"></div></div>
+        <div style="font-size:11px;margin-top:6px;opacity:0.9" id="txtR">0 of 11 activities</div>
+      </div>
+      <div class="grade-card" style="background:linear-gradient(135deg,#c4b5fd,#8b5cf6)" onclick="pickGrade('1')">
+        <div style="font-size:32px">🚀</div>
+        <h3>Grade 1</h3>
+        <p>Digraphs, sentences, sight words, spelling and comprehension.</p>
+        <div class="progress-mini"><div class="progress-mini-fill" id="prog1" style="width:0%"></div></div>
+        <div style="font-size:11px;margin-top:6px;opacity:0.9" id="txt1">0 of 8 activities</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <h3 style="text-align:left;margin-bottom:10px">🏆 Achievements</h3>
+      <div class="achievements">
+        <div class="ach-item" id="ach1"><div class="icon">⭐</div><div class="label">First Star</div></div>
+        <div class="ach-item" id="ach2"><div class="icon">✨</div><div class="label">Star Collector</div></div>
+        <div class="ach-item" id="ach3"><div class="icon">🦸</div><div class="label">Halfway Hero</div></div>
+        <div class="ach-item" id="ach4"><div class="icon">🏆</div><div class="label">Grade Champ</div></div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline" onclick="goProfile()" style="margin-top:12px">✏️ Edit Profile</button>
+    <p class="footer">Powered by Zenithora Elevate Partners</p>
+  </div>
+
+  <div id="topics" class="screen">
+    <div class="header">
+      <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+      <div class="star-badge">★ <span id="starCount2">0</span></div>
+    </div>
+    <h2 id="topicsTitle" style="text-align:left;margin-bottom:4px">Grade R Adventures</h2>
+    <p id="topicsSub" style="color:#64748b;font-size:13px;margin-bottom:12px">Pick a topic to start learning</p>
+    <div class="grid-2" id="topicList"></div>
+    <button class="btn btn-outline" onclick="goHome()" style="margin-top:16px">← Back Home</button>
+  </div>
+
+  <div id="quiz" class="screen">
+    <div class="header">
+      <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+      <div class="star-badge">★ <span id="starCount3">0</span></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="topic-label" id="quizLabel" style="color:#0ea5e9">PHONICS</span>
+        <span style="font-size:13px;color:#64748b">Q <span id="qNum">1</span>/10</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="qBar" style="width:0%"></div></div>
+      <div id="qVisual" style="font-size:64px;text-align:center;margin:16px 0"></div>
+      <h3 id="qText" style="text-align:center;font-size:18px;margin:12px 0"></h3>
+      <div id="opts"></div>
+      <div id="feedback" style="text-align:center;font-weight:700;margin:10px 0;font-size:15px"></div>
+      <div id="teachBox" style="display:none"></div>
+      <p style="text-align:center;font-size:13px;color:#64748b;margin-top:8px">Attempts: <span id="attTxt">0</span>/3</p>
+    </div>
+    <button class="btn btn-outline" onclick="goTopics()">← Topics</button>
+  </div>
+
+  <div id="finish" class="screen">
+    <div style="text-align:center;padding-top:40px">
+      <div style="font-size:72px">🌟</div>
+      <h1 id="finishTitle">Well done!</h1>
+      <div class="card" id="finishBody" style="margin:20px 0"></div>
+      <button class="btn btn-green" onclick="goTopics()">📚 Choose Another Topic</button>
+      <button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var soundOn = true;
+var learner = {name:"Superstar", school:"My School", grade:"R"};
+var curTopic = "";
+var qi = 0;
+var score = 0;
+var attempts = 0;
+var maxAttempts = 3;
+var currentQuiz = [];
+var stars = 0;
+
+var TOPIC_DATA = {
+  "R": [
+    {id:"shapes", title:"Shape Spotter", label:"SHAPES", desc:"Find the right shape!", icon:"🔷", color:"#34d399"},
+    {id:"colours", title:"Colour Match", label:"COLOURS", desc:"Match things to their colours.", icon:"🎨", color:"#f472b6"},
+    {id:"picture", title:"Picture Words", label:"READING", desc:"Pick the word that matches the picture.", icon:"🖼️", color:"#38bdf8"},
+    {id:"story", title:"Story Time: Tumi's Picnic", label:"READING", desc:"Listen to a short story and answer questions.", icon:"📖", color:"#fbbf24"},
+    {id:"tracing", title:"Tracing", label:"WRITING", desc:"Trace letters and shapes.", icon:"✏️", color:"#a78bfa"},
+    {id:"missing", title:"Missing Letters", label:"WRITING", desc:"Find the letter that is missing.", icon:"❓", color:"#60a5fa"},
+    {id:"vocab", title:"Word World", label:"VOCABULARY", desc:"Animals, food, transport, weather and more.", icon:"🌍", color:"#4ade80"},
+    {id:"phonics", title:"Phonics Fun", label:"PHONICS", desc:"Letters and their sounds.", icon:"🔤", color:"#c084fc"},
+    {id:"counting", title:"Counting Adventure", label:"MATHS", desc:"Count objects from 1 to 20.", icon:"🔢", color:"#38bdf8"},
+    {id:"kindness", title:"Values & Kindness", label:"LIFE SKILLS", desc:"Be kind and help others.", icon:"❤️", color:"#f472b6"},
+    {id:"safety", title:"Safety First", label:"LIFE SKILLS", desc:"Stay safe every day.", icon:"🚦", color:"#f97316"}
+  ],
+  "1": [
+    {id:"digraph", title:"Digraph Detectives", label:"PHONICS", desc:"sh, ch, th and ph — two letters, one sound.", icon:"🔍", color:"#a78bfa"},
+    {id:"middle", title:"Middle Sounds", label:"PHONICS", desc:"Find the short vowel in the middle.", icon:"🅰️", color:"#2dd4bf"},
+    {id:"sentence", title:"Sentence Builder", label:"WRITING", desc:"Put the words in order. Remember capitals!", icon:"🧱", color:"#fbbf24"},
+    {id:"sight", title:"Sight Word Sprint", label:"READING", desc:"Listen and find the sight word.", icon:"⚡", color:"#60a5fa"},
+    {id:"spelling", title:"Spelling Challenge", label:"WRITING", desc:"Choose the correct spelling.", icon:"🐝", color:"#fb7185"},
+    {id:"wizards", title:"Word Wizards", label:"LANGUAGE", desc:"Opposites, rhymes, plurals and action words.", icon:"🪄", color:"#c084fc"},
+    {id:"pattern", title:"Pattern Power", label:"SHAPES", desc:"What comes next in the pattern?", icon:"🔺", color:"#2dd4bf"},
+    {id:"addition", title:"Addition Fun", label:"MATHS", desc:"Add numbers up to 20.", icon:"➕", color:"#fbbf24"}
+  ]
+};
+
+var QUIZZES = {
+  shapes: [
+    {q:"Which shape is round like a ball?", opts:["Square","Circle","Triangle"], ans:"Circle", hint:"It has no corners", vis:"⭕"},
+    {q:"Which shape has 3 sides?", opts:["Square","Circle","Triangle"], ans:"Triangle", hint:"Count the sides", vis:"🔺"},
+    {q:"Which shape has 4 equal sides?", opts:["Rectangle","Square","Circle"], ans:"Square", hint:"All sides the same", vis:"⬛"},
+    {q:"What shape is a wheel?", opts:["Square","Triangle","Circle"], ans:"Circle", hint:"Wheels are round", vis:"🛞"},
+    {q:"What shape is a pizza slice?", opts:["Circle","Triangle","Square"], ans:"Triangle", hint:"Three sides", vis:"🍕"},
+    {q:"Which shape looks like a door?", opts:["Circle","Rectangle","Triangle"], ans:"Rectangle", hint:"Long and tall", vis:"🚪"},
+    {q:"Which shape has no corners?", opts:["Square","Triangle","Circle"], ans:"Circle", hint:"Smooth and round", vis:"⚪"},
+    {q:"How many sides does a square have?", opts:["3","4","5"], ans:"4", hint:"Count carefully", vis:"⬛"},
+    {q:"A triangle has how many corners?", opts:["2","3","4"], ans:"3", hint:"Same as sides", vis:"🔺"},
+    {q:"Which is a circle?", opts:["⬛","⭕","🔺"], ans:"⭕", hint:"The round one", vis:"🎯"}
+  ],
+  colours: [
+    {q:"What colour is the sun?", opts:["Red","Yellow","Blue"], ans:"Yellow", hint:"Bright and yellow", vis:"☀️"},
+    {q:"What colour is grass?", opts:["Blue","Green","Red"], ans:"Green", hint:"Look outside", vis:"🌱"},
+    {q:"What colour is the sky?", opts:["Blue","Green","Yellow"], ans:"Blue", hint:"Look up", vis:"🌤️"},
+    {q:"What colour is a tomato?", opts:["Yellow","Red","Blue"], ans:"Red", hint:"Ripe tomatoes", vis:"🍅"},
+    {q:"What colour is a banana?", opts:["Yellow","Green","Red"], ans:"Yellow", hint:"When ready to eat", vis:"🍌"},
+    {q:"What colour is an apple?", opts:["Red","Blue","Purple"], ans:"Red", hint:"Most apples", vis:"🍎"},
+    {q:"What colour is the ocean?", opts:["Blue","Green","Yellow"], ans:"Blue", hint:"Big blue sea", vis:"🌊"},
+    {q:"What colour is a lemon?", opts:["Yellow","Red","Green"], ans:"Yellow", hint:"Sour fruit", vis:"🍋"},
+    {q:"What colour are leaves?", opts:["Green","Blue","Red"], ans:"Green", hint:"On trees", vis:"🍃"},
+    {q:"What colour is a strawberry?", opts:["Red","Yellow","Blue"], ans:"Red", hint:"Sweet berry", vis:"🍓"}
+  ],
+  picture: [
+    {q:"What is this?", opts:["Apple","Dog","Sun"], ans:"Apple", hint:"Red fruit", vis:"🍎"},
+    {q:"What is this?", opts:["Dog","Cat","Bird"], ans:"Dog", hint:"Says woof", vis:"🐶"},
+    {q:"What is this?", opts:["Sun","Moon","Star"], ans:"Sun", hint:"Shines in the day", vis:"☀️"},
+    {q:"What is this?", opts:["House","Car","Tree"], ans:"House", hint:"We live in it", vis:"🏠"},
+    {q:"What is this?", opts:["Cat","Fish","Lion"], ans:"Cat", hint:"Says meow", vis:"🐱"},
+    {q:"What is this?", opts:["Ball","Book","Cup"], ans:"Ball", hint:"You can bounce it", vis:"⚽"},
+    {q:"What is this?", opts:["Tree","Flower","Grass"], ans:"Tree", hint:"Tall with leaves", vis:"🌳"},
+    {q:"What is this?", opts:["Car","Bus","Bike"], ans:"Car", hint:"Drives on the road", vis:"🚗"},
+    {q:"What is this?", opts:["Book","Pen","Bag"], ans:"Book", hint:"We read it", vis:"📚"},
+    {q:"What is this?", opts:["Fish","Bird","Dog"], ans:"Fish", hint:"Lives in water", vis:"🐟"}
+  ],
+  counting: [
+    {q:"Count the apples 🍎🍎🍎🍎", opts:["3","4","5"], ans:"4", hint:"Point and count", vis:"🍎🍎🍎🍎"},
+    {q:"How many balloons? 🎈🎈🎈", opts:["2","3","4"], ans:"3", hint:"Count one by one", vis:"🎈🎈🎈"},
+    {q:"Count the stars 🌟🌟🌟🌟🌟🌟", opts:["5","6","7"], ans:"6", hint:"Count carefully", vis:"🌟🌟🌟🌟🌟🌟"},
+    {q:"How many teddies? 🧸🧸", opts:["1","2","3"], ans:"2", hint:"Two soft teddies", vis:"🧸🧸"},
+    {q:"Count the flowers 🌸🌸🌸🌸🌸", opts:["4","5","6"], ans:"5", hint:"Five flowers", vis:"🌸🌸🌸🌸🌸"},
+    {q:"How many cats? 🐱🐱🐱🐱", opts:["3","4","5"], ans:"4", hint:"1 2 3 4", vis:"🐱🐱🐱🐱"},
+    {q:"How many suns? ☀️☀️☀️", opts:["2","3","4"], ans:"3", hint:"Three suns", vis:"☀️☀️☀️"},
+    {q:"Count the cars 🚗🚗🚗🚗🚗", opts:["4","5","6"], ans:"5", hint:"Five cars", vis:"🚗🚗🚗🚗🚗"},
+    {q:"How many books? 📚📚", opts:["1","2","3"], ans:"2", hint:"Two books", vis:"📚📚"},
+    {q:"Count the hearts ❤️❤️❤️❤️❤️❤️❤️", opts:["6","7","8"], ans:"7", hint:"Seven hearts", vis:"❤️❤️❤️❤️❤️❤️❤️"}
+  ],
+  phonics: [
+    {q:"A is for ... 🍎", opts:["Apple","Ball","Cat"], ans:"Apple", hint:"Red fruit", vis:"🍎"},
+    {q:"B is for ... ⚽", opts:["Apple","Ball","Dog"], ans:"Ball", hint:"You bounce it", vis:"⚽"},
+    {q:"C is for ... 🐱", opts:["Cat","Fish","Sun"], ans:"Cat", hint:"Says meow", vis:"🐱"},
+    {q:"D is for ... 🐶", opts:["Dog","Bird","Moon"], ans:"Dog", hint:"Says woof", vis:"🐶"},
+    {q:"E is for ... 🐘", opts:["Elephant","Ant","Fish"], ans:"Elephant", hint:"Long trunk", vis:"🐘"},
+    {q:"Which letter makes the /a/ sound?", opts:["A","B","C"], ans:"A", hint:"A for Apple", vis:"🅰️"},
+    {q:"Which letter makes the /b/ sound?", opts:["A","B","D"], ans:"B", hint:"B for Ball", vis:"🅱️"},
+    {q:"F is for ... 🐟", opts:["Fish","Frog","Fox"], ans:"Fish", hint:"Lives in water", vis:"🐟"},
+    {q:"S is for ... ☀️", opts:["Sun","Star","Snake"], ans:"Sun", hint:"Shines in the day", vis:"☀️"},
+    {q:"M is for ... 🥭", opts:["Mango","Moon","Mouse"], ans:"Mango", hint:"Sweet fruit", vis:"🥭"}
+  ],
+  kindness: [
+    {q:"If a friend falls, what should you do?", opts:["Help them","Laugh","Walk away"], ans:"Help them", hint:"Be kind", vis:"🤝"},
+    {q:"Your friend is sad. What is kind?", opts:["Comfort them","Ignore them","Tease them"], ans:"Comfort them", hint:"Show you care", vis:"😢"},
+    {q:"Someone shares lunch. What do you say?", opts:["Thank you","Nothing","Give it back"], ans:"Thank you", hint:"Be polite", vis:"🍎"},
+    {q:"A new learner is alone. What can you do?", opts:["Invite them to play","Ignore them","Laugh"], ans:"Invite them to play", hint:"Include others", vis:"👫"},
+    {q:"What does it mean to be kind?", opts:["Help and care for others","Being loud","Taking toys"], ans:"Help and care for others", hint:"Kindness helps", vis:"❤️"},
+    {q:"How do you show kindness?", opts:["Share and help","Hit others","Shout"], ans:"Share and help", hint:"Be nice", vis:"🤗"},
+    {q:"If someone is crying, you should...", opts:["Ask if they are okay","Laugh","Walk away"], ans:"Ask if they are okay", hint:"Care about them", vis:"🗣️"},
+    {q:"Saying please and thank you is...", opts:["Polite and kind","Rude","Funny"], ans:"Polite and kind", hint:"Good manners", vis:"🙏"},
+    {q:"Helping at home is a way to be...", opts:["Kind","Lazy","Mean"], ans:"Kind", hint:"Help your family", vis:"🧹"},
+    {q:"We should treat others with...", opts:["Respect and kindness","Anger","Ignore"], ans:"Respect and kindness", hint:"Golden rule", vis:"💛"}
+  ],
+  safety: [
+    {q:"When crossing the road, you must...", opts:["Look left and right","Run fast","Close eyes"], ans:"Look left and right", hint:"Look both ways", vis:"🚦"},
+    {q:"If a stranger offers a ride, tell...", opts:["A trusted adult","The stranger","A friend only"], ans:"A trusted adult", hint:"Never go with strangers", vis:"🚗"},
+    {q:"Emergency number in South Africa?", opts:["10111","1234","999"], ans:"10111", hint:"Police number", vis:"📞"},
+    {q:"You find a sharp knife. You should...", opts:["Tell an adult","Play with it","Hide it"], ans:"Tell an adult", hint:"Do not touch", vis:"🔪"},
+    {q:"Safe to swim when...", opts:["An adult is watching","Alone","At night"], ans:"An adult is watching", hint:"Never swim alone", vis:"🏊"},
+    {q:"Do not talk to...", opts:["Strangers","Family","Teachers"], ans:"Strangers", hint:"Stay safe", vis:"🚫"},
+    {q:"Wear a seatbelt in the...", opts:["Car","House","Park"], ans:"Car", hint:"Safety first", vis:"🚗"},
+    {q:"Hot pots and stoves are...", opts:["Dangerous","Safe","Toys"], ans:"Dangerous", hint:"Do not touch", vis:"🔥"},
+    {q:"If you get lost, find a...", opts:["Police officer or teacher","Stranger","Dark place"], ans:"Police officer or teacher", hint:"Trusted adult", vis:"👮"},
+    {q:"Hold hands when crossing with an adult?", opts:["Yes","No","Sometimes"], ans:"Yes", hint:"Stay close", vis:"🤝"}
+  ],
+  addition: [
+    {q:"2 + 3 = ?", opts:["4","5","6"], ans:"5", hint:"Count on 3 from 2", vis:"➕"},
+    {q:"5 + 4 = ?", opts:["8","9","10"], ans:"9", hint:"5 and 4 more", vis:"➕"},
+    {q:"7 + 3 = ?", opts:["9","10","11"], ans:"10", hint:"Number bond to 10", vis:"➕"},
+    {q:"6 + 6 = ?", opts:["10","12","14"], ans:"12", hint:"Double 6", vis:"➕"},
+    {q:"8 + 5 = ?", opts:["12","13","14"], ans:"13", hint:"8 + 2 = 10 then +3", vis:"➕"},
+    {q:"4 + 7 = ?", opts:["10","11","12"], ans:"11", hint:"4 + 6 = 10 +1", vis:"➕"},
+    {q:"9 + 6 = ?", opts:["14","15","16"], ans:"15", hint:"9 + 1 = 10 +5", vis:"➕"},
+    {q:"10 + 8 = ?", opts:["16","17","18"], ans:"18", hint:"10 plus 8", vis:"➕"},
+    {q:"5 + 9 = ?", opts:["13","14","15"], ans:"14", hint:"5 + 5 = 10 +4", vis:"➕"},
+    {q:"12 + 5 = ?", opts:["16","17","18"], ans:"17", hint:"12 + 5", vis:"➕"}
+  ],
+  digraph: [
+    {q:"Which sound does 'sh' make?", opts:["/sh/","/ch/","/th/"], ans:"/sh/", hint:"Like in ship", vis:"🚢"},
+    {q:"Which word starts with 'ch'?", opts:["Chair","Ship","Thin"], ans:"Chair", hint:"ch like cheese", vis:"🪑"},
+    {q:"'th' is in which word?", opts:["Thin","Ship","Chip"], ans:"Thin", hint:"th sound", vis:"📏"},
+    {q:"'ph' makes the /f/ sound. Example?", opts:["Phone","Ship","Chair"], ans:"Phone", hint:"ph = f", vis:"📱"},
+    {q:"Which digraph is in 'fish'?", opts:["sh","ch","th"], ans:"sh", hint:"Ends with sh", vis:"🐟"},
+    {q:"'sh' + 'ip' = ?", opts:["Ship","Chip","Thin"], ans:"Ship", hint:"sh + ip", vis:"🚢"},
+    {q:"Which has the 'ch' sound?", opts:["Chicken","Ship","Think"], ans:"Chicken", hint:"ch at the start", vis:"🐔"},
+    {q:"'th' can be in...", opts:["This","Ship","Chip"], ans:"This", hint:"th sound", vis:"👉"},
+    {q:"Phone starts with which digraph?", opts:["ph","sh","ch"], ans:"ph", hint:"ph = /f/", vis:"📱"},
+    {q:"Which word has 'sh'?", opts:["Shell","Chair","Thin"], ans:"Shell", hint:"sh at the start", vis:"🐚"}
+  ],
+  story: [
+    {q:"Tumi packed a picnic basket. What did Tumi pack?", opts:["Food","Toys","Books"], ans:"Food", hint:"Picnic needs food", vis:"🧺"},
+    {q:"Where did Tumi go?", opts:["The park","The shop","School"], ans:"The park", hint:"Picnic place", vis:"🌳"},
+    {q:"Who went with Tumi?", opts:["Friends","No one","A dog only"], ans:"Friends", hint:"Together", vis:"👫"},
+    {q:"What did they sit on?", opts:["A blanket","A chair","The road"], ans:"A blanket", hint:"Picnic blanket", vis:"🧺"},
+    {q:"Was the day sunny?", opts:["Yes","No","Snowy"], ans:"Yes", hint:"Nice day", vis:"☀️"},
+    {q:"What did they eat?", opts:["Sandwiches and fruit","Rocks","Paper"], ans:"Sandwiches and fruit", hint:"Picnic food", vis:"🥪"},
+    {q:"Did they have fun?", opts:["Yes","No","Maybe"], ans:"Yes", hint:"Happy story", vis:"😊"},
+    {q:"What did Tumi say at the end?", opts:["Thank you","Go away","I am sad"], ans:"Thank you", hint:"Be polite", vis:"🙏"},
+    {q:"Where was the picnic?", opts:["Under a tree","In a car","In the sea"], ans:"Under a tree", hint:"Shade", vis:"🌳"},
+    {q:"Who is the main character?", opts:["Tumi","A lion","A robot"], ans:"Tumi", hint:"Story name", vis:"🧒"}
+  ]
+};
+
+["tracing","missing","vocab","middle","sentence","sight","spelling","wizards","pattern"].forEach(function(id){
+  if(!QUIZZES[id]){
+    QUIZZES[id] = [
+      {q:"What is 2 + 2?", opts:["3","4","5"], ans:"4", hint:"Count on", vis:"🔢"},
+      {q:"Which letter is A?", opts:["A","B","C"], ans:"A", hint:"First letter", vis:"🅰️"},
+      {q:"What colour is the sun?", opts:["Yellow","Blue","Red"], ans:"Yellow", hint:"Bright", vis:"☀️"},
+      {q:"How many sides does a triangle have?", opts:["3","4","5"], ans:"3", hint:"Tri means 3", vis:"🔺"},
+      {q:"What is the opposite of big?", opts:["Small","Tall","Fast"], ans:"Small", hint:"Not big", vis:"↔️"},
+      {q:"We write from left to...", opts:["Right","Up","Down"], ans:"Right", hint:"Reading direction", vis:"➡️"},
+      {q:"A sentence starts with a...", opts:["Capital letter","Full stop","Comma"], ans:"Capital letter", hint:"Big letter", vis:"🔠"},
+      {q:"Which is a vowel?", opts:["A","B","C"], ans:"A", hint:"A E I O U", vis:"🔤"},
+      {q:"What do we use to write?", opts:["Pencil","Shoe","Ball"], ans:"Pencil", hint:"Writing tool", vis:"✏️"},
+      {q:"Well done means you did...", opts:["Good","Bad","Nothing"], ans:"Good", hint:"Praise", vis:"⭐"}
+    ];
+  }
+});
+
+function speak(t){
+  if(!soundOn || !window.speechSynthesis) return;
+  try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.0;u.pitch=1.2;window.speechSynthesis.speak(u);}catch(e){}
+}
+
+function showScreen(id){
+  var screens=document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++) screens[i].classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function startApp(){
+  speak("Helloooo my superstar! Welcome to LuminaLearn!");
+  setTimeout(function(){
+    if(localStorage.getItem("ll_name")){
+      learner.name=localStorage.getItem("ll_name");
+      learner.school=localStorage.getItem("ll_school")||"My School";
+      learner.grade=localStorage.getItem("ll_grade")||"R";
+      stars=parseInt(localStorage.getItem("ll_stars")||"0",10);
+      goHome();
+    } else {
+      showScreen("profile");
+    }
+  },500);
+}
+
+function saveName(){
+  var name=document.getElementById("learnerName").value.trim()||"Superstar";
+  var school=document.getElementById("learnerSchool").value.trim()||"My School";
+  learner.name=name;
+  learner.school=school;
+  localStorage.setItem("ll_name",name);
+  localStorage.setItem("ll_school",school);
+  speak("Wonderful "+name+"!");
+  goHome();
+}
+
+function goProfile(){showScreen("profile");}
+
+function goHome(){
+  showScreen("home");
+  document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";
+  document.getElementById("homeGrade").textContent="You're in Grade "+learner.grade+". Pick an adventure below!";
+  document.getElementById("starCount").textContent=stars;
+  updateAchievements();
+  speak("Welcome back "+learner.name);
+}
+
+function updateAchievements(){
+  if(stars>=1) document.getElementById("ach1").classList.add("earned");
+  if(stars>=10) document.getElementById("ach2").classList.add("earned");
+  if(stars>=25) document.getElementById("ach3").classList.add("earned");
+  if(stars>=50) document.getElementById("ach4").classList.add("earned");
+}
+
+function pickGrade(g){
+  learner.grade=g;
+  localStorage.setItem("ll_grade",g);
+  goTopics();
+}
+
+function goTopics(){
+  showScreen("topics");
+  document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" Adventures";
+  document.getElementById("starCount2").textContent=stars;
+  var list=document.getElementById("topicList");
+  list.innerHTML="";
+  var topics=TOPIC_DATA[learner.grade]||TOPIC_DATA["R"];
+  for(var i=0;i<topics.length;i++){
+    var t=topics[i];
+    var card=document.createElement("div");
+    card.className="topic-card";
+    card.onclick=(function(id){return function(){startTopic(id);};})(t.id);
+    card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div>'+
+      '<div class="topic-body">'+
+      '<div class="topic-label" style="color:'+t.color+'">'+t.label+'</div>'+
+      '<div class="topic-title">'+t.title+'</div>'+
+      '<div class="topic-desc">'+t.desc+'</div>'+
+      '</div>';
+    list.appendChild(card);
+  }
+}
+
+function startTopic(id){
+  curTopic=id;
+  qi=0;
+  score=0;
+  attempts=0;
+  currentQuiz=(QUIZZES[id]||QUIZZES.shapes).slice();
+  for(var i=currentQuiz.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;
+  }
+  showScreen("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  if(qi>=currentQuiz.length){
+    finishTopic();
+    return;
+  }
+  var q=currentQuiz[qi];
+  attempts=0;
+  document.getElementById("qNum").textContent=(qi+1);
+  document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";
+  document.getElementById("qText").textContent=q.q;
+  document.getElementById("qVisual").textContent=q.vis||"";
+  document.getElementById("feedback").textContent="";
+  document.getElementById("teachBox").style.display="none";
+  document.getElementById("attTxt").textContent="0";
+  document.getElementById("starCount3").textContent=stars;
+
+  var topics=TOPIC_DATA[learner.grade]||[];
+  for(var i=0;i<topics.length;i++){
+    if(topics[i].id===curTopic){
+      document.getElementById("quizLabel").textContent=topics[i].label;
+      document.getElementById("quizLabel").style.color=topics[i].color;
+      break;
+    }
+  }
+
+  var opts=q.opts.slice();
+  opts.sort(function(){return Math.random()-0.5;});
+  var html="";
+  for(var j=0;j<opts.length;j++){
+    html+='<button class="quiz-opt" onclick="checkAnswer(\''+opts[j].replace(/'/g,"") +'\')">'+opts[j]+'</button>';
+  }
+  document.getElementById("opts").innerHTML=html;
+  speak(q.q);
+}
+
+function checkAnswer(selected){
+  var q=currentQuiz[qi];
+  var correct=selected===q.ans;
+  var fb=document.getElementById("feedback");
+  if(correct){
+    score++;
+    stars++;
+    localStorage.setItem("ll_stars",String(stars));
+    fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';
+    speak("Correct! Well done "+learner.name);
+    setTimeout(function(){qi++;renderQuestion();},1400);
+  } else {
+    attempts++;
+    document.getElementById("attTxt").textContent=attempts;
+    if(attempts<maxAttempts){
+      fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';
+      speak("Try again. "+q.hint);
+    } else {
+      fb.innerHTML='<div class="red-box">The answer is <strong>'+q.ans+'</strong></div>';
+      speak("The answer is "+q.ans);
+      setTimeout(function(){qi++;renderQuestion();},1800);
+    }
+  }
+}
+
+function finishTopic(){
+  var total=currentQuiz.length;
+  var pct=Math.round((score/total)*100);
+  showScreen("finish");
+  document.getElementById("finishTitle").textContent=score>=total*0.8 ? "🌟 Superstar "+learner.name+"!" : "👍 Well done "+learner.name+"!";
+  document.getElementById("finishBody").innerHTML='<p style="font-size:20px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:8px">Stars: ★ '+stars+'</p>';
+  speak("You scored "+score+" out of "+total+", "+learner.name+"!");
+}
+
+window.onload=function(){
+  speak("Lumi is ready for you!");
+};
+</script>
+</body>
+</html>
