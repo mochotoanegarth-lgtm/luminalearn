@@ -1,1 +1,339 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LuminaLearn – Where Learning Shines Bright!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f0f9ff;color:#1e293b;min-height:100vh;font-size:16px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#f0f9ff}
+.screen{display:none;padding:16px;min-height:100vh;padding-bottom:40px}
+.screen.active{display:block}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 16px;position:sticky;top:0;background:#f0f9ff;z-index:30}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#0f172a}
+.logo-star{font-size:24px}
+.star-badge{background:#fef08a;color:#854d0e;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.topic-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.07);cursor:pointer}
+.topic-card:active{transform:scale(0.97)}
+.topic-icon{height:90px;display:flex;align-items:center;justify-content:center;font-size:42px}
+.topic-body{padding:12px 14px 14px}
+.topic-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.topic-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:2px}
+.topic-desc{font-size:12px;color:#64748b;line-height:1.3}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.grade-card{border-radius:18px;padding:16px 12px;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.1);text-align:center}
+.grade-card:active{transform:scale(0.97)}
+.grade-card h3{font-size:18px;margin:6px 0 2px}
+.grade-card p{font-size:11px;opacity:0.9;line-height:1.3}
+.btn{display:block;width:100%;padding:14px 16px;margin:8px 0;border:none;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.btn-primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff}
+.btn-yellow{background:linear-gradient(135deg,#fde047,#eab308);color:#1e293b}
+.btn-green{background:linear-gradient(135deg,#86efac,#22c55e);color:#fff}
+.btn-outline{background:#fff;border:2px solid #e2e8f0;color:#334155}
+.input{width:100%;padding:14px;border-radius:14px;border:2px solid #e2e8f0;font-size:16px;margin:8px 0;text-align:center;font-weight:600}
+.quiz-opt{display:block;width:100%;padding:13px;margin:7px 0;border-radius:14px;border:2px solid #e2e8f0;background:#fff;font-size:15px;text-align:left;cursor:pointer;font-weight:600}
+.hint-box{background:#f3e8ff;border:2px solid #c4b5fd;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:14px;color:#5b21b6}
+.green-box{background:#dcfce7;border:2px solid #86efac;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;color:#166534}
+.red-box{background:#fee2e2;border:2px solid #fca5a5;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;color:#991b1b}
+.speech{background:#fff;color:#0f172a;padding:12px 16px;border-radius:16px;margin:10px 0;font-weight:600;text-align:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.progress-bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);border-radius:6px;transition:width 0.3s}
+.footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:20px;padding-bottom:10px}
+h1{font-size:26px;color:#0f172a;text-align:center}
+h2{font-size:18px;color:#0f172a;margin:8px 0}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-radius:22px;padding:20px;color:#fff;margin:10px 0}
+.hero h2{color:#fff;text-align:left;font-size:20px;margin-bottom:4px}
+.hero p{opacity:0.95;font-size:13px;margin-bottom:10px}
+.lumi-bubble{background:#fff;color:#0f172a;border-radius:14px;padding:10px 12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.vertical{font-family:monospace;font-size:28px;font-weight:bold;background:#FFF8E7;border:3px dashed #f59e0b;border-radius:12px;padding:12px 20px;display:inline-block;white-space:pre;margin:10px 0;text-align:left}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="splash" class="screen active">
+  <div style="text-align:center;padding-top:50px">
+    <div style="font-size:64px;margin-bottom:10px">🌟</div>
+    <h1 style="color:#0ea5e9;font-size:30px">LuminaLearn</h1>
+    <p style="color:#64748b;font-size:15px;margin:6px 0;font-weight:600">Where Learning Shines Bright!</p>
+    <p class="footer">Powered by Zenithora Elevate Partners</p>
+    <div class="speech" style="margin:24px 10px">Helloooo my superstar! Ready to shine today?</div>
+    <button class="btn btn-yellow" onclick="startApp()" style="margin-top:16px;font-size:17px">▶ Start Learning</button>
+    <p class="footer" style="margin-top:30px">Grade R – 7 • South African CAPS / ATP</p>
+  </div>
+</div>
+
+<div id="profile" class="screen">
+  <div class="header"><div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div></div>
+  <div class="card">
+    <h2>What's your name?</h2>
+    <p style="text-align:center;color:#64748b;font-size:13px;margin-bottom:10px">Lumi wants to know who you are!</p>
+    <input class="input" id="learnerName" placeholder="Type your first name" maxlength="18">
+    <input class="input" id="learnerSchool" placeholder="Your school (optional)" maxlength="30">
+    <button class="btn btn-primary" onclick="saveName()" style="margin-top:10px">Continue ▶</button>
+  </div>
+</div>
+
+<div id="home" class="screen">
+  <div class="header">
+    <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+    <div class="star-badge">★ <span id="starCount">0</span></div>
+  </div>
+  <div class="hero">
+    <h2 id="homeHello">Welcome!</h2>
+    <p id="homeGrade">Choose your grade below</p>
+    <div class="lumi-bubble" style="margin-top:12px">
+      <span style="font-size:24px">🌟</span>
+      <div><strong style="color:#0ea5e9">LUMI</strong><br>You are getting smarter every day!</div>
+    </div>
+  </div>
+  <h2 style="text-align:left;margin:16px 0 8px;font-size:16px">Choose your grade</h2>
+  <div class="grid-2" id="gradeGrid"></div>
+  <button class="btn btn-outline" onclick="goProfile()" style="margin-top:10px">✏️ Edit Profile</button>
+  <p class="footer">Powered by Zenithora Elevate Partners</p>
+</div>
+
+<div id="topics" class="screen">
+  <div class="header">
+    <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+    <div class="star-badge">★ <span id="starCount2">0</span></div>
+  </div>
+  <h2 id="topicsTitle" style="text-align:left;margin-bottom:4px">Grade R</h2>
+  <p style="color:#64748b;font-size:13px;margin-bottom:10px">Pick a topic to start learning</p>
+  <div class="grid-2" id="topicList"></div>
+  <button class="btn btn-outline" onclick="goHome()" style="margin-top:12px">← Back Home</button>
+</div>
+
+<div id="quiz" class="screen">
+  <div class="header">
+    <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
+    <div class="star-badge">★ <span id="starCount3">0</span></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="topic-label" id="quizLabel" style="color:#0ea5e9">TOPIC</span>
+      <span style="font-size:13px;color:#64748b">Q <span id="qNum">1</span>/10</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="qBar" style="width:0%"></div></div>
+    <div id="qVisual" style="font-size:56px;text-align:center;margin:12px 0"></div>
+    <div id="qVertical" class="vertical" style="display:none"></div>
+    <h3 id="qText" style="text-align:center;font-size:17px;margin:10px 0"></h3>
+    <div id="opts"></div>
+    <div id="feedback" style="text-align:center;font-weight:700;margin:8px 0;font-size:14px"></div>
+    <p style="text-align:center;font-size:12px;color:#64748b">Attempts: <span id="attTxt">0</span>/3</p>
+  </div>
+  <button class="btn btn-outline" onclick="goTopics()">← Topics</button>
+</div>
+
+<div id="finish" class="screen">
+  <div style="text-align:center;padding-top:40px">
+    <div style="font-size:64px">🌟</div>
+    <h1 id="finishTitle">Well done!</h1>
+    <div class="card" id="finishBody" style="margin:16px 0"></div>
+    <button class="btn btn-green" onclick="goTopics()">📚 Choose Another Topic</button>
+    <button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+  </div>
+</div>
+</div>
+
+<script>
+var soundOn=true, learner={name:"Superstar",school:"My School",grade:"R"}, curTopic="", qi=0, score=0, attempts=0, maxAttempts=3, currentQuiz=[], stars=0;
+
+var GRADES = [
+  {id:"R", title:"Grade R", icon:"🌈", color:"#eab308", desc:"Shapes, colours, counting, phonics"},
+  {id:"1", title:"Grade 1", icon:"🚀", color:"#8b5cf6", desc:"Addition, phonics, reading"},
+  {id:"2", title:"Grade 2", icon:"✏️", color:"#0ea5e9", desc:"Multiplication, place value, spelling"},
+  {id:"3", title:"Grade 3", icon:"🧮", color:"#22c55e", desc:"Vertical sums, fractions, tenses"},
+  {id:"4", title:"Grade 4", icon:"🔬", color:"#f97316", desc:"Long division, decimals, geometry"},
+  {id:"5", title:"Grade 5", icon:"🌍", color:"#ec4899", desc:"Vertical multiply, long division, %"},
+  {id:"6", title:"Grade 6", icon:"💡", color:"#6366f1", desc:"Algebra, integers, data handling"},
+  {id:"7", title:"Grade 7", icon:"🎓", color:"#14b8a6", desc:"Algebra, integers, financial maths"}
+];
+
+var TOPIC_DATA = {
+  "R":[
+    {id:"shapes",title:"Shape Spotter",label:"SHAPES",desc:"Find the right shape!",icon:"🔷",color:"#34d399"},
+    {id:"colours",title:"Colour Match",label:"COLOURS",desc:"Match things to their colours.",icon:"🎨",color:"#f472b6"},
+    {id:"counting",title:"Counting 1–20",label:"MATHS",desc:"Count objects with pictures.",icon:"🔢",color:"#38bdf8"},
+    {id:"phonics",title:"Phonics Fun",label:"PHONICS",desc:"Letters and their sounds.",icon:"🔤",color:"#c084fc"},
+    {id:"picture",title:"Picture Words",label:"READING",desc:"Match word to picture.",icon:"🖼️",color:"#60a5fa"},
+    {id:"kindness",title:"Values & Kindness",label:"LIFE SKILLS",desc:"Be kind and help others.",icon:"❤️",color:"#f472b6"},
+    {id:"safety",title:"Safety First",label:"LIFE SKILLS",desc:"Stay safe every day.",icon:"🚦",color:"#f97316"}
+  ],
+  "1":[
+    {id:"addition",title:"Addition to 20",label:"MATHS",desc:"Add numbers up to 20.",icon:"➕",color:"#fbbf24"},
+    {id:"subtraction",title:"Subtraction to 20",label:"MATHS",desc:"Take away numbers.",icon:"➖",color:"#fb7185"},
+    {id:"digraph",title:"Digraph Detectives",label:"PHONICS",desc:"sh, ch, th, ph sounds.",icon:"🔍",color:"#a78bfa"},
+    {id:"sight",title:"Sight Word Sprint",label:"READING",desc:"Common sight words.",icon:"⚡",color:"#60a5fa"},
+    {id:"spelling",title:"Spelling Challenge",label:"WRITING",desc:"Choose correct spelling.",icon:"🐝",color:"#fb7185"},
+    {id:"pattern",title:"Number Patterns",label:"MATHS",desc:"What comes next?",icon:"🔁",color:"#2dd4bf"}
+  ],
+  "2":[
+    {id:"placevalue",title:"Place Value",label:"MATHS",desc:"Tens and ones.",icon:"🔢",color:"#38bdf8"},
+    {id:"mult2",title:"Multiplication x2,5,10",label:"MATHS",desc:"Easy times tables.",icon:"✖️",color:"#fbbf24"},
+    {id:"division2",title:"Sharing (Division)",label:"MATHS",desc:"Share equally.",icon:"➗",color:"#fb7185"},
+    {id:"fractions2",title:"Halves & Quarters",label:"MATHS",desc:"Simple fractions.",icon:"🍕",color:"#f97316"},
+    {id:"spelling2",title:"Spelling",label:"ENGLISH",desc:"Grade 2 spelling words.",icon:"✍️",color:"#a78bfa"},
+    {id:"opposites",title:"Opposites",label:"ENGLISH",desc:"Hot – cold, big – small.",icon:"↔️",color:"#2dd4bf"}
+  ],
+  "3":[
+    {id:"vertadd",title:"Vertical Addition",label:"MATHS",desc:"Add in columns (ATP).",icon:"🧮",color:"#fbbf24"},
+    {id:"vertsub",title:"Vertical Subtraction",label:"MATHS",desc:"Subtract in columns.",icon:"➖",color:"#fb7185"},
+    {id:"mult3",title:"Multiplication Tables",label:"MATHS",desc:"x3, x4, x6.",icon:"✖️",color:"#38bdf8"},
+    {id:"fractions3",title:"Fractions",label:"MATHS",desc:"Halves, thirds, quarters.",icon:"🍕",color:"#f97316"},
+    {id:"tenses",title:"Tenses",label:"ENGLISH",desc:"Past, present, future.",icon:"⏰",color:"#a78bfa"},
+    {id:"comprehension3",title:"Comprehension",label:"ENGLISH",desc:"Read and answer.",icon:"📖",color:"#60a5fa"}
+  ],
+  "4":[
+    {id:"longdiv",title:"Long Division",label:"MATHS",desc:"Divide bigger numbers.",icon:"➗",color:"#fb7185"},
+    {id:"vertmult",title:"Vertical Multiplication",label:"MATHS",desc:"Multiply in columns.",icon:"✖️",color:"#fbbf24"},
+    {id:"decimals4",title:"Decimals",label:"MATHS",desc:"Tenths and hundredths.",icon:"🔢",color:"#38bdf8"},
+    {id:"geometry4",title:"Geometry",label:"MATHS",desc:"Angles and shapes.",icon:"📐",color:"#22c55e"},
+    {id:"measurement4",title:"Measurement",label:"MATHS",desc:"Length, mass, capacity.",icon:"📏",color:"#f97316"},
+    {id:"grammar4",title:"Grammar",label:"ENGLISH",desc:"Nouns, verbs, adjectives.",icon:"📝",color:"#a78bfa"}
+  ],
+  "5":[
+    {id:"vertadd5",title:"Vertical Addition",label:"MATHS",desc:"Large numbers in columns.",icon:"🧮",color:"#fbbf24"},
+    {id:"vertmult5",title:"Vertical Multiplication",label:"MATHS",desc:"2-digit × 1-digit & 2-digit.",icon:"✖️",color:"#fb7185"},
+    {id:"longdiv5",title:"Long Division",label:"MATHS",desc:"Long division with remainders.",icon:"➗",color:"#38bdf8"},
+    {id:"percentages",title:"Percentages",label:"MATHS",desc:"Find percentages.",icon:"💯",color:"#f97316"},
+    {id:"fractions5",title:"Fractions & Decimals",label:"MATHS",desc:"Convert and calculate.",icon:"🍕",color:"#22c55e"},
+    {id:"area",title:"Area & Perimeter",label:"MATHS",desc:"Measure shapes.",icon:"📐",color:"#a78bfa"}
+  ],
+  "6":[
+    {id:"integers",title:"Integers",label:"MATHS",desc:"Positive and negative numbers.",icon:"🌡️",color:"#38bdf8"},
+    {id:"algebra6",title:"Simple Algebra",label:"MATHS",desc:"Find the unknown (x).",icon:"❓",color:"#fbbf24"},
+    {id:"vertmult6",title:"Vertical Multiplication",label:"MATHS",desc:"Larger numbers.",icon:"✖️",color:"#fb7185"},
+    {id:"longdiv6",title:"Long Division",label:"MATHS",desc:"Bigger divisors.",icon:"➗",color:"#22c55e"},
+    {id:"ratio6",title:"Ratio & Rate",label:"MATHS",desc:"Compare quantities.",icon:"⚖️",color:"#f97316"},
+    {id:"data6",title:"Data & Probability",label:"MATHS",desc:"Graphs and chance.",icon:"📊",color:"#a78bfa"}
+  ],
+  "7":[
+    {id:"algebra7",title:"Algebra – Find X",label:"MATHS",desc:"Solve simple equations.",icon:"❓",color:"#fbbf24"},
+    {id:"integers7",title:"Integers Operations",label:"MATHS",desc:"Add & subtract integers.",icon:"🌡️",color:"#38bdf8"},
+    {id:"vertmult7",title:"Vertical Multiplication",label:"MATHS",desc:"Multi-digit multiplication.",icon:"✖️",color:"#fb7185"},
+    {id:"longdiv7",title:"Long Division",label:"MATHS",desc:"Advanced long division.",icon:"➗",color:"#22c55e"},
+    {id:"exponents",title:"Exponents",label:"MATHS",desc:"Powers of numbers.",icon:"²",color:"#f97316"},
+    {id:"finance",title:"Financial Maths",label:"MATHS",desc:"Profit, loss, simple interest.",icon:"💰",color:"#eab308"}
+  ]
+};
+
+function makeVert(a,b,op){
+  var sa=String(a), sb=String(b);
+  var w=Math.max(sa.length, sb.length+1);
+  var top="  "+sa;
+  var bot=op+" "+sb;
+  var line="";
+  for(var i=0;i<w+2;i++) line+="-";
+  return top+"\n"+bot+"\n"+line;
+}
+
+var QUIZZES = {
+  shapes:[{q:"Which shape is round like a ball?",opts:["Square","Circle","Triangle"],ans:"Circle",hint:"No corners",vis:"⭕"},{q:"Which shape has 3 sides?",opts:["Square","Circle","Triangle"],ans:"Triangle",hint:"Count sides",vis:"🔺"},{q:"Which shape has 4 equal sides?",opts:["Rectangle","Square","Circle"],ans:"Square",hint:"All sides same",vis:"⬛"},{q:"What shape is a wheel?",opts:["Square","Triangle","Circle"],ans:"Circle",hint:"Round",vis:"🛞"},{q:"What shape is a pizza slice?",opts:["Circle","Triangle","Square"],ans:"Triangle",hint:"3 sides",vis:"🍕"},{q:"Which shape looks like a door?",opts:["Circle","Rectangle","Triangle"],ans:"Rectangle",hint:"Long",vis:"🚪"},{q:"Which shape has no corners?",opts:["Square","Triangle","Circle"],ans:"Circle",hint:"Smooth",vis:"⚪"},{q:"How many sides does a square have?",opts:["3","4","5"],ans:"4",hint:"Count",vis:"⬛"},{q:"A triangle has how many corners?",opts:["2","3","4"],ans:"3",hint:"Same as sides",vis:"🔺"},{q:"Which is a circle?",opts:["⬛","⭕","🔺"],ans:"⭕",hint:"Round one",vis:"🎯"}],
+  colours:[{q:"What colour is the sun?",opts:["Red","Yellow","Blue"],ans:"Yellow",hint:"Bright",vis:"☀️"},{q:"What colour is grass?",opts:["Blue","Green","Red"],ans:"Green",hint:"Outside",vis:"🌱"},{q:"What colour is the sky?",opts:["Blue","Green","Yellow"],ans:"Blue",hint:"Look up",vis:"🌤️"},{q:"What colour is a tomato?",opts:["Yellow","Red","Blue"],ans:"Red",hint:"Ripe",vis:"🍅"},{q:"What colour is a banana?",opts:["Yellow","Green","Red"],ans:"Yellow",hint:"Ready",vis:"🍌"},{q:"What colour is an apple?",opts:["Red","Blue","Purple"],ans:"Red",hint:"Fruit",vis:"🍎"},{q:"What colour is the ocean?",opts:["Blue","Green","Yellow"],ans:"Blue",hint:"Sea",vis:"🌊"},{q:"What colour is a lemon?",opts:["Yellow","Red","Green"],ans:"Yellow",hint:"Sour",vis:"🍋"},{q:"What colour are leaves?",opts:["Green","Blue","Red"],ans:"Green",hint:"Trees",vis:"🍃"},{q:"What colour is a strawberry?",opts:["Red","Yellow","Blue"],ans:"Red",hint:"Berry",vis:"🍓"}],
+  counting:[{q:"Count the apples 🍎🍎🍎🍎",opts:["3","4","5"],ans:"4",hint:"Point and count",vis:"🍎🍎🍎🍎"},{q:"How many balloons? 🎈🎈🎈",opts:["2","3","4"],ans:"3",hint:"Count",vis:"🎈🎈🎈"},{q:"Count the stars 🌟🌟🌟🌟🌟🌟",opts:["5","6","7"],ans:"6",hint:"Count carefully",vis:"🌟🌟🌟🌟🌟🌟"},{q:"How many teddies? 🧸🧸",opts:["1","2","3"],ans:"2",hint:"Two",vis:"🧸🧸"},{q:"Count the flowers 🌸🌸🌸🌸🌸",opts:["4","5","6"],ans:"5",hint:"Five",vis:"🌸🌸🌸🌸🌸"},{q:"How many cats? 🐱🐱🐱🐱",opts:["3","4","5"],ans:"4",hint:"1 2 3 4",vis:"🐱🐱🐱🐱"},{q:"How many suns? ☀️☀️☀️",opts:["2","3","4"],ans:"3",hint:"Three",vis:"☀️☀️☀️"},{q:"Count the cars 🚗🚗🚗🚗🚗",opts:["4","5","6"],ans:"5",hint:"Five",vis:"🚗🚗🚗🚗🚗"},{q:"How many books? 📚📚",opts:["1","2","3"],ans:"2",hint:"Two",vis:"📚📚"},{q:"Count the hearts ❤️❤️❤️❤️❤️❤️❤️",opts:["6","7","8"],ans:"7",hint:"Seven",vis:"❤️❤️❤️❤️❤️❤️❤️"}],
+  phonics:[{q:"A is for ... 🍎",opts:["Apple","Ball","Cat"],ans:"Apple",hint:"Red fruit",vis:"🍎"},{q:"B is for ... ⚽",opts:["Apple","Ball","Dog"],ans:"Ball",hint:"Bounce",vis:"⚽"},{q:"C is for ... 🐱",opts:["Cat","Fish","Sun"],ans:"Cat",hint:"Meow",vis:"🐱"},{q:"D is for ... 🐶",opts:["Dog","Bird","Moon"],ans:"Dog",hint:"Woof",vis:"🐶"},{q:"E is for ... 🐘",opts:["Elephant","Ant","Fish"],ans:"Elephant",hint:"Trunk",vis:"🐘"},{q:"Which letter makes /a/?",opts:["A","B","C"],ans:"A",hint:"A for Apple",vis:"🅰️"},{q:"Which letter makes /b/?",opts:["A","B","D"],ans:"B",hint:"B for Ball",vis:"🅱️"},{q:"F is for ... 🐟",opts:["Fish","Frog","Fox"],ans:"Fish",hint:"Water",vis:"🐟"},{q:"S is for ... ☀️",opts:["Sun","Star","Snake"],ans:"Sun",hint:"Day",vis:"☀️"},{q:"M is for ... 🥭",opts:["Mango","Moon","Mouse"],ans:"Mango",hint:"Fruit",vis:"🥭"}],
+  picture:[{q:"What is this?",opts:["Apple","Dog","Sun"],ans:"Apple",hint:"Red fruit",vis:"🍎"},{q:"What is this?",opts:["Dog","Cat","Bird"],ans:"Dog",hint:"Woof",vis:"🐶"},{q:"What is this?",opts:["Sun","Moon","Star"],ans:"Sun",hint:"Day",vis:"☀️"},{q:"What is this?",opts:["House","Car","Tree"],ans:"House",hint:"Live in",vis:"🏠"},{q:"What is this?",opts:["Cat","Fish","Lion"],ans:"Cat",hint:"Meow",vis:"🐱"},{q:"What is this?",opts:["Ball","Book","Cup"],ans:"Ball",hint:"Bounce",vis:"⚽"},{q:"What is this?",opts:["Tree","Flower","Grass"],ans:"Tree",hint:"Tall",vis:"🌳"},{q:"What is this?",opts:["Car","Bus","Bike"],ans:"Car",hint:"Road",vis:"🚗"},{q:"What is this?",opts:["Book","Pen","Bag"],ans:"Book",hint:"Read",vis:"📚"},{q:"What is this?",opts:["Fish","Bird","Dog"],ans:"Fish",hint:"Water",vis:"🐟"}],
+  kindness:[{q:"If a friend falls, you should...",opts:["Help them","Laugh","Walk away"],ans:"Help them",hint:"Be kind",vis:"🤝"},{q:"Your friend is sad. What is kind?",opts:["Comfort them","Ignore them","Tease them"],ans:"Comfort them",hint:"Care",vis:"😢"},{q:"Someone shares lunch. You say...",opts:["Thank you","Nothing","Give it back"],ans:"Thank you",hint:"Polite",vis:"🍎"},{q:"A new learner is alone. You can...",opts:["Invite them to play","Ignore them","Laugh"],ans:"Invite them to play",hint:"Include",vis:"👫"},{q:"Being kind means...",opts:["Help and care for others","Being loud","Taking toys"],ans:"Help and care for others",hint:"Kindness",vis:"❤️"},{q:"How do you show kindness?",opts:["Share and help","Hit others","Shout"],ans:"Share and help",hint:"Nice",vis:"🤗"},{q:"If someone is crying, you should...",opts:["Ask if they are okay","Laugh","Walk away"],ans:"Ask if they are okay",hint:"Care",vis:"🗣️"},{q:"Saying please and thank you is...",opts:["Polite and kind","Rude","Funny"],ans:"Polite and kind",hint:"Manners",vis:"🙏"},{q:"Helping at home is a way to be...",opts:["Kind","Lazy","Mean"],ans:"Kind",hint:"Family",vis:"🧹"},{q:"We should treat others with...",opts:["Respect and kindness","Anger","Ignore"],ans:"Respect and kindness",hint:"Golden rule",vis:"💛"}],
+  safety:[{q:"When crossing the road, you must...",opts:["Look left and right","Run fast","Close eyes"],ans:"Look left and right",hint:"Both ways",vis:"🚦"},{q:"If a stranger offers a ride, tell...",opts:["A trusted adult","The stranger","A friend only"],ans:"A trusted adult",hint:"Never go",vis:"🚗"},{q:"Emergency number in South Africa?",opts:["10111","1234","999"],ans:"10111",hint:"Police",vis:"📞"},{q:"You find a sharp knife. You should...",opts:["Tell an adult","Play with it","Hide it"],ans:"Tell an adult",hint:"Do not touch",vis:"🔪"},{q:"Safe to swim when...",opts:["An adult is watching","Alone","At night"],ans:"An adult is watching",hint:"Never alone",vis:"🏊"},{q:"Do not talk to...",opts:["Strangers","Family","Teachers"],ans:"Strangers",hint:"Stay safe",vis:"🚫"},{q:"Wear a seatbelt in the...",opts:["Car","House","Park"],ans:"Car",hint:"Safety",vis:"🚗"},{q:"Hot pots and stoves are...",opts:["Dangerous","Safe","Toys"],ans:"Dangerous",hint:"Do not touch",vis:"🔥"},{q:"If you get lost, find a...",opts:["Police officer or teacher","Stranger","Dark place"],ans:"Police officer or teacher",hint:"Trusted adult",vis:"👮"},{q:"Hold hands when crossing with an adult?",opts:["Yes","No","Sometimes"],ans:"Yes",hint:"Stay close",vis:"🤝"}],
+  addition:[{q:"2 + 3 = ?",opts:["4","5","6"],ans:"5",hint:"Count on",vis:"➕"},{q:"5 + 4 = ?",opts:["8","9","10"],ans:"9",hint:"5+4",vis:"➕"},{q:"7 + 3 = ?",opts:["9","10","11"],ans:"10",hint:"Bond to 10",vis:"➕"},{q:"6 + 6 = ?",opts:["10","12","14"],ans:"12",hint:"Double",vis:"➕"},{q:"8 + 5 = ?",opts:["12","13","14"],ans:"13",hint:"8+2=10 +3",vis:"➕"},{q:"4 + 7 = ?",opts:["10","11","12"],ans:"11",hint:"4+6=10 +1",vis:"➕"},{q:"9 + 6 = ?",opts:["14","15","16"],ans:"15",hint:"9+1=10 +5",vis:"➕"},{q:"10 + 8 = ?",opts:["16","17","18"],ans:"18",hint:"10+8",vis:"➕"},{q:"5 + 9 = ?",opts:["13","14","15"],ans:"14",hint:"5+5=10 +4",vis:"➕"},{q:"12 + 5 = ?",opts:["16","17","18"],ans:"17",hint:"12+5",vis:"➕"}],
+  subtraction:[{q:"8 - 3 = ?",opts:["4","5","6"],ans:"5",hint:"Count back",vis:"➖"},{q:"10 - 4 = ?",opts:["5","6","7"],ans:"6",hint:"10 take 4",vis:"➖"},{q:"7 - 2 = ?",opts:["4","5","6"],ans:"5",hint:"7-2",vis:"➖"},{q:"12 - 5 = ?",opts:["6","7","8"],ans:"7",hint:"12-5",vis:"➖"},{q:"15 - 6 = ?",opts:["8","9","10"],ans:"9",hint:"15-5=10 -1",vis:"➖"},{q:"9 - 5 = ?",opts:["3","4","5"],ans:"4",hint:"9-5",vis:"➖"},{q:"14 - 7 = ?",opts:["6","7","8"],ans:"7",hint:"14-7",vis:"➖"},{q:"11 - 3 = ?",opts:["7","8","9"],ans:"8",hint:"11-3",vis:"➖"},{q:"16 - 8 = ?",opts:["7","8","9"],ans:"8",hint:"16-8",vis:"➖"},{q:"20 - 9 = ?",opts:["10","11","12"],ans:"11",hint:"20-9",vis:"➖"}],
+  digraph:[{q:"Which sound does 'sh' make?",opts:["/sh/","/ch/","/th/"],ans:"/sh/",hint:"Like ship",vis:"🚢"},{q:"Which word starts with 'ch'?",opts:["Chair","Ship","Thin"],ans:"Chair",hint:"ch like cheese",vis:"🪑"},{q:"'th' is in which word?",opts:["Thin","Ship","Chip"],ans:"Thin",hint:"th",vis:"📏"},{q:"'ph' makes /f/. Example?",opts:["Phone","Ship","Chair"],ans:"Phone",hint:"ph=f",vis:"📱"},{q:"Which digraph is in 'fish'?",opts:["sh","ch","th"],ans:"sh",hint:"Ends with sh",vis:"🐟"},{q:"'sh' + 'ip' = ?",opts:["Ship","Chip","Thin"],ans:"Ship",hint:"sh+ip",vis:"🚢"},{q:"Which has 'ch' sound?",opts:["Chicken","Ship","Think"],ans:"Chicken",hint:"ch start",vis:"🐔"},{q:"'th' can be in...",opts:["This","Ship","Chip"],ans:"This",hint:"th",vis:"👉"},{q:"Phone starts with which digraph?",opts:["ph","sh","ch"],ans:"ph",hint:"ph=/f/",vis:"📱"},{q:"Which word has 'sh'?",opts:["Shell","Chair","Thin"],ans:"Shell",hint:"sh start",vis:"🐚"}]
+};
+
+function genVertAdd(max){
+  var qs=[];
+  for(var i=0;i<10;i++){
+    var a=10+Math.floor(Math.random()*(max-20));
+    var b=10+Math.floor(Math.random()*(max-20));
+    var ans=a+b;
+    qs.push({q:"Solve this VERTICAL addition:",opts:[String(ans),String(ans+1),String(ans-1),String(ans+10)],ans:String(ans),hint:a+" + "+b+" = "+ans,vis:"",vertical:makeVert(a,b,"+")});
+  }
+  return qs;
+}
+function genVertSub(max){
+  var qs=[];
+  for(var i=0;i<10;i++){
+    var a=20+Math.floor(Math.random()*(max-30));
+    var b=5+Math.floor(Math.random()*(a-10));
+    var ans=a-b;
+    qs.push({q:"Solve this VERTICAL subtraction:",opts:[String(ans),String(ans+1),String(ans-1),String(ans+10)],ans:String(ans),hint:a+" - "+b+" = "+ans,vis:"",vertical:makeVert(a,b,"-")});
+  }
+  return qs;
+}
+function genVertMult(){
+  var qs=[];
+  for(var i=0;i<10;i++){
+    var a=12+Math.floor(Math.random()*40);
+    var b=2+Math.floor(Math.random()*8);
+    var ans=a*b;
+    qs.push({q:"Solve this VERTICAL multiplication:",opts:[String(ans),String(ans+b),String(ans-b),String(ans+10)],ans:String(ans),hint:a+" × "+b+" = "+ans,vis:"",vertical:makeVert(a,b,"×")});
+  }
+  return qs;
+}
+function genLongDiv(){
+  var qs=[];
+  var divs=[3,4,5,6,7,8,9,12];
+  for(var i=0;i<10;i++){
+    var dv=divs[Math.floor(Math.random()*divs.length)];
+    var qu=4+Math.floor(Math.random()*12);
+    var dd=dv*qu;
+    qs.push({q:"LONG DIVISION: "+dd+" ÷ "+dv+" = ?",opts:[String(qu),String(qu+1),String(qu-1),String(qu+2)],ans:String(qu),hint:dv+" × "+qu+" = "+dd,vis:"➗",vertical:"  "+qu+"\n"+dv+" ) "+dd});
+  }
+  return qs;
+}
+
+QUIZZES.vertadd = genVertAdd(100);
+QUIZZES.vertsub = genVertSub(100);
+QUIZZES.vertadd5 = genVertAdd(1000);
+QUIZZES.vertmult = genVertMult();
+QUIZZES.vertmult5 = genVertMult();
+QUIZZES.vertmult6 = genVertMult();
+QUIZZES.vertmult7 = genVertMult();
+QUIZZES.longdiv = genLongDiv();
+QUIZZES.longdiv5 = genLongDiv();
+QUIZZES.longdiv6 = genLongDiv();
+QUIZZES.longdiv7 = genLongDiv();
+
+function makeGeneric(topic){
+  return [
+    {q:"What is 5 + 3?",opts:["7","8","9"],ans:"8",hint:"Count on",vis:"➕"},
+    {q:"What is 10 - 4?",opts:["5","6","7"],ans:"6",hint:"Take away",vis:"➖"},
+    {q:"What is 3 × 4?",opts:["10","12","14"],ans:"12",hint:"3 groups of 4",vis:"✖️"},
+    {q:"What is half of 10?",opts:["4","5","6"],ans:"5",hint:"÷2",vis:"🍕"},
+    {q:"Which is a noun?",opts:["Run","Happy","School"],ans:"School",hint:"Naming word",vis:"📝"},
+    {q:"Past tense of go is...",opts:["goed","went","going"],ans:"went",hint:"Yesterday",vis:"⏰"},
+    {q:"What is 25% of 100?",opts:["20","25","50"],ans:"25",hint:"Quarter",vis:"💯"},
+    {q:"Simplify 2:4",opts:["1:2","2:1","1:4"],ans:"1:2",hint:"Divide by 2",vis:"⚖️"},
+    {q:"Area of square side 4 is...",opts:["8","12","16"],ans:"16",hint:"side×side",vis:"📐"},
+    {q:"Find x: x + 5 = 12",opts:["5","7","17"],ans:"7",hint:"x = 12-5",vis:"❓"}
+  ];
+}
+
+["placevalue","mult2","division2","fractions2","spelling2","opposites","mult3","fractions3","tenses","comprehension3","decimals4","geometry4","measurement4","grammar4","percentages","fractions5","area","integers","algebra6","ratio6","data6","algebra7","integers7","exponents","finance","sight","spelling","pattern"].forEach(function(id){
+  if(!QUIZZES[id]) QUIZZES[id]=makeGeneric(id);
+});
+
+function speak(t){if(!soundOn||!window.speechSynthesis)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.0;u.pitch=1.15;window.speechSynthesis.speak(u);}catch(e){}}
+function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("active");document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function startApp(){speak("Helloooo my superstar! Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
+function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Wonderful "+n+"!");goHome();}
+function goProfile(){showScreen("profile");}
+function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();}
+function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
+function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
+function goTopics(){showScreen("topics");document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" Topics";document.getElementById("starCount2").textContent=stars;var list=document.getElementById("topicList");list.innerHTML="";var topics=TOPIC_DATA[learner.grade]||TOPIC_DATA["R"];for(var i=0;i<topics.length;i++){var t=topics[i];var card=document.createElement("div");card.className="topic-card";card.onclick=(function(id){return function(){startTopic(id);};})(t.id);card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';list.appendChild(card);}}
+function startTopic(id){curTopic=id;qi=0;score=0;attempts=0;currentQuiz=(QUIZZES[id]||QUIZZES.shapes).slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
+function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
+var vbox=document.getElementById("qVertical");
+if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
+var topics=TOPIC_DATA[learner.grade]||[];for(var i=0;i<topics.length;i++){if(topics[i].id===curTopic){document.getElementById("quizLabel").textContent=topics[i].label;document.getElementById("quizLabel").style.color=topics[i].color;break;}}
+var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;speak(q.q);}
+function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">The answer is <strong>'+q.ans+'</strong></div>';speak("The answer is "+q.ans);setTimeout(function(){qi++;renderQuestion();},1700);}}}
+function finishTopic(){var total=currentQuiz.length;var pct=Math.round((score/total)*100);showScreen("finish");document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p>';speak("You scored "+score+" out of "+total+", "+learner.name+"!");}
+window.onload=function(){speak("Lumi is ready for you!");};
+</script>
+</body>
+</html>
