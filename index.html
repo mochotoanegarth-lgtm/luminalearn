@@ -48,6 +48,18 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 .hero p{opacity:0.95;font-size:13px;margin-bottom:10px}
 .lumi-bubble{background:#fff;color:#0f172a;border-radius:14px;padding:10px 12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
 .vertical{font-family:monospace;font-size:28px;font-weight:bold;background:#FFF8E7;border:3px dashed #f59e0b;border-radius:12px;padding:12px 20px;display:inline-block;white-space:pre;margin:10px 0;text-align:left}
+
+/* Lumi step-by-step animated help */
+.explain-launch{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:linear-gradient(120deg,#7c3aed,#0ea5e9);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.lumi-explain{margin-top:12px;padding:15px;border-radius:18px;background:linear-gradient(145deg,#eff6ff,#f5f3ff);border:2px solid #c4b5fd;text-align:left;overflow:hidden}
+.lumi-explain h3{margin:0 0 10px;color:#4338ca;font-size:18px}
+.explain-step{display:none;background:#fff;border-radius:13px;padding:13px;margin:9px 0;box-shadow:0 3px 12px #1e293b12;animation:stepPop .45s ease both}
+.explain-step.active{display:block}
+.explain-step .step-no{font-size:12px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:.04em}
+.explain-step p{margin:6px 0 0;color:#1e293b;line-height:1.5}
+.explain-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.explain-controls button{flex:1;min-width:120px;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer}
+@keyframes stepPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 </style>
 </head>
 <body>
@@ -559,7 +571,23 @@ var vbox=document.getElementById("qVertical");
 if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
 var topics=TOPIC_DATA[learner.grade]||[];for(var i=0;i<topics.length;i++){if(topics[i].id===curTopic){document.getElementById("quizLabel").textContent=topics[i].label;document.getElementById("quizLabel").style.color=topics[i].color;break;}}
 var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;speak(q.q);}
-function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:true});score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;if(attempts>=maxAttempts){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:false});}document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">The answer is <strong>'+q.ans+'</strong></div>';speak("The answer is "+q.ans);setTimeout(function(){qi++;renderQuestion();},1700);}}}
+function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:true});score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;if(attempts>=maxAttempts){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:false});}document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+q.ans+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';speak("Let us learn how to find the answer. Tap the button to watch the explanation.");}}}
+
+function showStepExplanation(){
+ var q=currentQuiz[qi];var fb=document.getElementById("feedback");
+ var steps=Array.isArray(q.steps)&&q.steps.length?q.steps:[
+  {title:"Step 1 · Understand",text:"Read the question carefully: "+q.q},
+  {title:"Step 2 · Think it through",text:q.hint?"Use this clue: "+q.hint:"Look carefully at the question and think about what it is asking."},
+  {title:"Step 3 · Check the answer",text:"The correct answer is: "+q.ans+". Remember this idea when you try the next question."}
+ ];
+ var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">Watch each step, then try another question.</p><div id="explainStage">';
+ for(var i=0;i<steps.length;i++){html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+(steps[i].title||("Step "+(i+1)))+'</div><p>'+String(steps[i].text||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</p></div>';}
+ html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Replay</button><button style="background:#16a34a;color:white" onclick="continueAfterExplanation()">Continue ➜</button></div></div>';
+ fb.innerHTML=html;window._lumiStepIndex=0;revealLumiStep();
+}
+function revealLumiStep(){var nodes=document.querySelectorAll("#explainStage .explain-step");for(var i=0;i<nodes.length;i++)nodes[i].classList.toggle("active",i===window._lumiStepIndex);var node=nodes[window._lumiStepIndex];if(node){var title=node.querySelector(".step-no").textContent;var body=node.querySelector("p").textContent;speak(title+". "+body);if(window._lumiStepIndex<nodes.length-1){clearTimeout(window._lumiStepTimer);window._lumiStepTimer=setTimeout(function(){window._lumiStepIndex++;revealLumiStep();},3600);}}}
+function replayStepExplanation(){clearTimeout(window._lumiStepTimer);window._lumiStepIndex=0;revealLumiStep();}
+function continueAfterExplanation(){clearTimeout(window._lumiStepTimer);qi++;renderQuestion();}
 function finishTopic(){var total=currentQuiz.length;var pct=Math.round((score/total)*100);saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct});showScreen("finish");document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p>';speak("You scored "+score+" out of "+total+", "+learner.name+"!");}
 window.onload=function(){soundOn=true;};
 </script>
