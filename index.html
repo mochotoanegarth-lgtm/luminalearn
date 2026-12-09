@@ -453,17 +453,49 @@ QUIZZES.longdiv6 = genLongDiv();
 QUIZZES.longdiv7 = genLongDiv();
 
 function makeGeneric(topic){
+  var meta=null;
+  Object.keys(TOPIC_DATA).some(function(g){meta=(TOPIC_DATA[g]||[]).find(function(t){return t.id===topic;})||meta;return !!meta;});
+  var title=meta?String(meta.title||"").toLowerCase():"";
+  var isMath=meta?isMathTopic(meta):false;
+  if(isMath && (topic==="integers" || topic==="integers7")){
+    return [
+      {q:"Which number is a negative integer?",opts:["-4","0.5","3/4"],ans:"-4",hint:"Negative integers are whole numbers below zero.",vis:"🌡️"},
+      {q:"What is -3 + 5?",opts:["2","-8","8"],ans:"2",hint:"Move 5 steps to the right from -3.",vis:"➕"},
+      {q:"What is 4 + (-7)?",opts:["-3","3","11"],ans:"-3",hint:"The negative amount is 3 greater.",vis:"➕"},
+      {q:"What is -6 - 2?",opts:["-8","-4","8"],ans:"-8",hint:"Move 2 more places left from -6.",vis:"➖"},
+      {q:"What is -5 × 3?",opts:["-15","15","-8"],ans:"-15",hint:"A negative times a positive is negative.",vis:"✖️"},
+      {q:"What is (-4) × (-2)?",opts:["8","-8","-6"],ans:"8",hint:"A negative times a negative is positive.",vis:"✖️"},
+      {q:"Which integer is greatest?",opts:["-2","-7","-5"],ans:"-2",hint:"On a number line, the number furthest right is greatest.",vis:"📈"},
+      {q:"What is the absolute value of -9?",opts:["9","-9","0"],ans:"9",hint:"Absolute value is the distance from zero.",vis:"🎯"},
+      {q:"What is 7 - (-3)?",opts:["10","4","-10"],ans:"10",hint:"Subtracting a negative is the same as adding.",vis:"➖"},
+      {q:"Which statement is correct?",opts:["-8 < -3","-8 > -3","-8 = -3"],ans:"-8 < -3",hint:"-8 is further left on the number line than -3.",vis:"⚖️"}
+    ];
+  }
+  if(isMath){
+    return [
+      {q:"What is 36 + 27?",opts:["63","53","73"],ans:"63",hint:"Add tens, then add ones.",vis:"➕"},
+      {q:"What is 84 - 39?",opts:["45","55","43"],ans:"45",hint:"Regroup one ten to subtract the ones.",vis:"➖"},
+      {q:"What is 7 × 8?",opts:["56","54","64"],ans:"56",hint:"Seven groups of eight.",vis:"✖️"},
+      {q:"What is 72 ÷ 8?",opts:["9","8","7"],ans:"9",hint:"What number multiplied by 8 gives 72?",vis:"➗"},
+      {q:"What is half of 3/4?",opts:["3/8","1/2","2/4"],ans:"3/8",hint:"Divide the fraction by 2.",vis:"🍕"},
+      {q:"What is 25% of 80?",opts:["20","25","40"],ans:"20",hint:"25% is one quarter.",vis:"💯"},
+      {q:"What is the perimeter of a square with side 5 cm?",opts:["20 cm","25 cm","10 cm"],ans:"20 cm",hint:"Add all four equal sides.",vis:"📐"},
+      {q:"Which is the equivalent decimal of 1/2?",opts:["0.5","0.2","1.2"],ans:"0.5",hint:"Divide 1 by 2.",vis:"🔢"},
+      {q:"Find x: x + 9 = 16.",opts:["7","8","25"],ans:"7",hint:"Subtract 9 from both sides.",vis:"❓"},
+      {q:"What is the next number: 4, 8, 12, 16, ...?",opts:["20","18","24"],ans:"20",hint:"The pattern increases by 4 each time.",vis:"🔁"}
+    ];
+  }
   return [
-    {q:"What is 5 + 3?",opts:["7","8","9"],ans:"8",hint:"Count on",vis:"➕"},
-    {q:"What is 10 - 4?",opts:["5","6","7"],ans:"6",hint:"Take away",vis:"➖"},
-    {q:"What is 3 × 4?",opts:["10","12","14"],ans:"12",hint:"3 groups of 4",vis:"✖️"},
-    {q:"What is half of 10?",opts:["4","5","6"],ans:"5",hint:"÷2",vis:"🍕"},
-    {q:"Which is a noun?",opts:["Run","Happy","School"],ans:"School",hint:"Naming word",vis:"📝"},
-    {q:"Past tense of go is...",opts:["goed","went","going"],ans:"went",hint:"Yesterday",vis:"⏰"},
-    {q:"What is 25% of 100?",opts:["20","25","50"],ans:"25",hint:"Quarter",vis:"💯"},
-    {q:"Simplify 2:4",opts:["1:2","2:1","1:4"],ans:"1:2",hint:"Divide by 2",vis:"⚖️"},
-    {q:"Area of square side 4 is...",opts:["8","12","16"],ans:"16",hint:"side×side",vis:"📐"},
-    {q:"Find x: x + 5 = 12",opts:["5","7","17"],ans:"7",hint:"x = 12-5",vis:"❓"}
+    {q:"Which word is a noun?",opts:["teacher","quickly","beautiful"],ans:"teacher",hint:"A noun names a person, place, animal or thing.",vis:"📝"},
+    {q:"Choose the correct past tense of 'go'.",opts:["went","goed","going"],ans:"went",hint:"Think about what you did yesterday.",vis:"⏰"},
+    {q:"Which word is an adjective?",opts:["bright","jump","slowly"],ans:"bright",hint:"An adjective describes a noun.",vis:"🌈"},
+    {q:"Choose the correctly punctuated sentence.",opts:["We are ready.","we are ready","We are ready"],ans:"We are ready.",hint:"Start with a capital letter and finish with a full stop.",vis:"✍️"},
+    {q:"Which word is a verb?",opts:[" పరుగ","dance","table"],ans:"dance",hint:"A verb shows an action or state.",vis:"🏃"},
+    {q:"Choose a synonym for 'happy'.",opts:["glad","angry","tired"],ans:"glad",hint:"A synonym has a similar meaning.",vis:"😊"},
+    {q:"Choose the correct plural of 'child'.",opts:["children","childs","childes"],ans:"children",hint:"This noun has an irregular plural.",vis:"👧"},
+    {q:"Which sentence is a question?",opts:["Where are you going?","I am going home.","What a lovely day!"],ans:"Where are you going?",hint:"A question asks for information and ends with a question mark.",vis:"❓"},
+    {q:"Choose the opposite of 'ancient'.",opts:["modern","old","historic"],ans:"modern",hint:"An antonym has the opposite meaning.",vis:"↔️"},
+    {q:"Which word best completes the sentence: 'The birds ___ in the sky.'",opts:["fly","flies","flying"],ans:"fly",hint:"The plural subject 'birds' takes 'fly'.",vis:"🐦"}
   ];
 }
 
