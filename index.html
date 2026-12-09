@@ -91,7 +91,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
   </div>
   <h2 style="text-align:left;margin:16px 0 8px;font-size:16px">Choose your grade</h2>
   <div class="grid-2" id="gradeGrid"></div>
-  <button class="btn btn-outline" onclick="goProfile()" style="margin-top:10px">✏️ Edit Profile</button>
+  <button class="btn btn-outline" onclick="showReport()" style="margin-top:10px">📊 View Learning Report</button><button class="btn btn-outline" onclick="goProfile()" style="margin-top:10px">✏️ Edit Profile</button>
   <p class="footer">Powered by Zenithora Elevate Partners</p>
 </div>
 
@@ -114,7 +114,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <span class="topic-label" id="quizLabel" style="color:#0ea5e9">TOPIC</span>
-      <span style="font-size:13px;color:#64748b">Q <span id="qNum">1</span>/10</span>
+      <span style="font-size:13px;color:#64748b">Q <span id="qNum">1</span>/<span id="qTotal">10</span></span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="qBar" style="width:0%"></div></div>
     <div id="qVisual" style="font-size:56px;text-align:center;margin:12px 0"></div>
@@ -127,13 +127,23 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
   <button class="btn btn-outline" onclick="goTopics()">← Topics</button>
 </div>
 
+
+<div id="report" class="screen">
+ <div class="header"><div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div></div>
+ <h1>📊 Learning Report</h1><div class="card" id="reportSummary"></div>
+ <h2>Activity history</h2><div id="reportHistory"></div>
+ <button class="btn btn-primary" onclick="exportReport()">⬇️ Download report (CSV)</button>
+ <button class="btn btn-outline" onclick="window.print()">🖨️ Print report</button>
+ <button class="btn btn-outline" onclick="goHome()">← Back Home</button>
+ <p class="footer">This report is saved in this browser on this device.</p>
+</div>
 <div id="finish" class="screen">
   <div style="text-align:center;padding-top:40px">
     <div style="font-size:64px">🌟</div>
     <h1 id="finishTitle">Well done!</h1>
     <div class="card" id="finishBody" style="margin:16px 0"></div>
     <button class="btn btn-green" onclick="goTopics()">📚 Choose Another Topic</button>
-    <button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+    <button class="btn btn-outline" onclick="showReport()">📊 View My Report</button><button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
   </div>
 </div>
 </div>
@@ -357,6 +367,28 @@ Object.assign(QUIZZES,{
 "sentences7":makeQs([["Which sentence uses a colon correctly?",["Bring three items: a pen, a ruler and a book.","Bring: three items a pen, a ruler and a book.","Bring three: items a pen, a ruler and a book."],"Bring three items: a pen, a ruler and a book.","A colon can introduce a list after a complete clause.","📚"],["Which sentence is grammatically parallel?",["She enjoys reading, swimming and cycling.","She enjoys reading, to swim and cycling.","She enjoys to read, swimming and cycle."],"She enjoys reading, swimming and cycling.","Keep the grammatical form consistent in a list.","🏊"],["Choose the correctly punctuated sentence.",["The learner, who arrived late, apologised.","The learner who arrived late apologised,","The learner who, arrived late apologised."],"The learner, who arrived late, apologised.","The commas set off extra information about the learner.","🎓"],["Which sentence uses an appropriate formal tone?",["I am writing to request further information.","I wanna know more stuff.","Tell me what's up."],"I am writing to request further information.","Formal writing avoids slang and uses polite wording.","✉️"],["Which is the clearest way to combine these ideas: The road was flooded. We took another route.",["Because the road was flooded, we took another route.","The road flooded we another route took.","We took another route and the road was flooded because."],"Because the road was flooded, we took another route.","A subordinating conjunction clearly shows the reason.","🛣️"]])
 });
 
+
+var activityLog=JSON.parse(localStorage.getItem("ll_activity_log")||"[]");
+function saveActivity(item){activityLog.push(item);if(activityLog.length>2000)activityLog=activityLog.slice(-2000);localStorage.setItem("ll_activity_log",JSON.stringify(activityLog));}
+function getTopicTitle(id){var a=TOPIC_DATA[learner.grade]||[];for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i].title;}return id;}
+function reportEscape(v){return String(v==null?"":v).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function showReport(){
+ showScreen("report");
+ var mine=activityLog.filter(function(x){return x.learner===learner.name;});
+ var sessions=mine.filter(function(x){return x.type==="completed";});
+ var answers=mine.filter(function(x){return x.type==="answer";});
+ var correct=answers.filter(function(x){return x.correct;}).length;
+ var pct=answers.length?Math.round(correct/answers.length*100):0;
+ document.getElementById("reportSummary").innerHTML="<h2>"+reportEscape(learner.name)+" • Grade "+reportEscape(learner.grade)+"</h2><p>"+sessions.length+" activities completed</p><p>"+answers.length+" questions attempted • "+correct+" correct • "+pct+"% accuracy</p>";
+ document.getElementById("reportHistory").innerHTML=sessions.slice().reverse().map(function(x){return "<div class='card'><strong>"+reportEscape(x.topic)+"</strong><p>"+reportEscape(x.date)+"</p><p>Score: "+x.score+"/"+x.total+" ("+x.percent+"%)</p></div>";}).join("")||"<div class='card'>No completed activities yet. Complete a topic to start your report.</div>";
+}
+function exportReport(){
+ var mine=activityLog.filter(function(x){return x.learner===learner.name;});
+ var rows=[["Date","Learner","Grade","Activity","Question","Selected answer","Correct","Score","Total","Percent"]];
+ mine.forEach(function(x){rows.push([x.date,x.learner,x.grade,x.topic,x.question||"",x.selected||"",x.correct==null?"":(x.correct?"Yes":"No"),x.score==null?"":x.score,x.total==null?"":x.total,x.percent==null?"":x.percent]);});
+ var csv=rows.map(function(row){return row.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+ var blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="LuminaLearn-report.csv";a.click();URL.revokeObjectURL(url);
+}
 function genVertAdd(max){
   var qs=[];
   for(var i=0;i<10;i++){
@@ -432,22 +464,22 @@ function makeGeneric(topic){
 
 function speak(t){if(!soundOn||!window.speechSynthesis)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.0;u.pitch=1.15;window.speechSynthesis.speak(u);}catch(e){}}
 function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("active");document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
-function startApp(){speak("Helloooo my superstar! Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
-function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Wonderful "+n+"!");goHome();}
+function startApp(){speak("Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
+function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Welcome to LuminaLearn, "+n+"! Let us start learning.");goHome();}
 function goProfile(){showScreen("profile");}
 function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();}
 function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
 function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
 function goTopics(){showScreen("topics");document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" Topics";document.getElementById("starCount2").textContent=stars;var list=document.getElementById("topicList");list.innerHTML="";var topics=TOPIC_DATA[learner.grade]||TOPIC_DATA["R"];for(var i=0;i<topics.length;i++){var t=topics[i];var card=document.createElement("div");card.className="topic-card";card.onclick=(function(id){return function(){startTopic(id);};})(t.id);card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';list.appendChild(card);}}
 function startTopic(id){curTopic=id;qi=0;score=0;attempts=0;currentQuiz=(QUIZZES[id]||QUIZZES.shapes).slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
-function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
+function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
 var vbox=document.getElementById("qVertical");
 if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
 var topics=TOPIC_DATA[learner.grade]||[];for(var i=0;i<topics.length;i++){if(topics[i].id===curTopic){document.getElementById("quizLabel").textContent=topics[i].label;document.getElementById("quizLabel").style.color=topics[i].color;break;}}
 var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;speak(q.q);}
-function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">The answer is <strong>'+q.ans+'</strong></div>';speak("The answer is "+q.ans);setTimeout(function(){qi++;renderQuestion();},1700);}}}
-function finishTopic(){var total=currentQuiz.length;var pct=Math.round((score/total)*100);showScreen("finish");document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p>';speak("You scored "+score+" out of "+total+", "+learner.name+"!");}
-window.onload=function(){speak("Lumi is ready for you!");};
+function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:true});score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;if(attempts>=maxAttempts){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:false});}document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">The answer is <strong>'+q.ans+'</strong></div>';speak("The answer is "+q.ans);setTimeout(function(){qi++;renderQuestion();},1700);}}}
+function finishTopic(){var total=currentQuiz.length;var pct=Math.round((score/total)*100);saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct});showScreen("finish");document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p>';speak("You scored "+score+" out of "+total+", "+learner.name+"!");}
+window.onload=function(){soundOn=true;};
 </script>
 </body>
 </html>
