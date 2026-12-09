@@ -106,6 +106,15 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
   <button class="btn btn-outline" onclick="goHome()" style="margin-top:12px">← Back Home</button>
 </div>
 
+
+<div id="subjects" class="screen">
+ <div class="header"><div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div><div class="star-badge">★ <span id="subjectStars">0</span></div></div>
+ <h2 id="subjectGradeTitle" style="text-align:left;margin-bottom:6px">Grade R</h2>
+ <p style="color:#64748b;font-size:14px;margin-bottom:16px">What would you like to learn today?</p>
+ <div class="grid-2" id="subjectGrid"></div>
+ <button class="btn btn-outline" onclick="goHome()" style="margin-top:14px">← Choose another grade</button>
+</div>
+
 <div id="quiz" class="screen">
   <div class="header">
     <div class="logo"><span class="logo-star">🌟</span> LuminaLearn</div>
@@ -470,7 +479,48 @@ function goProfile(){showScreen("profile");}
 function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();}
 function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
 function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
-function goTopics(){showScreen("topics");document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" Topics";document.getElementById("starCount2").textContent=stars;var list=document.getElementById("topicList");list.innerHTML="";var topics=TOPIC_DATA[learner.grade]||TOPIC_DATA["R"];for(var i=0;i<topics.length;i++){var t=topics[i];var card=document.createElement("div");card.className="topic-card";card.onclick=(function(id){return function(){startTopic(id);};})(t.id);card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';list.appendChild(card);}}
+function isMathTopic(t){var label=String(t.label||"").toUpperCase();return label.indexOf("MATHS")>=0||label==="SHAPES"||label==="COLOURS";}
+function isLifeTopic(t){return String(t.label||"").toUpperCase().indexOf("LIFE SKILLS")>=0;}
+function goTopics(){
+ showScreen("subjects");
+ document.getElementById("subjectGradeTitle").textContent="Grade "+learner.grade+" • Choose a Subject";
+ document.getElementById("subjectStars").textContent=stars;
+ var topics=TOPIC_DATA[learner.grade]||TOPIC_DATA["R"];
+ var maths=topics.filter(isMathTopic).length;
+ var english=topics.filter(function(t){return !isMathTopic(t)&&!isLifeTopic(t);}).length;
+ var life=topics.filter(isLifeTopic).length;
+ var grid=document.getElementById("subjectGrid");grid.innerHTML="";
+ var cards=[
+  {id:"MATHS",title:"Mathematics",desc:"Numbers, calculations, shapes and problem-solving.",icon:"➗",color:"#f59e0b",count:maths},
+  {id:"ENGLISH",title:"English",desc:"Reading, grammar, vocabulary, writing and comprehension.",icon:"📚",color:"#3b82f6",count:english}
+ ];
+ if(life)cards.push({id:"LIFE",title:"Life Skills",desc:"Everyday safety, kindness and positive choices.",icon:"💚",color:"#10b981",count:life});
+ cards.forEach(function(s){
+  var card=document.createElement("div");card.className="grade-card";card.style.background="linear-gradient(135deg,"+s.color+","+s.color+"dd)";
+  card.style.cursor="pointer";card.onclick=function(){goSubjectTopics(s.id);};
+  card.innerHTML="<div style='font-size:34px'>"+s.icon+"</div><h3>"+s.title+"</h3><p>"+s.desc+"</p><strong>"+s.count+" activities</strong>";
+  grid.appendChild(card);
+ });
+}
+function goSubjectTopics(subject){
+ showScreen("topics");
+ var title=subject==="MATHS"?"Mathematics":subject==="ENGLISH"?"English":"Life Skills";
+ document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" • "+title;
+ document.getElementById("starCount2").textContent=stars;
+ var list=document.getElementById("topicList");list.innerHTML="";
+ var topics=(TOPIC_DATA[learner.grade]||TOPIC_DATA["R"]).filter(function(t){
+  return subject==="MATHS"?isMathTopic(t):subject==="LIFE"?isLifeTopic(t):!isMathTopic(t)&&!isLifeTopic(t);
+ });
+ if(!topics.length){list.innerHTML="<p>No activities have been added here yet. Please check back soon.</p>";}
+ for(var i=0;i<topics.length;i++){
+  var t=topics[i];var card=document.createElement("div");card.className="topic-card";
+  card.onclick=(function(id){return function(){startTopic(id);};})(t.id);
+  card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';
+  list.appendChild(card);
+ }
+ var back=document.querySelector("#topics button[onclick='goTopics()']");
+ if(back){back.textContent="← Back to subjects";back.onclick=function(){goTopics();};}
+}
 function startTopic(id){curTopic=id;qi=0;score=0;attempts=0;currentQuiz=(QUIZZES[id]||QUIZZES.shapes).slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
 function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
 var vbox=document.getElementById("qVertical");
