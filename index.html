@@ -553,7 +553,7 @@ function goSubjectTopics(subject){
  var back=document.querySelector("#topics button[onclick='goTopics()']");
  if(back){back.textContent="← Back to subjects";back.onclick=function(){goTopics();};}
 }
-function startTopic(id){curTopic=id;qi=0;score=0;attempts=0;currentQuiz=(QUIZZES[id]||QUIZZES.shapes).slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
+function startTopic(id){var bank=QUIZZES[id];if(!Array.isArray(bank)||!bank.length){alert("This activity is temporarily unavailable while we check its lesson content. Please choose another topic.");return;}curTopic=id;qi=0;score=0;attempts=0;currentQuiz=bank.slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
 function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
 var vbox=document.getElementById("qVertical");
 if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
