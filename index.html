@@ -650,14 +650,33 @@ function showStepExplanation(){
   {title:"Step 2 · Think it through",text:q.hint?"Use this clue: "+q.hint:"Look carefully at the question and think about what it is asking."},
   {title:"Step 3 · Check the answer",text:"The correct answer is: "+q.ans+". Remember this idea when you try the next question."}
  ];
- var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">Watch each step, then try another question.</p><div id="explainStage">';
+ steps=steps.slice(0,3);
+ var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">Take your time. Read or listen to each step, then tap Next step when you are ready.</p><div id="explainStage">';
  for(var i=0;i<steps.length;i++){html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+(steps[i].title||("Step "+(i+1)))+'</div><p>'+String(steps[i].text||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</p></div>';}
- html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Replay</button><button style="background:#16a34a;color:white" onclick="continueAfterExplanation()">Continue ➜</button></div></div>';
+ html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Start again</button><button id="lumiNextStep" style="background:#16a34a;color:white" onclick="nextLumiStep()">Next step ➜</button></div><p id="lumiStepProgress" style="font-size:13px;text-align:center;margin:8px 0 0;color:#475569" aria-live="polite"></p></div>';
  fb.innerHTML=html;window._lumiStepIndex=0;revealLumiStep();
 }
-function revealLumiStep(){var nodes=document.querySelectorAll("#explainStage .explain-step");for(var i=0;i<nodes.length;i++)nodes[i].classList.toggle("active",i===window._lumiStepIndex);var node=nodes[window._lumiStepIndex];if(node){var title=node.querySelector(".step-no").textContent;var body=node.querySelector("p").textContent;speak(title+". "+body);if(window._lumiStepIndex<nodes.length-1){clearTimeout(window._lumiStepTimer);window._lumiStepTimer=setTimeout(function(){window._lumiStepIndex++;revealLumiStep();},3600);}}}
-function replayStepExplanation(){clearTimeout(window._lumiStepTimer);window._lumiStepIndex=0;revealLumiStep();}
-function continueAfterExplanation(){clearTimeout(window._lumiStepTimer);qi++;renderQuestion();}
+function revealLumiStep(){
+ var nodes=document.querySelectorAll("#explainStage .explain-step");
+ for(var i=0;i<nodes.length;i++)nodes[i].classList.toggle("active",i===window._lumiStepIndex);
+ var node=nodes[window._lumiStepIndex];
+ if(node){
+  var title=node.querySelector(".step-no").textContent;
+  var body=node.querySelector("p").textContent;
+  var progress=document.getElementById("lumiStepProgress");
+  var next=document.getElementById("lumiNextStep");
+  if(progress)progress.textContent="Step "+(window._lumiStepIndex+1)+" of "+nodes.length;
+  if(next)next.textContent=window._lumiStepIndex===nodes.length-1?"Continue to next question ➜":"Next step ➜";
+  speak(title+". "+body);
+ }
+}
+function nextLumiStep(){
+ var nodes=document.querySelectorAll("#explainStage .explain-step");
+ if(window._lumiStepIndex<nodes.length-1){window._lumiStepIndex++;revealLumiStep();}
+ else{continueAfterExplanation();}
+}
+function replayStepExplanation(){if(window.speechSynthesis)window.speechSynthesis.cancel();window._lumiStepIndex=0;revealLumiStep();}
+function continueAfterExplanation(){if(window.speechSynthesis)window.speechSynthesis.cancel();qi++;renderQuestion();}
 function finishTopic(){
  var total=currentQuiz.length,pct=Math.round((score/total)*100),state=readPractice(curTopic);
  var used=Array.isArray(state.sessionIds)?state.sessionIds:[];
