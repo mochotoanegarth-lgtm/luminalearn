@@ -645,14 +645,16 @@ function checkAnswer(selected){
 
 function showStepExplanation(){
  var q=currentQuiz[qi];var fb=document.getElementById("feedback");
- var steps=Array.isArray(q.steps)&&q.steps.length?q.steps:[
-  {title:"Step 1 · Understand",text:"Read the question carefully: "+q.q},
-  {title:"Step 2 · Think it through",text:q.hint?"Use this clue: "+q.hint:"Look carefully at the question and think about what it is asking."},
-  {title:"Step 3 · Check the answer",text:"The correct answer is: "+q.ans+". Remember this idea when you try the next question."}
+ var hint=q.hint||"Look carefully at the question and think about what it is asking.";
+ var steps=[
+  {title:"Step 1 · Read the question",text:"Let us read the question slowly: "+q.q},
+  {title:"Step 2 · Find what we need",text:"Think about what the question wants us to find. Look at the important numbers or words before choosing an answer."},
+  {title:"Step 3 · Choose a strategy",text:"Now decide which idea or method can help. Remember this clue: "+hint},
+  {title:"Step 4 · Work it out",text:"Use the clue and work through the problem carefully, one small part at a time. Do not rush. Check your thinking before moving on."},
+  {title:"Step 5 · Check the answer",text:"The correct answer is: "+q.ans+". Compare it with the question and remember the method you used."}
  ];
- steps=steps.slice(0,3);
- var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">Take your time. Read or listen to each step, then tap Next step when you are ready.</p><div id="explainStage">';
- for(var i=0;i<steps.length;i++){html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+(steps[i].title||("Step "+(i+1)))+'</div><p>'+String(steps[i].text||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</p></div>';}
+ var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">There are five steps. Take your time with each one, then tap Next step when you are ready.</p><div id="explainStage">';
+ for(var i=0;i<steps.length;i++){html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+steps[i].title+'</div><p>'+String(steps[i].text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</p></div>';}
  html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Start again</button><button id="lumiNextStep" style="background:#16a34a;color:white" onclick="nextLumiStep()">Next step ➜</button></div><p id="lumiStepProgress" style="font-size:13px;text-align:center;margin:8px 0 0;color:#475569" aria-live="polite"></p></div>';
  fb.innerHTML=html;window._lumiStepIndex=0;revealLumiStep();
 }
