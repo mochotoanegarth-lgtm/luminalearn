@@ -22,6 +22,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .topic-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
 .topic-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:2px}
 .topic-desc{font-size:12px;color:#64748b;line-height:1.3}
+/* Playful topic-picking characters */
+.topic-card{position:relative;transition:transform .22s ease,box-shadow .22s ease;animation:topicArrive .45s ease both;animation-delay:calc(var(--topic-order,0) * 45ms)}
+.topic-card:focus-visible{outline:3px solid #0ea5e9;outline-offset:3px}
+.topic-card:active{transform:scale(.96) rotate(-1deg);box-shadow:0 2px 8px rgba(14,165,233,.18)}
+.topic-card .topic-cheer{display:flex;align-items:center;gap:5px;min-height:30px;margin-bottom:7px;color:#7c3aed;font-size:11px;font-weight:800}
+.topic-face{display:inline-block;font-size:23px;line-height:1;animation:happyHop 1.7s ease-in-out infinite;transform-origin:center bottom}
+.topic-point{display:inline-block;font-size:20px;line-height:1;animation:pointNudge 1.05s ease-in-out infinite}
+.topic-card .topic-icon{transition:transform .25s ease}
+.topic-card:active .topic-icon{transform:scale(1.12) rotate(-5deg)}
+@keyframes happyHop{0%,72%,100%{transform:translateY(0) rotate(0)}80%{transform:translateY(-7px) rotate(-7deg)}88%{transform:translateY(0) rotate(7deg)}}
+@keyframes pointNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes topicArrive{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.topic-card,.topic-face,.topic-point{animation:none!important;transition:none!important}}
+
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .grade-card{border-radius:18px;padding:16px 12px;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.1);text-align:center}
 .grade-card:active{transform:scale(0.97)}
@@ -557,9 +571,11 @@ function goSubjectTopics(subject){
  });
  if(!topics.length){list.innerHTML="<p>No activities have been added here yet. Please check back soon.</p>";}
  for(var i=0;i<topics.length;i++){
-  var t=topics[i];var card=document.createElement("div");card.className="topic-card";
+  var t=topics[i];var card=document.createElement("div");card.className="topic-card";card.style.setProperty("--topic-order",i);
+  card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","Choose "+t.title);
   card.onclick=(function(id){return function(){startTopic(id);};})(t.id);
-  card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';
+  card.onkeydown=(function(id){return function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();startTopic(id);}};})(t.id);
+  card.innerHTML='<div class="topic-icon" style="background:'+t.color+'22">'+t.icon+'</div><div class="topic-body"><div class="topic-cheer"><span class="topic-face" aria-hidden="true">😄</span><span class="topic-point" aria-hidden="true">👇</span><span>Pick me! Let’s learn!</span></div><div class="topic-label" style="color:'+t.color+'">'+t.label+'</div><div class="topic-title">'+t.title+'</div><div class="topic-desc">'+t.desc+'</div></div>';
   list.appendChild(card);
  }
  var back=document.querySelector("#topics button[onclick='goTopics()']");
