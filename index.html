@@ -659,7 +659,63 @@ function checkAnswer(selected){
  document.getElementById("attTxt").textContent=attempts;
 }
 
+function buildLongDivisionSteps(question){
+ var match=String(question||"").match(/(\\d+)\\s*÷\\s*(\\d+)/);
+ if(!match)return null;
+ var dividend=match[1],divisor=Number(match[2]);
+ if(!Number.isInteger(divisor)||divisor<=0)return null;
+ var remainder=0,steps=[],quotient="";
+ for(var i=0;i<dividend.length;i++){
+  var digit=Number(dividend.charAt(i));
+  var partial=remainder*10+digit;
+  var qdigit=Math.floor(partial/divisor);
+  var product=qdigit*divisor;
+  var after=partial-product;
+  quotient+=String(qdigit);
+  var leading=quotient.replace(/^0+(?=\\d)/,"");
+  var placeName=i===0?"first digit":("next digit ("+digit+")");
+  var title=i===0?"Step 1 · Divide":"Step "+(steps.length+1)+" · Bring down and divide";
+  var detail=i===0
+   ?"Start at the left. "+divisor+" goes into "+partial+" "+qdigit+" time(s)."
+   :"Bring down the "+digit+" next to the remainder "+remainder+". That makes "+partial+". "+divisor+" goes into "+partial+" "+qdigit+" time(s).";
+  steps.push({title:title,partial:partial,qdigit:qdigit,product:product,remainder:after,digit:digit,place:placeName,quotient:leading||"0",detail:detail});
+  remainder=after;
+ }
+ var finalQuotient=String(Math.floor(Number(dividend)/divisor));
+ return {dividend:dividend,divisor:divisor,quotient:finalQuotient,remainder:remainder,steps:steps};
+}
 function showStepExplanation(){
+ var q=currentQuiz[qi];var fb=document.getElementById("feedback");
+ var division=(/^longdiv/.test(curTopic||"")||String(q.q||"").toLowerCase().indexOf("long division:")===0)?buildLongDivisionSteps(q.q):null;
+ if(division){
+  var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Long Division Workshop</h3><p style="font-size:13px;color:#475569">We will work it out exactly as you do in your maths book. Tap Next step to reveal each part.</p>';
+  html+='<div style="background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:12px;margin:12px 0;text-align:center"><div style="font-size:12px;color:#64748b;font-weight:800">OUR SUM</div><div style="font-size:25px;font-weight:900;letter-spacing:1px;color:#1e3a8a">'+division.dividend+' ÷ '+division.divisor+'</div><div style="font-size:12px;color:#64748b">Divide • Multiply • Subtract • Bring down</div></div>';
+  html+='<div id="explainStage">';
+  for(var i=0;i<division.steps.length;i++){
+   var st=division.steps[i];
+   html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+st.title+'</div>';
+   html+='<div style="margin:10px 0;padding:12px;background:#fff7ed;border-radius:12px;text-align:center"><div style="font-size:13px;color:#9a3412;font-weight:800">WORK WITH THIS PART</div><div style="font-family:monospace;font-size:25px;font-weight:900;letter-spacing:2px;color:#0f172a">'+st.partial+'</div><div style="font-size:14px;margin-top:6px">How many times does <strong>'+division.divisor+'</strong> fit into <strong>'+st.partial+'</strong>?</div></div>';
+   html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div style="background:#ecfeff;padding:10px;border-radius:10px"><small>1. DIVIDE</small><div style="font-size:21px;font-weight:900">'+st.qdigit+'</div><small>'+division.divisor+' goes in '+st.qdigit+' time(s)</small></div><div style="background:#f0fdf4;padding:10px;border-radius:10px"><small>2. MULTIPLY</small><div style="font-size:21px;font-weight:900">'+division.divisor+' × '+st.qdigit+' = '+st.product+'</div></div><div style="background:#fef2f2;padding:10px;border-radius:10px"><small>3. SUBTRACT</small><div style="font-family:monospace;font-size:21px;font-weight:900">'+st.partial+' − '+st.product+' = '+st.remainder+'</div></div><div style="background:#f5f3ff;padding:10px;border-radius:10px"><small>4. QUOTIENT SO FAR</small><div style="font-family:monospace;font-size:21px;font-weight:900">'+st.quotient+'</div></div></div>';
+   if(i<division.steps.length-1)html+='<p style="margin-top:10px;font-weight:700;color:#6d28d9">Next: bring down the next digit to make a new number.</p>';
+   else html+='<div class="green-box" style="margin-top:10px"><strong>Final answer: '+division.quotient+(division.remainder?' remainder '+division.remainder:'')+'</strong><br>Check: '+division.divisor+' × '+division.quotient+' = '+(Number(division.divisor)*Number(division.quotient))+(division.remainder?' and '+division.remainder+' left':'')+'.</div>';
+   html+='</div>';
+  }
+  html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Start again</button><button id="lumiNextStep" style="background:#16a34a;color:white" onclick="nextLumiStep()">Next step ➜</button></div><p id="lumiStepProgress" style="font-size:13px;text-align:center;margin:8px 0 0;color:#475569" aria-live="polite"></p></div>';
+  fb.innerHTML=html;window._lumiStepIndex=0;revealLumiStep();return;
+ }
+ var hint=q.hint||"Look carefully at the question and think about what it is asking.";
+ var steps=[
+  {title:"Step 1 · Read the question",text:"Let us read the question slowly: "+q.q},
+  {title:"Step 2 · Find what we need",text:"Think about what the question wants us to find. Look at the important numbers or words before choosing an answer."},
+  {title:"Step 3 · Choose a strategy",text:"Now decide which idea or method can help. Remember this clue: "+hint},
+  {title:"Step 4 · Work it out",text:"Use the clue and work through the problem carefully, one small part at a time. Do not rush. Check your thinking before moving on."},
+  {title:"Step 5 · Check the answer",text:"The correct answer is: "+q.ans+". Compare it with the question and remember the method you used."}
+ ];
+ var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Lumi’s Step-by-Step Learning</h3><p style="font-size:13px;color:#475569">There are five steps. Take your time with each one, then tap Next step when you are ready.</p><div id="explainStage">';
+ for(var i=0;i<steps.length;i++){html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+steps[i].title+'</div><p>'+String(steps[i].text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</p></div>';}
+ html+='</div><div class="explain-controls"><button style="background:#ddd6fe;color:#4c1d95" onclick="replayStepExplanation()">↻ Start again</button><button id="lumiNextStep" style="background:#16a34a;color:white" onclick="nextLumiStep()">Next step ➜</button></div><p id="lumiStepProgress" style="font-size:13px;text-align:center;margin:8px 0 0;color:#475569" aria-live="polite"></p></div>';
+ fb.innerHTML=html;window._lumiStepIndex=0;revealLumiStep();
+}
  var q=currentQuiz[qi];var fb=document.getElementById("feedback");
  var hint=q.hint||"Look carefully at the question and think about what it is asking.";
  var steps=[
