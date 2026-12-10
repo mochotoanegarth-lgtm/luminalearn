@@ -565,13 +565,80 @@ function goSubjectTopics(subject){
  var back=document.querySelector("#topics button[onclick='goTopics()']");
  if(back){back.textContent="← Back to subjects";back.onclick=function(){goTopics();};}
 }
-function startTopic(id){var bank=QUIZZES[id];if(!Array.isArray(bank)||!bank.length){alert("This activity is temporarily unavailable while we check its lesson content. Please choose another topic.");return;}curTopic=id;qi=0;score=0;attempts=0;currentQuiz=bank.slice();for(var i=currentQuiz.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=currentQuiz[i];currentQuiz[i]=currentQuiz[j];currentQuiz[j]=tmp;}showScreen("quiz");renderQuestion();}
+
+// Daily adaptive practice. Progress is currently stored on this browser/device.
+var DAILY_QUESTION_LIMIT=20;
+function practiceKey(topic){return "ll_practice_"+encodeURIComponent(learner.name)+"_"+encodeURIComponent(learner.grade)+"_"+encodeURIComponent(topic);}
+function questionKey(q){return [q.q||"",q.ans||"",q.vertical||"",q.vis||"",Array.isArray(q.opts)?q.opts.join("|"):""].join("::");}
+function readPractice(topic){
+ var raw=localStorage.getItem(practiceKey(topic));
+ try{return raw?JSON.parse(raw):{day:"",dailyIds:[],attempted:{},review:[]};}
+ catch(e){return {day:"",dailyIds:[],attempted:{},review:[]};}
+}
+function writePractice(topic,state){localStorage.setItem(practiceKey(topic),JSON.stringify(state));}
+function shuffleItems(a){var out=a.slice();for(var i=out.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=out[i];out[i]=out[j];out[j]=t;}return out;}
+function localDayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function startTopic(id){
+ var bank=QUIZZES[id];
+ if(!Array.isArray(bank)||!bank.length){alert("This activity is temporarily unavailable while we check its lesson content. Please choose another topic.");return;}
+ curTopic=id;qi=0;score=0;attempts=0;
+ var state=readPractice(id),today=localDayKey();
+ if(state.day!==today){state.day=today;state.dailyIds=[];}
+ var byId={};bank.forEach(function(q){byId[questionKey(q)]=q;});
+ var chosen=[],chosenIds={};
+ // Questions the learner struggled with are prioritised for revision.
+ state.review=(state.review||[]).filter(function(k){return !!byId[k];});
+ shuffleItems(state.review).forEach(function(k){if(chosen.length<DAILY_QUESTION_LIMIT&&!chosenIds[k]){chosen.push(byId[k]);chosenIds[k]=true;}});
+ // Then introduce questions the learner has never attempted.
+ var fresh=shuffleItems(bank.filter(function(q){var k=questionKey(q);return !state.attempted[k]&&!chosenIds[k]&&!state.dailyIds.includes(k);}));
+ fresh.forEach(function(q){var k=questionKey(q);if(chosen.length<DAILY_QUESTION_LIMIT&&!chosenIds[k]){chosen.push(q);chosenIds[k]=true;}});
+ // Once the learner has seen the full bank, rotate mastered questions for spaced revision.
+ if(chosen.length<DAILY_QUESTION_LIMIT){
+  var revision=shuffleItems(bank.filter(function(q){var k=questionKey(q);return !chosenIds[k]&&!state.dailyIds.includes(k);}));
+  revision.forEach(function(q){var k=questionKey(q);if(chosen.length<DAILY_QUESTION_LIMIT&&!chosenIds[k]){chosen.push(q);chosenIds[k]=true;}});
+ }
+ if(!chosen.length){
+  state.dailyIds=[];chosen=shuffleItems(bank).slice(0,DAILY_QUESTION_LIMIT);
+ }
+ currentQuiz=chosen;
+ state.sessionIds=chosen.map(questionKey);
+ writePractice(id,state);
+ showScreen("quiz");
+ renderQuestion();
+}
 function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
 var vbox=document.getElementById("qVertical");
 if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
 var topics=TOPIC_DATA[learner.grade]||[];for(var i=0;i<topics.length;i++){if(topics[i].id===curTopic){document.getElementById("quizLabel").textContent=topics[i].label;document.getElementById("quizLabel").style.color=topics[i].color;break;}}
 var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;speak(q.q);}
-function checkAnswer(selected){var q=currentQuiz[qi];var correct=String(selected)===String(q.ans);var fb=document.getElementById("feedback");if(correct){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:true});score++;stars++;localStorage.setItem("ll_stars",String(stars));fb.innerHTML='<div class="green-box">✅ Brilliant, '+learner.name+'!</div>';speak("Correct! Well done "+learner.name);setTimeout(function(){qi++;renderQuestion();},1300);}else{attempts++;if(attempts>=maxAttempts){saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:false});}document.getElementById("attTxt").textContent=attempts;if(attempts<maxAttempts){fb.innerHTML='<div class="hint-box">💡 Hint: '+q.hint+'</div>';speak("Try again. "+q.hint);}else{fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+q.ans+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';speak("Let us learn how to find the answer. Tap the button to watch the explanation.");}}}
+function checkAnswer(selected){
+ var q=currentQuiz[qi],key=questionKey(q),correct=String(selected)===String(q.ans),fb=document.getElementById("feedback");
+ var state=readPractice(curTopic);if(!state.attempted)state.attempted={};if(!state.review)state.review=[];
+ var record=state.attempted[key]||{wrong:0,correct:0,attempts:0,mastered:false};
+ record.attempts++;attempts++;
+ saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:correct,attemptNumber:attempts});
+ if(correct){
+  record.correct++;record.mastered=true;record.lastCorrect=localDayKey();
+  state.review=state.review.filter(function(k){return k!==key;});
+  score++;stars++;localStorage.setItem("ll_stars",String(stars));
+  fb.innerHTML='<div class="green-box">✅ Brilliant, '+reportEscape(learner.name)+'! You have mastered this question.</div>';
+  speak("Correct! Well done "+learner.name);
+  state.attempted[key]=record;writePractice(curTopic,state);
+  setTimeout(function(){qi++;renderQuestion();},1000);
+ }else{
+  record.wrong++;record.lastWrong=localDayKey();
+  if(attempts>=maxAttempts){
+   if(state.review.indexOf(key)<0)state.review.push(key);
+   fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+reportEscape(q.ans)+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';
+   speak("Let us learn how to find the answer. Tap the button to watch the explanation.");
+  }else{
+   fb.innerHTML='<div class="hint-box">💡 Hint: '+reportEscape(q.hint||"Read the question carefully and try again.")+'</div>';
+   speak("Try again. "+(q.hint||"Read the question carefully."));
+  }
+  state.attempted[key]=record;writePractice(curTopic,state);
+ }
+ document.getElementById("attTxt").textContent=attempts;
+}
 
 function showStepExplanation(){
  var q=currentQuiz[qi];var fb=document.getElementById("feedback");
@@ -588,7 +655,17 @@ function showStepExplanation(){
 function revealLumiStep(){var nodes=document.querySelectorAll("#explainStage .explain-step");for(var i=0;i<nodes.length;i++)nodes[i].classList.toggle("active",i===window._lumiStepIndex);var node=nodes[window._lumiStepIndex];if(node){var title=node.querySelector(".step-no").textContent;var body=node.querySelector("p").textContent;speak(title+". "+body);if(window._lumiStepIndex<nodes.length-1){clearTimeout(window._lumiStepTimer);window._lumiStepTimer=setTimeout(function(){window._lumiStepIndex++;revealLumiStep();},3600);}}}
 function replayStepExplanation(){clearTimeout(window._lumiStepTimer);window._lumiStepIndex=0;revealLumiStep();}
 function continueAfterExplanation(){clearTimeout(window._lumiStepTimer);qi++;renderQuestion();}
-function finishTopic(){var total=currentQuiz.length;var pct=Math.round((score/total)*100);saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct});showScreen("finish");document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p>';speak("You scored "+score+" out of "+total+", "+learner.name+"!");}
+function finishTopic(){
+ var total=currentQuiz.length,pct=Math.round((score/total)*100),state=readPractice(curTopic);
+ var used=Array.isArray(state.sessionIds)?state.sessionIds:[];
+ state.dailyIds=(state.dailyIds||[]).concat(used).filter(function(v,i,a){return a.indexOf(v)===i;});
+ writePractice(curTopic,state);
+ saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct,reviewDue:state.review.length});
+ showScreen("finish");
+ document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";
+ document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p><p style="text-align:center;margin-top:8px;color:#64748b">📅 Today: '+total+' questions • 🔁 Questions to revise: '+state.review.length+'</p>';
+ speak("You scored "+score+" out of "+total+", "+learner.name+"!");
+}
 window.onload=function(){soundOn=true;};
 </script>
 </body>
