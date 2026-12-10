@@ -660,7 +660,7 @@ function checkAnswer(selected){
 }
 
 function buildLongDivisionSteps(question){
- var match=String(question||"").match(/(\\d+)\\s*÷\\s*(\\d+)/);
+ var match=String(question||"").match(/(\d+)\s*÷\s*(\d+)/);
  if(!match)return null;
  var dividend=match[1],divisor=Number(match[2]);
  if(!Number.isInteger(divisor)||divisor<=0)return null;
@@ -672,7 +672,7 @@ function buildLongDivisionSteps(question){
   var product=qdigit*divisor;
   var after=partial-product;
   quotient+=String(qdigit);
-  var leading=quotient.replace(/^0+(?=\\d)/,"");
+  var leading=quotient.replace(/^0+(?=\d)/,"");
   var placeName=i===0?"first digit":("next digit ("+digit+")");
   var title=i===0?"Step 1 · Divide":"Step "+(steps.length+1)+" · Bring down and divide";
   var detail=i===0
