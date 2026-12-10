@@ -74,20 +74,65 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 .explain-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .explain-controls button{flex:1;min-width:120px;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer}
 @keyframes stepPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Bright, welcoming LuminaLearn opening experience */
+.splash-screen{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 12%,#fff7ad 0 7%,transparent 7.5%),radial-gradient(circle at 92% 28%,#c4f1ff 0 9%,transparent 9.5%),linear-gradient(160deg,#fff8dc 0%,#f0eaff 48%,#e0f7ff 100%);padding:22px 18px 34px!important}
+.splash-screen:before,.splash-screen:after{content:"";position:absolute;border-radius:50%;z-index:-1;opacity:.55;animation:floatBubble 6s ease-in-out infinite}
+.splash-screen:before{width:115px;height:115px;background:#ffd6e7;left:-42px;top:34%}
+.splash-screen:after{width:150px;height:150px;background:#c8f7dc;right:-62px;bottom:8%;animation-delay:-2s}
+.splash-wrap{max-width:440px;margin:0 auto;text-align:center;padding-top:20px}
+.splash-brand{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #fff;border-radius:999px;padding:8px 15px;box-shadow:0 8px 22px #4338ca12;color:#4338ca;font-weight:900;letter-spacing:.2px}
+.splash-brand span{font-size:22px;animation:happyHop 1.8s ease-in-out infinite}
+.splash-title{font-size:clamp(34px,9vw,44px);font-weight:950;letter-spacing:-1.5px;line-height:1.05;margin:22px 0 8px;background:linear-gradient(100deg,#0ea5e9,#7c3aed 55%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash-tagline{font-size:15px;font-weight:750;color:#475569}
+.splash-scene{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:10px;height:190px;margin:20px auto 14px}
+.splash-mascot{display:flex;align-items:center;justify-content:center;flex-direction:column;width:132px;height:150px;border-radius:42% 42% 30% 30%;background:linear-gradient(145deg,#fff,#fff7d6);box-shadow:0 14px 30px #4338ca18;border:3px solid #fff;animation:mascotBob 3s ease-in-out infinite}
+.splash-mascot.teddy{height:132px;width:120px;background:linear-gradient(145deg,#fff0d8,#ffd9a8);animation-delay:-1.2s}
+.splash-mascot .mascot-emoji{font-size:76px;line-height:1.1;filter:drop-shadow(0 5px 3px #00000010)}
+.splash-mascot.teddy .mascot-emoji{font-size:69px}
+.mascot-name{font-size:12px;font-weight:900;color:#6d28d9;margin-top:5px}
+.splash-spark{position:absolute;font-size:25px;animation:sparkle 2s ease-in-out infinite}
+.splash-spark.one{left:9%;top:8%}.splash-spark.two{right:10%;top:4%;animation-delay:-.8s}.splash-spark.three{left:17%;bottom:7%;animation-delay:-1.3s}
+.splash-message{max-width:350px;margin:12px auto 16px;background:#fff;border:2px solid #fff;border-radius:20px;padding:14px 16px;color:#334155;font-weight:750;line-height:1.45;box-shadow:0 8px 24px #4338ca12}
+.splash-message strong{color:#7c3aed}
+.splash-start{max-width:340px;margin:0 auto!important;padding:16px!important;border-radius:999px!important;background:linear-gradient(100deg,#facc15,#fb923c)!important;color:#422006!important;box-shadow:0 8px 0 #d97706,0 14px 24px #f59e0b38;font-size:18px!important;font-weight:950!important;transition:transform .18s ease,box-shadow .18s ease}
+.splash-start:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 #d97706}
+.splash-features{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:20px auto 12px}
+.splash-chip{background:#ffffffd9;border:1px solid #fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:850;color:#475569;box-shadow:0 3px 10px #3341550b}
+.splash-credit{margin-top:20px!important;color:#64748b!important;font-weight:700}
+.home-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#0ea5e9,#6366f1 58%,#a855f7);border-radius:26px;padding:20px;color:#fff;margin:10px 0 18px;box-shadow:0 12px 26px #6366f133}
+.home-hero:after{content:"✨";position:absolute;right:16px;top:10px;font-size:34px;opacity:.8;animation:sparkle 2.5s ease-in-out infinite}
+.home-hero h2{color:#fff;text-align:left;font-size:23px;margin-bottom:5px}
+.home-hero p{color:#fff;font-size:13px;opacity:.96}
+.home-hero .lumi-bubble{border-radius:18px;box-shadow:0 5px 15px #1e1b4b20}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes floatBubble{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes sparkle{0%,100%{transform:scale(.85) rotate(-8deg);opacity:.65}50%{transform:scale(1.15) rotate(10deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.splash-screen:before,.splash-screen:after,.splash-brand span,.splash-mascot,.splash-spark,.home-hero:after{animation:none!important}.splash-start{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div id="app">
 
-<div id="splash" class="screen active">
-  <div style="text-align:center;padding-top:50px">
-    <div style="font-size:64px;margin-bottom:10px">🌟</div>
-    <h1 style="color:#0ea5e9;font-size:30px">LuminaLearn</h1>
-    <p style="color:#64748b;font-size:15px;margin:6px 0;font-weight:600">Where Learning Shines Bright!</p>
-    <p class="footer">Powered by Zenithora Elevate Partners</p>
-    <div class="speech" style="margin:24px 10px">Helloooo my superstar! Ready to shine today?</div>
-    <button class="btn btn-yellow" onclick="startApp()" style="margin-top:16px;font-size:17px">▶ Start Learning</button>
-    <p class="footer" style="margin-top:30px">Grade R – 7 • South African CAPS / ATP</p>
+<div id="splash" class="screen active splash-screen">
+  <div class="splash-wrap">
+    <div class="splash-brand"><span>🌟</span> LUMINALEARN</div>
+    <h1 class="splash-title">Let’s Make<br>Learning Shine!</h1>
+    <p class="splash-tagline">Where Learning Shines Bright!</p>
+    <div class="splash-scene" aria-label="Lumi the star and Teddy Tumi">
+      <span class="splash-spark one">⭐</span><span class="splash-spark two">🌈</span><span class="splash-spark three">✨</span>
+      <div class="splash-mascot"><span class="mascot-emoji">🌟</span><span class="mascot-name">Lumi</span></div>
+      <div class="splash-mascot teddy"><span class="mascot-emoji">🧸</span><span class="mascot-name">Teddy Tumi</span></div>
+    </div>
+    <div class="splash-message">Hi, superstar! 👋<br><strong>Lumi and Teddy Tumi</strong> are ready for a fun learning adventure. Are you?</div>
+    <button class="btn splash-start" onclick="startApp()">🚀 Let’s Start Learning!</button>
+    <div class="splash-features">
+      <span class="splash-chip">📚 English & Maths</span>
+      <span class="splash-chip">⭐ Earn stars</span>
+      <span class="splash-chip">🎯 Learn at your pace</span>
+    </div>
+    <p class="footer splash-credit">Grade R–7 • South African CAPS / ATP<br>Powered by Zenithora Elevate Partners</p>
   </div>
 </div>
 
