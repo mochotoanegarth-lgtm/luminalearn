@@ -584,11 +584,13 @@ function startTopic(id){
  curTopic=id;qi=0;score=0;attempts=0;
  var state=readPractice(id),today=localDayKey();
  if(state.day!==today){state.day=today;state.dailyIds=[];}
+ var remaining=Math.max(0,DAILY_QUESTION_LIMIT-(state.dailyIds||[]).length);
+ if(!remaining){alert("You have completed today’s 20-question limit for this topic. Come back tomorrow for a fresh set and revision questions!");return;}
  var byId={};bank.forEach(function(q){byId[questionKey(q)]=q;});
  var chosen=[],chosenIds={};
  // Questions the learner struggled with are prioritised for revision.
  state.review=(state.review||[]).filter(function(k){return !!byId[k];});
- shuffleItems(state.review).forEach(function(k){if(chosen.length<DAILY_QUESTION_LIMIT&&!chosenIds[k]){chosen.push(byId[k]);chosenIds[k]=true;}});
+ shuffleItems(state.review).forEach(function(k){if(chosen.length<remaining&&!chosenIds[k]){chosen.push(byId[k]);chosenIds[k]=true;}});
  // Then introduce questions the learner has never attempted.
  var fresh=shuffleItems(bank.filter(function(q){var k=questionKey(q);return !state.attempted[k]&&!chosenIds[k]&&!state.dailyIds.includes(k);}));
  fresh.forEach(function(q){var k=questionKey(q);if(chosen.length<DAILY_QUESTION_LIMIT&&!chosenIds[k]){chosen.push(q);chosenIds[k]=true;}});
@@ -602,6 +604,7 @@ function startTopic(id){
  }
  currentQuiz=chosen;
  state.sessionIds=chosen.map(questionKey);
+ state.dailyIds=(state.dailyIds||[]).concat(state.sessionIds).filter(function(v,i,a){return a.indexOf(v)===i;});
  writePractice(id,state);
  showScreen("quiz");
  renderQuestion();
