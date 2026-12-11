@@ -147,6 +147,45 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 #readingPassage p{margin:0 0 10px;white-space:normal}
 #readingPassage .reading-passage-tip{font-size:12px;font-weight:800;color:#6d28d9;background:#fff;border-radius:10px;padding:8px 10px}
 
+
+/* LuminaLearn Game World upgrade */
+.adventure-board{position:relative;overflow:hidden;margin:14px 0 18px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#172554,#4338ca 58%,#7c3aed);color:#fff;box-shadow:0 12px 28px #312e8133}
+.adventure-board:after{content:"✦  ✧  ✦";position:absolute;right:12px;top:10px;color:#fde68a;font-size:19px;letter-spacing:7px;opacity:.8}
+.adventure-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adventure-kicker{font-size:10px;font-weight:950;letter-spacing:1.4px;text-transform:uppercase;color:#c4b5fd}
+.adventure-level{padding:6px 10px;border-radius:99px;background:#ffffff20;font-size:11px;font-weight:900;white-space:nowrap}
+.adventure-board h3{font-size:19px;color:#fff;margin:6px 0 3px}
+.adventure-board p{font-size:12px;color:#e0e7ff;line-height:1.4}
+.adventure-progress{height:11px;background:#ffffff30;border-radius:99px;overflow:hidden;margin:12px 0 7px}
+.adventure-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:99px;transition:width .6s ease}
+.adventure-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:850;color:#e0e7ff}
+.quest-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.quest-pill{background:#ffffff16;border:1px solid #ffffff28;border-radius:13px;padding:9px 6px;text-align:center;font-size:10px;font-weight:850;line-height:1.35}
+.quest-pill b{display:block;font-size:17px;margin-bottom:3px}
+.home-mascot-pair{justify-content:center;gap:12px;margin:14px auto 0}
+.home-mascot-pair span{width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(145deg,#fff,#fff7d6);border:2px solid #fff;box-shadow:0 8px 18px #312e811c;font-size:37px;animation:mascotBob 2.4s ease-in-out infinite}
+.home-mascot-pair span+span{background:linear-gradient(145deg,#fff7ed,#fed7aa);animation-delay:-1.1s}
+.game-companion{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:10px 12px;border-radius:17px;background:linear-gradient(100deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe}
+.game-companion-figures{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.game-companion-figures span{font-size:25px;display:inline-block;animation:buddyBounce 1.8s ease-in-out infinite}
+.game-companion-figures span+span{animation-delay:-.8s}
+.game-companion-copy{font-size:12px;line-height:1.35;color:#334155;font-weight:750}
+.game-companion-copy strong{display:block;color:#6d28d9;font-size:12px;margin-bottom:2px}
+.quiz-opt{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.quiz-opt:active{transform:scale(.97)}
+.quiz-opt.correct-pop{animation:answerPop .5s ease;border-color:#22c55e!important;background:#dcfce7!important}
+.quiz-opt.wrong-shake{animation:wrongShake .35s ease;border-color:#fb7185!important}
+.game-burst{position:relative;overflow:hidden}
+.game-burst:after{content:"✦  ✨  ★  ✨  ✦";position:absolute;left:0;right:0;top:0;text-align:center;color:#f59e0b;font-size:22px;pointer-events:none;animation:burstFly .8s ease-out both}
+.finish-game-banner{margin:10px 0;padding:15px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#fef3c7,#fce7f3,#ede9fe);border:2px solid #fff;animation:successBounce .65s ease}
+.finish-game-banner .finish-stars{font-size:30px;letter-spacing:5px;animation:starTwinkle 1.2s ease-in-out infinite}
+@keyframes buddyBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes answerPop{0%{transform:scale(.96)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes burstFly{0%{opacity:0;transform:translateY(14px) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.2)}}
+@keyframes starTwinkle{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.adventure-progress span,.home-mascot-pair span,.game-companion-figures span,.quiz-opt,.finish-game-banner,.finish-game-banner .finish-stars{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -159,8 +198,8 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
     <p class="splash-tagline">Where Learning Shines Bright!</p>
     <div class="splash-scene" aria-label="Lumi the star and Teddy Tumi">
       <span class="splash-spark one">⭐</span><span class="splash-spark two">🌈</span><span class="splash-spark three">✨</span>
-      <div class="splash-mascot"><span class="mascot-emoji">🌟</span><span class="mascot-name">Lumi</span></div>
-      <div class="splash-mascot teddy"><span class="mascot-emoji">🧸</span><span class="mascot-name">Teddy Tumi</span></div>
+      <div class="splash-mascot"><span class="mascot-emoji" aria-hidden="true">🌟</span><span class="mascot-name">Lumi</span></div>
+      <div class="splash-mascot teddy"><span class="mascot-emoji" aria-hidden="true">🧸</span><span class="mascot-name">Teddy Tumi</span></div>
     </div>
     <div class="splash-message">Hi, superstar! 👋<br><strong>Lumi and Teddy Tumi</strong> are ready for a fun learning adventure. Are you?</div>
     <button class="btn splash-start" onclick="startApp()">🚀 Let’s Start Learning!</button>
@@ -616,7 +655,8 @@ function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i
 function startApp(){speak("Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
 function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Welcome to LuminaLearn, "+n+"! Let us start learning.");goHome();}
 function goProfile(){showScreen("profile");}
-function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();}
+function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();refreshAdventureBoard();}
+function refreshAdventureBoard(){var board=document.getElementById("adventureBoard");if(!board)return;var level=Math.floor(Math.max(0,stars)/10)+1;var within=Math.max(0,stars)%10;var next=10-within;board.querySelector(".adventure-level").textContent="🏅 LEVEL "+level;board.querySelector(".adventure-progress span").style.width=(within*10)+"%";board.querySelector(".adventure-foot span:first-child").textContent="⭐ "+stars+" stars collected";board.querySelector(".adventure-foot span:last-child").textContent=next+" more to level up";}
 function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
 function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
 function isMathTopic(t){var label=String(t.label||"").toUpperCase();return label.indexOf("MATHS")>=0||label==="SHAPES"||label==="COLOURS";}
@@ -722,7 +762,7 @@ function checkAnswer(selected){
   record.correct++;record.mastered=true;record.lastCorrect=localDayKey();
   state.review=state.review.filter(function(k){return k!==key;});
   score++;stars++;localStorage.setItem("ll_stars",String(stars));
-  fb.innerHTML='<div class="green-box">✅ Brilliant, '+reportEscape(learner.name)+'! You have mastered this question.</div>';
+  fb.innerHTML='<div class="green-box game-burst">🎉 Brilliant, '+reportEscape(learner.name)+'! Lumi and Teddy Tumi are cheering. You earned a star!</div>';
   speak("Correct! Well done "+learner.name);
   state.attempted[key]=record;writePractice(curTopic,state);
   setTimeout(function(){qi++;renderQuestion();},1000);
@@ -733,7 +773,7 @@ function checkAnswer(selected){
    fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+reportEscape(q.ans)+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';
    speak("Let us learn how to find the answer. Tap the button to watch the explanation.");
   }else{
-   fb.innerHTML='<div class="hint-box">💡 Hint: '+reportEscape(q.hint||"Read the question carefully and try again.")+'</div>';
+   fb.innerHTML='<div class="hint-box">💡 Teddy Tumi says: take your time! Hint: '+reportEscape(q.hint||"Read the question carefully and try again.")+'</div>';
    speak("Try again. "+(q.hint||"Read the question carefully."));
   }
   state.attempted[key]=record;writePractice(curTopic,state);
@@ -833,7 +873,7 @@ function finishTopic(){
  saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct,reviewDue:state.review.length});
  showScreen("finish");
  document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";
- document.getElementById("finishBody").innerHTML='<p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars: ★ '+stars+'</p><p style="text-align:center;margin-top:8px;color:#64748b">📅 Today: '+total+' questions • 🔁 Questions to revise: '+state.review.length+'</p>';
+ document.getElementById("finishBody").innerHTML='<div class="finish-game-banner"><div class="finish-stars">⭐ 🌟 ⭐</div><strong>Adventure complete!</strong><p>Lumi and Teddy Tumi are proud of you!</p></div><p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars collected: ★ '+stars+'</p><p style="text-align:center;margin-top:8px;color:#64748b">📅 Today: '+total+' questions • 🔁 Questions to revise: '+state.review.length+'</p>';
  speak("You scored "+score+" out of "+total+", "+learner.name+"!");
 }
 window.onload=function(){soundOn=true;};
@@ -847,6 +887,18 @@ window.onload=function(){soundOn=true;};
       pair.setAttribute("aria-label","Lumi and Teddy Tumi are cheering you on");
       pair.innerHTML="<span aria-hidden='true'>🌟</span><span aria-hidden='true'>🧸</span>";
       hero.appendChild(pair);
+    }
+    var home=document.getElementById("home");
+    if(home&&!document.getElementById("adventureBoard")){
+      var board=document.createElement("section");board.id="adventureBoard";board.className="adventure-board";
+      board.innerHTML="<div class='adventure-top'><span class='adventure-kicker'>Your learning adventure</span><span class='adventure-level'>🏅 LEVEL 1</span></div><h3>🌈 Explore the Learning Kingdom</h3><p>Every lesson earns stars. Keep learning, unlock new levels and become a Lumina champion!</p><div class='adventure-progress'><span></span></div><div class='adventure-foot'><span>⭐ 0 stars collected</span><span>10 more to level up</span></div><div class='quest-row'><div class='quest-pill'><b>📚</b>Choose a grade</div><div class='quest-pill'><b>🎯</b>Complete a topic</div><div class='quest-pill'><b>🏆</b>Earn stars</div></div>";
+      var heading=home.querySelector("#gradeGrid");if(heading)home.insertBefore(board,heading);
+    }
+    var quiz=document.getElementById("quiz"),qv=document.getElementById("qVisual");
+    if(quiz&&qv&&!document.getElementById("gameCompanion")){
+      var buddy=document.createElement("div");buddy.id="gameCompanion";buddy.className="game-companion";
+      buddy.innerHTML="<div class='game-companion-figures' aria-hidden='true'><span>🌟</span><span>🧸</span></div><div class='game-companion-copy'><strong>Lumi & Teddy Tumi's challenge!</strong>You've got this, superstar. Choose your answer and collect a star!</div>";
+      qv.parentNode.insertBefore(buddy,qv);
     }
   }
   function labMarkup(topic,q){
