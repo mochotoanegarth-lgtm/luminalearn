@@ -186,6 +186,19 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 @keyframes starTwinkle{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.08);filter:brightness(1.25)}}
 @media(prefers-reduced-motion:reduce){.adventure-progress span,.home-mascot-pair span,.game-companion-figures span,.quiz-opt,.finish-game-banner,.finish-game-banner .finish-stars{animation:none!important;transition:none!important}}
 
+
+/* Real 3D Lumi and Teddy Tumi artwork */
+.splash-scene{height:auto;min-height:0;align-items:center;margin:14px auto 10px}
+.splash-art-wrap{width:min(100%,390px);margin:0 auto;animation:mascotBob 3.2s ease-in-out infinite}
+.mascot-pair-art{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 15px #7c2d1240);border-radius:22px}
+.splash-art-names{display:flex;justify-content:center;gap:12px;margin-top:-3px}
+.splash-art-names span{background:#fff;border:1px solid #fde68a;border-radius:99px;padding:6px 12px;color:#78350f;font-size:12px;font-weight:950;box-shadow:0 4px 12px #92400e12}
+.home-mascot-pair{height:auto;max-width:190px;margin:12px auto 0;padding:0;background:transparent;box-shadow:none}
+.home-mascot-pair .home-pair-art{width:100%;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 6px 8px #1e293b20)}
+.game-companion-figures{width:92px;flex-shrink:0}
+.game-companion-figures .quiz-pair-art{width:100%;height:auto;display:block;object-fit:contain}
+@media(max-width:360px){.splash-art-wrap{width:100%}.splash-scene{margin-top:8px}.splash-title{margin-top:14px}}
+
 </style>
 </head>
 <body>
@@ -198,8 +211,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
     <p class="splash-tagline">Where Learning Shines Bright!</p>
     <div class="splash-scene" aria-label="Lumi the star and Teddy Tumi">
       <span class="splash-spark one">⭐</span><span class="splash-spark two">🌈</span><span class="splash-spark three">✨</span>
-      <div class="splash-mascot"><span class="mascot-emoji" aria-hidden="true">🌟</span><span class="mascot-name">Lumi</span></div>
-      <div class="splash-mascot teddy"><span class="mascot-emoji" aria-hidden="true">🧸</span><span class="mascot-name">Teddy Tumi</span></div>
+      <div class="splash-art-wrap"><img class="mascot-pair-art" src="/assets/lumi-teddy.jpg" alt="Lumi the golden star and Teddy Tumi the friendly bear"><div class="splash-art-names"><span>⭐ Lumi</span><span>🧸 Teddy Tumi</span></div></div>
     </div>
     <div class="splash-message">Hi, superstar! 👋<br><strong>Lumi and Teddy Tumi</strong> are ready for a fun learning adventure. Are you?</div>
     <button class="btn splash-start" onclick="startApp()">🚀 Let’s Start Learning!</button>
@@ -885,7 +897,7 @@ window.onload=function(){soundOn=true;};
     if(hero&&!hero.querySelector(".home-mascot-pair")){
       var pair=document.createElement("div");pair.className="home-mascot-pair";
       pair.setAttribute("aria-label","Lumi and Teddy Tumi are cheering you on");
-      pair.innerHTML="<span aria-hidden='true'>🌟</span><span aria-hidden='true'>🧸</span>";
+      pair.innerHTML="<img class='home-pair-art' src='/assets/lumi-teddy.jpg' alt='Lumi and Teddy Tumi'>";
       hero.appendChild(pair);
     }
     var home=document.getElementById("home");
@@ -897,7 +909,7 @@ window.onload=function(){soundOn=true;};
     var quiz=document.getElementById("quiz"),qv=document.getElementById("qVisual");
     if(quiz&&qv&&!document.getElementById("gameCompanion")){
       var buddy=document.createElement("div");buddy.id="gameCompanion";buddy.className="game-companion";
-      buddy.innerHTML="<div class='game-companion-figures' aria-hidden='true'><span>🌟</span><span>🧸</span></div><div class='game-companion-copy'><strong>Lumi & Teddy Tumi's challenge!</strong>You've got this, superstar. Choose your answer and collect a star!</div>";
+      buddy.innerHTML="<div class='game-companion-figures'><img class='quiz-pair-art' src='/assets/lumi-teddy.jpg' alt='Lumi and Teddy Tumi'></div><div class='game-companion-copy'><strong>Lumi & Teddy Tumi's challenge!</strong>You've got this, superstar. Choose your answer and collect a star!</div>";
       qv.parentNode.insertBefore(buddy,qv);
     }
   }
