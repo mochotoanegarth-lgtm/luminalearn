@@ -199,6 +199,43 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 .game-companion-figures .quiz-pair-art{width:100%;height:auto;display:block;object-fit:contain}
 @media(max-width:360px){.splash-art-wrap{width:100%}.splash-scene{margin-top:8px}.splash-title{margin-top:14px}}
 
+
+/* Homepage mascot greeting, answer rewards and lesson rocket celebration */
+.home-mascot-pair{display:block;position:relative;width:min(100%,220px);height:auto;max-width:220px;margin:16px auto 2px;padding:0;background:transparent;box-shadow:none;overflow:visible}
+.home-mascot-pair .home-pair-art{width:100%;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 7px 10px #1e293b20);transform-origin:50% 88%;animation:homeGreeting 3s ease-in-out both,homeIdle 3.2s ease-in-out 3s infinite}
+.home-mascot-pair .mascot-wave{position:absolute;right:2px;top:8px;font-size:31px;transform-origin:70% 80%;animation:handWave .55s ease-in-out 6}
+.home-mascot-speech{position:relative;margin:9px auto 0;max-width:310px;padding:10px 14px;border:2px solid #fff;border-radius:17px;background:#fff;color:#334155;font-size:13px;font-weight:850;line-height:1.4;text-align:center;box-shadow:0 5px 16px #312e8118}
+.home-mascot-speech:before{content:"";position:absolute;top:-8px;left:50%;width:13px;height:13px;background:#fff;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateX(-50%) rotate(45deg)}
+@keyframes homeGreeting{0%{transform:translateY(18px) scale(.88) rotate(-4deg);opacity:0}18%{transform:translateY(-5px) scale(1.04) rotate(3deg);opacity:1}35%{transform:translateY(0) scale(1) rotate(-2deg)}52%{transform:translateY(-8px) rotate(3deg)}70%{transform:translateY(0) rotate(-2deg)}86%{transform:translateY(-4px) rotate(1deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes handWave{0%,100%{transform:rotate(0)}25%{transform:rotate(22deg)}50%{transform:rotate(-14deg)}75%{transform:rotate(20deg)}}
+@keyframes homeIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.answer-progress{margin:12px 0 4px;padding:13px;border:1px solid #dbeafe;border-radius:17px;background:linear-gradient(135deg,#f8fafc,#eff6ff)}
+.answer-progress-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#334155}
+.answer-progress-top strong{color:#6d28d9}
+.answer-progress-stars{display:flex;justify-content:center;gap:3px;margin:8px 0;font-size:clamp(17px,5vw,23px);letter-spacing:1px}
+.answer-progress-track{height:13px;border-radius:99px;overflow:hidden;background:#dbeafe;box-shadow:inset 0 1px 2px #1e293b12}
+.answer-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#facc15,#fb923c,#22c55e);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.answer-progress-stats{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#475569;font-size:11px;font-weight:800}
+.star-earned-pop{display:inline-block;animation:starEarned .55s ease}
+@keyframes starEarned{0%{transform:scale(.2) rotate(-30deg);opacity:0}65%{transform:scale(1.35) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.rocket-celebration{position:relative;overflow:hidden;margin:10px 0 14px;padding:16px 12px 13px;border-radius:22px;background:linear-gradient(145deg,#e0f2fe,#ede9fe 55%,#fce7f3);border:2px solid #fff;min-height:175px;text-align:center}
+.rocket-celebration h2{margin:0;color:#6d28d9;font-size:clamp(18px,5vw,22px);font-weight:950}
+.rocket-celebration p{margin:6px 0;color:#334155;font-size:13px;font-weight:800}
+.rocket-flight{position:relative;height:65px;margin:3px auto 0}
+.rocket-flight .rocket{position:absolute;left:8%;bottom:0;font-size:43px;display:block;filter:drop-shadow(0 5px 4px #33415525);animation:rocketLaunch 1.8s cubic-bezier(.2,.7,.2,1) .15s both}
+.rocket-flight .rocket:after{content:"🔥";position:absolute;font-size:18px;left:8px;bottom:-17px;transform:rotate(-42deg);animation:rocketFlame .18s ease-in-out infinite alternate}
+.rocket-spark{position:absolute;font-size:17px;animation:rocketSpark 1.5s ease-out both}
+.rocket-spark.s1{left:35%;bottom:7px}.rocket-spark.s2{left:58%;bottom:24px;animation-delay:.2s}.rocket-spark.s3{right:13%;bottom:5px;animation-delay:.35s}
+@keyframes rocketLaunch{0%{transform:translate(0,0) rotate(-35deg) scale(.7);opacity:0}15%{opacity:1}100%{transform:translate(230px,-75px) rotate(18deg) scale(1.12);opacity:0}}
+@keyframes rocketFlame{from{transform:rotate(-48deg) scale(.8)}to{transform:rotate(-32deg) scale(1.15)}}
+@keyframes rocketSpark{0%{transform:translate(0,8px) scale(.3);opacity:0}30%{opacity:1}100%{transform:translate(20px,-48px) scale(1.1);opacity:0}}
+.finish-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.finish-action-row .btn{margin:0;padding:12px 8px;font-size:13px}
+@media(max-width:360px){.finish-action-row{grid-template-columns:1fr}.answer-progress-stats{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+ .home-mascot-pair .home-pair-art,.home-mascot-pair .mascot-wave,.answer-progress-fill,.star-earned-pop,.rocket-flight .rocket,.rocket-flight .rocket:after,.rocket-spark{animation:none!important;transition:none!important}
+ .rocket-flight .rocket{opacity:1;transform:translate(0,0) rotate(0)}
+}
 </style>
 </head>
 <body>
@@ -285,6 +322,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
       <span style="font-size:13px;color:#64748b">Q <span id="qNum">1</span>/<span id="qTotal">10</span></span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="qBar" style="width:0%"></div></div>
+   <section class="answer-progress" id="answerProgressCard" aria-live="polite" aria-label="Your correct answer progress"><div class="answer-progress-top"><span>⭐ Your star challenge</span><strong id="answerPercent">0% progress</strong></div><div class="answer-progress-stars" id="earnedStarsDisplay" aria-label="No correct answers yet">☆☆☆☆☆☆☆☆☆☆</div><div class="answer-progress-track"><div class="answer-progress-fill" id="answerProgressFill"></div></div><div class="answer-progress-stats"><span id="correctAnswerCount">0 / 0 correct</span><span id="lessonStarCount">⭐ 0 stars earned</span></div></section>
     <div id="qVisual" style="font-size:56px;text-align:center;margin:12px 0"></div>
     <div id="qVertical" class="vertical" style="display:none"></div>
     <h3 id="qText" style="text-align:center;font-size:17px;margin:10px 0"></h3>
@@ -317,7 +355,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
 </div>
 
 <script>
-var soundOn=true, learner={name:"Superstar",school:"My School",grade:"R"}, curTopic="", qi=0, score=0, attempts=0, maxAttempts=3, currentQuiz=[], stars=0;
+var soundOn=true, learner={name:"Superstar",school:"My School",grade:"R"}, curTopic="", qi=0, score=0, attempts=0, maxAttempts=3, currentQuiz=[], stars=0, lessonStars=0, questionLocked=false, completionHandled=false;
 
 var GRADES = [
   {id:"R", title:"Grade R", icon:"🌈", color:"#eab308", desc:"Shapes, colours, counting, phonics"},
@@ -667,7 +705,10 @@ function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i
 function startApp(){speak("Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
 function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Welcome to LuminaLearn, "+n+"! Let us start learning.");goHome();}
 function goProfile(){showScreen("profile");}
-function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();refreshAdventureBoard();}
+function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();refreshAdventureBoard();setTimeout(replayHomeMascot,60);}
+function replayHomeMascot(){var art=document.querySelector("#home .home-pair-art");var wave=document.querySelector("#home .mascot-wave");if(art){art.style.animation="none";void art.offsetWidth;art.style.animation="";}if(wave){wave.style.animation="none";void wave.offsetWidth;wave.style.animation="";}}
+function syncStarBadges(){["starCount","starCount2","starCount3","subjectStars"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=stars;});refreshAdventureBoard();}
+function updateAnswerProgress(){var total=currentQuiz.length||0,correct=Math.min(score,total),pct=total?Math.round(correct/total*100):0;var fill=document.getElementById("answerProgressFill"),percent=document.getElementById("answerPercent"),count=document.getElementById("correctAnswerCount"),earned=document.getElementById("lessonStarCount"),display=document.getElementById("earnedStarsDisplay");if(fill)fill.style.width=pct+"%";if(percent)percent.textContent=pct+"% progress";if(count)count.textContent=correct+" / "+total+" correct";if(earned)earned.textContent="⭐ "+lessonStars+" stars earned";if(display){var filled=Math.round(pct/10);display.textContent="";for(var i=0;i<10;i++){var star=document.createElement("span");star.textContent=i<filled?"⭐":"☆";if(i===filled-1&&lessonStars>0)star.className="star-earned-pop";display.appendChild(star);}display.setAttribute("aria-label",pct+" percent correct");}}
 function refreshAdventureBoard(){var board=document.getElementById("adventureBoard");if(!board)return;var level=Math.floor(Math.max(0,stars)/10)+1;var within=Math.max(0,stars)%10;var next=10-within;board.querySelector(".adventure-level").textContent="🏅 LEVEL "+level;board.querySelector(".adventure-progress span").style.width=(within*10)+"%";board.querySelector(".adventure-foot span:first-child").textContent="⭐ "+stars+" stars collected";board.querySelector(".adventure-foot span:last-child").textContent=next+" more to level up";}
 function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
 function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
@@ -731,7 +772,7 @@ function localDayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getM
 function startTopic(id){
  var bank=QUIZZES[id];
  if(!Array.isArray(bank)||!bank.length){alert("This activity is temporarily unavailable while we check its lesson content. Please choose another topic.");return;}
- curTopic=id;qi=0;score=0;attempts=0;
+ curTopic=id;qi=0;score=0;attempts=0;lessonStars=0;questionLocked=false;completionHandled=false;
  var state=readPractice(id),today=localDayKey();
  if(state.day!==today){state.day=today;state.dailyIds=[];}
  var remaining=Math.max(0,DAILY_QUESTION_LIMIT-(state.dailyIds||[]).length);
@@ -754,43 +795,46 @@ function startTopic(id){
  }
  currentQuiz=chosen;
  state.sessionIds=chosen.map(questionKey);
+  state.activeSessionId="ll-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
  state.dailyIds=(state.dailyIds||[]).concat(state.sessionIds).filter(function(v,i,a){return a.indexOf(v)===i;});
  writePractice(id,state);
  showScreen("quiz");
  renderQuestion();
 }
-function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";var passageBox=document.getElementById("readingPassage");if(!passageBox){passageBox=document.createElement("section");passageBox.id="readingPassage";passageBox.setAttribute("aria-label","Reading passage");var qv=document.getElementById("qVisual");qv.parentNode.insertBefore(passageBox,qv.nextSibling);}if(q.passage){passageBox.style.display="block";passageBox.innerHTML="<div class=\"reading-passage-title\">📖 "+reportEscape(q.passage.title)+"</div><p>"+reportEscape(q.passage.text)+"</p><div class=\"reading-passage-tip\">💡 Read the passage carefully. You can refer back to it while answering.</div>";}else{passageBox.style.display="none";passageBox.innerHTML="";}document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
+function renderQuestion(){if(qi>=currentQuiz.length){finishTopic();return;}questionLocked=false;var q=currentQuiz[qi];attempts=0;document.getElementById("qTotal").textContent=currentQuiz.length;document.getElementById("qNum").textContent=(qi+1);document.getElementById("qBar").style.width=((qi/currentQuiz.length)*100)+"%";document.getElementById("qText").textContent=q.q;document.getElementById("qVisual").textContent=q.vis||"";var passageBox=document.getElementById("readingPassage");if(!passageBox){passageBox=document.createElement("section");passageBox.id="readingPassage";passageBox.setAttribute("aria-label","Reading passage");var qv=document.getElementById("qVisual");qv.parentNode.insertBefore(passageBox,qv.nextSibling);}if(q.passage){passageBox.style.display="block";passageBox.innerHTML="<div class=\"reading-passage-title\">📖 "+reportEscape(q.passage.title)+"</div><p>"+reportEscape(q.passage.text)+"</p><div class=\"reading-passage-tip\">💡 Read the passage carefully. You can refer back to it while answering.</div>";}else{passageBox.style.display="none";passageBox.innerHTML="";}document.getElementById("feedback").textContent="";document.getElementById("attTxt").textContent="0";document.getElementById("starCount3").textContent=stars;
 var vbox=document.getElementById("qVertical");
 if(q.vertical){vbox.style.display="inline-block";vbox.textContent=q.vertical;}else{vbox.style.display="none";vbox.textContent="";}
 var topics=TOPIC_DATA[learner.grade]||[];for(var i=0;i<topics.length;i++){if(topics[i].id===curTopic){document.getElementById("quizLabel").textContent=topics[i].label;document.getElementById("quizLabel").style.color=topics[i].color;break;}}
-var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;speak(q.q);}
+var opts=q.opts.slice();opts.sort(function(){return Math.random()-0.5;});var html="";for(var j=0;j<opts.length;j++){html+='<button class="quiz-opt" onclick="checkAnswer(\''+String(opts[j]).replace(/'/g,"")+'\')">'+opts[j]+'</button>';}document.getElementById("opts").innerHTML=html;updateAnswerProgress();speak(q.q);}
 function checkAnswer(selected){
- var q=currentQuiz[qi],key=questionKey(q),correct=String(selected)===String(q.ans),fb=document.getElementById("feedback");
- var state=readPractice(curTopic);if(!state.attempted)state.attempted={};if(!state.review)state.review=[];
- var record=state.attempted[key]||{wrong:0,correct:0,attempts:0,mastered:false};
- record.attempts++;attempts++;
- saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:correct,attemptNumber:attempts});
- if(correct){
-  record.correct++;record.mastered=true;record.lastCorrect=localDayKey();
-  state.review=state.review.filter(function(k){return k!==key;});
-  score++;stars++;localStorage.setItem("ll_stars",String(stars));
-  fb.innerHTML='<div class="green-box game-burst">🎉 Brilliant, '+reportEscape(learner.name)+'! Lumi and Teddy Tumi are cheering. You earned a star!</div>';
-  speak("Correct! Well done "+learner.name);
-  state.attempted[key]=record;writePractice(curTopic,state);
-  setTimeout(function(){qi++;renderQuestion();},1000);
- }else{
-  record.wrong++;record.lastWrong=localDayKey();
-  if(attempts>=maxAttempts){
-   if(state.review.indexOf(key)<0)state.review.push(key);
-   fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+reportEscape(q.ans)+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';
-   speak("Let us learn how to find the answer. Tap the button to watch the explanation.");
+  if(questionLocked)return;
+  var q=currentQuiz[qi],key=questionKey(q),correct=String(selected)===String(q.ans),fb=document.getElementById("feedback");
+  var state=readPractice(curTopic);if(!state.attempted)state.attempted={};if(!state.review)state.review=[];
+  var record=state.attempted[key]||{wrong:0,correct:0,attempts:0,mastered:false,starAwarded:false};
+  record.attempts++;attempts++;
+  saveActivity({type:"answer",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),question:q.q,selected:String(selected),correct:correct,attemptNumber:attempts});
+  if(correct){
+   questionLocked=true;record.correct++;record.mastered=true;record.lastCorrect=localDayKey();
+   state.review=state.review.filter(function(k){return k!==key;});score++;
+   if(!record.starAwarded){record.starAwarded=true;stars++;lessonStars++;localStorage.setItem("ll_stars",String(stars));}
+   fb.innerHTML='<div class="green-box game-burst">🎉 Brilliant, '+reportEscape(learner.name)+'! Lumi and Teddy Tumi are cheering. '+(record.starAwarded?'You earned a star!':'You got this question right again!')+'</div>';
+   speak("Correct! Well done "+learner.name);state.attempted[key]=record;writePractice(curTopic,state);
+   var answerButtons=document.querySelectorAll("#opts .quiz-opt");for(var bi=0;bi<answerButtons.length;bi++)answerButtons[bi].disabled=true;
+   syncStarBadges();updateAnswerProgress();setTimeout(function(){qi++;renderQuestion();},1000);
   }else{
-   fb.innerHTML='<div class="hint-box">💡 Teddy Tumi says: take your time! Hint: '+reportEscape(q.hint||"Read the question carefully and try again.")+'</div>';
-   speak("Try again. "+(q.hint||"Read the question carefully."));
+   record.wrong++;record.lastWrong=localDayKey();
+   if(attempts>=maxAttempts){
+    questionLocked=true;if(state.review.indexOf(key)<0)state.review.push(key);
+    fb.innerHTML='<div class="red-box">That was a tricky one! The correct answer is <strong>'+reportEscape(q.ans)+'</strong>.</div><button class="explain-launch" onclick="showStepExplanation()">🎬 Watch Lumi explain it step by step</button>';
+    var answerButtons=document.querySelectorAll("#opts .quiz-opt");for(var bi=0;bi<answerButtons.length;bi++)answerButtons[bi].disabled=true;
+    speak("Let us learn how to find the answer. Tap the button to watch the explanation.");
+   }else{
+    fb.innerHTML='<div class="hint-box">💡 Teddy Tumi says: take your time! Hint: '+reportEscape(q.hint||"Read the question carefully and try again.")+'</div>';
+    speak("Try again. "+(q.hint||"Read the question carefully."));
+   }
+   state.attempted[key]=record;writePractice(curTopic,state);updateAnswerProgress();
   }
-  state.attempted[key]=record;writePractice(curTopic,state);
- }
- document.getElementById("attTxt").textContent=attempts;
+  document.getElementById("attTxt").textContent=attempts;
 }
 
 function buildLongDivisionSteps(question){
@@ -878,15 +922,23 @@ function nextLumiStep(){
 function replayStepExplanation(){if(window.speechSynthesis)window.speechSynthesis.cancel();window._lumiStepIndex=0;revealLumiStep();}
 function continueAfterExplanation(){if(window.speechSynthesis)window.speechSynthesis.cancel();qi++;renderQuestion();}
 function finishTopic(){
- var total=currentQuiz.length,pct=Math.round((score/total)*100),state=readPractice(curTopic);
- var used=Array.isArray(state.sessionIds)?state.sessionIds:[];
- state.dailyIds=(state.dailyIds||[]).concat(used).filter(function(v,i,a){return a.indexOf(v)===i;});
- writePractice(curTopic,state);
- saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct,reviewDue:state.review.length});
- showScreen("finish");
- document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";
- document.getElementById("finishBody").innerHTML='<div class="finish-game-banner"><div class="finish-stars">⭐ 🌟 ⭐</div><strong>Adventure complete!</strong><p>Lumi and Teddy Tumi are proud of you!</p></div><p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> ('+pct+'%)</p><p style="text-align:center;margin-top:6px">Stars collected: ★ '+stars+'</p><p style="text-align:center;margin-top:8px;color:#64748b">📅 Today: '+total+' questions • 🔁 Questions to revise: '+state.review.length+'</p>';
- speak("You scored "+score+" out of "+total+", "+learner.name+"!");
+  if(completionHandled||!currentQuiz.length||qi<currentQuiz.length)return;
+  completionHandled=true;
+  var total=currentQuiz.length,pct=Math.round((score/total)*100),state=readPractice(curTopic);
+  var used=Array.isArray(state.sessionIds)?state.sessionIds:[];
+  state.dailyIds=(state.dailyIds||[]).concat(used).filter(function(v,i,a){return a.indexOf(v)===i;});
+  if(!state.completedSessions)state.completedSessions={};
+  var sessionId=state.activeSessionId||("ll-fallback-"+Date.now());
+  if(state.completedSessions[sessionId])return;
+  state.completedSessions[sessionId]={completedAt:new Date().toISOString(),score:score,total:total,percent:pct,starsEarned:lessonStars};
+  var completedKeys=Object.keys(state.completedSessions);
+  if(completedKeys.length>100){completedKeys.sort(function(a,b){return String(state.completedSessions[a].completedAt).localeCompare(String(state.completedSessions[b].completedAt));});completedKeys.slice(0,completedKeys.length-100).forEach(function(k){delete state.completedSessions[k];});}
+  writePractice(curTopic,state);
+  saveActivity({type:"completed",date:new Date().toLocaleString(),learner:learner.name,grade:learner.grade,topic:getTopicTitle(curTopic),score:score,total:total,percent:pct,starsEarned:lessonStars,reviewDue:state.review.length});
+  showScreen("finish");
+  document.getElementById("finishTitle").textContent=score>=total*0.8?"🌟 Superstar "+learner.name+"!":"👍 Well done "+learner.name+"!";
+  document.getElementById("finishBody").innerHTML='<div class="rocket-celebration"><h2>AMAZING WORK! YOU DID IT!</h2><div class="rocket-flight" aria-hidden="true"><span class="rocket">🚀</span><span class="rocket-spark s1">✨</span><span class="rocket-spark s2">⭐</span><span class="rocket-spark s3">🌟</span></div><p>LESSON COMPLETED! YOU ARE A SUPERSTAR!</p></div><p style="font-size:18px;text-align:center">You got <strong>'+score+'/'+total+'</strong> questions correct ('+pct+'%).</p><p style="text-align:center;margin-top:6px">⭐ Stars earned in this lesson: <strong>'+lessonStars+'</strong></p><p style="text-align:center;margin-top:6px;color:#64748b">📅 Today: '+total+' questions • 🔁 Questions to revise: '+state.review.length+'</p><div class="finish-action-row"><button class="btn btn-green" onclick="goTopics()">📚 Continue Learning</button><button class="btn btn-outline" onclick="goHome()">🏠 Return to Dashboard</button></div>';
+  speak("You scored "+score+" out of "+total+", "+learner.name+"! Lesson completed. You are a superstar!");
 }
 window.onload=function(){soundOn=true;};
 
@@ -897,7 +949,7 @@ window.onload=function(){soundOn=true;};
     if(hero&&!hero.querySelector(".home-mascot-pair")){
       var pair=document.createElement("div");pair.className="home-mascot-pair";
       pair.setAttribute("aria-label","Lumi and Teddy Tumi are cheering you on");
-      pair.innerHTML="<img class='home-pair-art' src='/assets/lumi-teddy.jpg' alt='Lumi and Teddy Tumi'>";
+      pair.innerHTML="<img class='home-pair-art' src='/assets/lumi-teddy.jpg' alt='Lumi and Teddy Tumi'><span class='mascot-wave' aria-hidden='true'>👋</span><div class='home-mascot-speech'>Hello, superstar! Ready to learn something amazing today?</div>";
       hero.appendChild(pair);
     }
     var home=document.getElementById("home");
