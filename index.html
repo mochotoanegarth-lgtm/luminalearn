@@ -267,6 +267,15 @@ body{font-family:"Trebuchet MS","Comic Sans MS","Arial Rounded MT Bold",system-u
 @keyframes mascotIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes handWave{0%,100%{transform:rotate(0)}25%{transform:rotate(23deg)}50%{transform:rotate(-15deg)}75%{transform:rotate(19deg)}}
 @media(prefers-reduced-motion:reduce){.home-mascot-pair .home-pair-art,.home-mascot-pair .mascot-wave,.splash-art-wrap .mascot-pair-art,.splash-wave{animation:none!important;transform:none!important}}
+
+/* Ziggy visibility repair: force the supplied mascot artwork to occupy visible space */
+#splash .splash-scene{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:250px!important;height:auto!important;gap:0!important;overflow:visible!important}
+#splash .splash-art-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;width:min(100%,410px)!important;max-width:410px!important;min-height:230px!important;height:auto!important;flex:0 0 auto!important;margin:0 auto!important;animation:none!important}
+#splash .splash-art-wrap img.mascot-pair-art{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:410px!important;height:230px!important;min-height:230px!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 12px 15px #7c2d1240)!important;animation:none!important}
+#splash .splash-art-names{position:relative!important;z-index:4;margin:4px auto 0!important}
+#home .ziggy-home-card{display:block!important;visibility:visible!important;opacity:1!important;min-height:220px!important}
+#home .ziggy-home-card img{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,360px)!important;height:210px!important;min-height:210px!important;object-fit:contain!important;object-position:center!important;margin:0 auto 8px!important}
+
 </style>
 </head>
 <body>
