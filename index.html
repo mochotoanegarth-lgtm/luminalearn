@@ -348,8 +348,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
     <div style="font-size:64px">🌟</div>
     <h1 id="finishTitle">Well done!</h1>
     <div class="card" id="finishBody" style="margin:16px 0"></div>
-    <button class="btn btn-green" onclick="goTopics()">📚 Choose Another Topic</button>
-    <button class="btn btn-outline" onclick="showReport()">📊 View My Report</button><button class="btn btn-outline" onclick="goHome()">🏠 Home</button>
+    <button class="btn btn-outline" onclick="showReport()">📊 View My Report</button>
   </div>
 </div>
 </div>
@@ -816,8 +815,8 @@ function checkAnswer(selected){
   if(correct){
    questionLocked=true;record.correct++;record.mastered=true;record.lastCorrect=localDayKey();
    state.review=state.review.filter(function(k){return k!==key;});score++;
-   if(!record.starAwarded){record.starAwarded=true;stars++;lessonStars++;localStorage.setItem("ll_stars",String(stars));}
-   fb.innerHTML='<div class="green-box game-burst">🎉 Brilliant, '+reportEscape(learner.name)+'! Lumi and Teddy Tumi are cheering. '+(record.starAwarded?'You earned a star!':'You got this question right again!')+'</div>';
+   var awardedNow=!record.starAwarded;if(awardedNow){record.starAwarded=true;stars++;lessonStars++;localStorage.setItem("ll_stars",String(stars));}
+   fb.innerHTML='<div class="green-box game-burst">🎉 Brilliant, '+reportEscape(learner.name)+'! Lumi and Teddy Tumi are cheering. '+(awardedNow?'You earned a star!':'You already earned the star for this question!')+'</div>';
    speak("Correct! Well done "+learner.name);state.attempted[key]=record;writePractice(curTopic,state);
    var answerButtons=document.querySelectorAll("#opts .quiz-opt");for(var bi=0;bi<answerButtons.length;bi++)answerButtons[bi].disabled=true;
    syncStarBadges();updateAnswerProgress();setTimeout(function(){qi++;renderQuestion();},1000);
