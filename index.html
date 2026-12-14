@@ -236,6 +236,37 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
  .home-mascot-pair .home-pair-art,.home-mascot-pair .mascot-wave,.answer-progress-fill,.star-earned-pop,.rocket-flight .rocket,.rocket-flight .rocket:after,.rocket-spark{animation:none!important;transition:none!important}
  .rocket-flight .rocket{opacity:1;transform:translate(0,0) rotate(0)}
 }
+
+/* LuminaLearn: child-friendly space explorer theme */
+body{font-family:"Trebuchet MS","Comic Sans MS","Arial Rounded MT Bold",system-ui,sans-serif!important;background:radial-gradient(ellipse at 15% 8%,#334a91 0,transparent 34%),radial-gradient(ellipse at 88% 28%,#5b347f 0,transparent 28%),linear-gradient(180deg,#101b45,#20265c 58%,#111a3c)!important;color:#172554}
+#app{position:relative;isolation:isolate;background:linear-gradient(180deg,#f1f7ff 0%,#f7f3ff 48%,#eefaff 100%)!important;box-shadow:0 0 35px #050b2b88}
+#app:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 22px 34px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 110px 90px,#8b5cf6 98%,transparent),radial-gradient(2px 2px at 260px 160px,#38bdf8 98%,transparent),radial-gradient(1.5px 1.5px at 390px 260px,#fbbf24 98%,transparent);background-size:190px 180px,230px 220px,280px 240px,320px 300px}
+#app>*{position:relative;z-index:1}
+.header{background:rgba(241,247,255,.92)!important;backdrop-filter:blur(8px)}
+.logo{font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-weight:950;color:#4338ca}
+.card,.topic-card,.grade-card{border:2px solid #e0e7ff;box-shadow:0 7px 18px #3730a315}
+.topic-card{border-radius:23px;background:linear-gradient(145deg,#fff,#f3f7ff)}
+.topic-title{font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-size:16px;font-weight:950;color:#312e81}
+.topic-desc{font-size:13px;color:#475569}
+.topic-icon{background:linear-gradient(145deg,#eff6ff,#f5f3ff);font-size:46px}
+.grade-card{border-radius:24px!important;border:2px solid #fff!important;box-shadow:0 8px 18px #312e8120!important}
+.grade-card h3{font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-size:19px;font-weight:950}
+.btn{border-radius:18px!important;font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-weight:950;box-shadow:0 5px 0 #1e293b18}
+.screen h1,.screen h2,.screen h3{font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+.home-mascot-pair{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative;width:min(100%,250px);height:auto;max-width:250px;margin:14px auto 4px;padding:0;background:transparent;box-shadow:none;overflow:visible}
+.home-mascot-pair .home-pair-art{width:100%;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 8px 12px #1e293b24);transform-origin:50% 85%;animation:mascotGreeting 3s cubic-bezier(.2,.75,.25,1) both}
+.home-mascot-pair .mascot-wave{position:absolute;right:8px;top:12px;width:auto;height:auto;display:block;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:34px;transform-origin:70% 80%;animation:handWave .5s ease-in-out 6;filter:none}
+.home-mascot-speech{position:relative;z-index:2;margin:-2px auto 0;max-width:310px;padding:11px 15px;border:2px solid #fff;border-radius:20px;background:linear-gradient(135deg,#fff,#eff6ff);color:#4338ca;font-size:14px;font-weight:950;line-height:1.4;text-align:center;box-shadow:0 6px 15px #312e8118}
+.home-mascot-speech:before{content:"";position:absolute;top:-8px;left:50%;width:13px;height:13px;background:#fff;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateX(-50%) rotate(45deg)}
+.splash-art-wrap{position:relative;width:min(100%,390px);margin:0 auto;animation:none!important}
+.splash-art-wrap .mascot-pair-art{animation:mascotGreeting 3s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 85%}
+.splash-wave{position:absolute;right:9%;top:8%;z-index:2;font-size:36px;transform-origin:70% 80%;animation:handWave .5s ease-in-out 6;filter:drop-shadow(0 3px 3px #312e8133)}
+.splash-speech{position:relative;z-index:3;width:min(92%,320px);margin:4px auto 0;padding:10px 14px;border:2px solid #fff;border-radius:20px;background:#fff;color:#4338ca;font-size:13px;font-weight:950;line-height:1.4;text-align:center;box-shadow:0 6px 16px #312e8118}
+.splash-speech:before{content:"";position:absolute;top:-8px;left:50%;width:13px;height:13px;background:#fff;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateX(-50%) rotate(45deg)}
+@keyframes mascotGreeting{0%{transform:translateY(24px) scale(.88) rotate(-5deg);opacity:0}18%{transform:translateY(-7px) scale(1.04) rotate(4deg);opacity:1}34%{transform:translateY(0) scale(1) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}68%{transform:translateY(0) rotate(-2deg)}84%{transform:translateY(-4px) rotate(1deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes mascotIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes handWave{0%,100%{transform:rotate(0)}25%{transform:rotate(23deg)}50%{transform:rotate(-15deg)}75%{transform:rotate(19deg)}}
+@media(prefers-reduced-motion:reduce){.home-mascot-pair .home-pair-art,.home-mascot-pair .mascot-wave,.splash-art-wrap .mascot-pair-art,.splash-wave{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -248,7 +279,7 @@ h2{font-size:18px;color:#0f172a;margin:8px 0}
     <p class="splash-tagline">Where Learning Shines Bright!</p>
     <div class="splash-scene" aria-label="Lumi the star and Teddy Tumi">
       <span class="splash-spark one">⭐</span><span class="splash-spark two">🌈</span><span class="splash-spark three">✨</span>
-      <div class="splash-art-wrap"><img class="mascot-pair-art" src="/assets/lumi-teddy.jpg" alt="Lumi the golden star and Teddy Tumi the friendly bear"><div class="splash-art-names"><span>⭐ Lumi</span><span>🧸 Teddy Tumi</span></div></div>
+      <div class="splash-art-wrap"><img class="mascot-pair-art" src="/assets/lumi-teddy.jpg" alt="Lumi the golden star and Teddy Tumi the friendly bear"><span class="splash-wave" aria-hidden="true">👋</span><div class="splash-art-names"><span>⭐ Lumi</span><span>🧸 Teddy Tumi</span></div><div class="splash-speech">Hello, superstar! Ready to learn something amazing today?</div></div>
     </div>
     <div class="splash-message">Hi, superstar! 👋<br><strong>Lumi and Teddy Tumi</strong> are ready for a fun learning adventure. Are you?</div>
     <button class="btn splash-start" onclick="startApp()">🚀 Let’s Start Learning!</button>
@@ -695,24 +726,250 @@ function makeGeneric(topic){
   ];
 }
 
+
+// Carefully matched question sets for activities that previously fell back to mixed generic questions.
+var TOPIC_BANKS={
+"sight":makeQs([
+["Which word says the name of a colour?",["blue","jump","under"],"blue","Blue tells us what colour something is.","🔵"],
+["Choose the word: I can ___ a bird.",["see","blue","the"],"see","Choose an action word that makes sense.","🐦"],
+["Which is a sight word?",["the","elephant","beautifully"],"the","Sight words are common words we learn to recognise quickly.","📖"],
+["Complete: We ___ at school.",["are","run","green"],"are","Read the whole sentence aloud.","🏫"],
+["Which word rhymes with day?",["play","dog","cup"],"play","Listen to the ending sound.","☀️"]]),
+"spelling":makeQs([
+["Choose the correct spelling.",["because","becos","becauce"],"because","Remember the letters e-c-a-u-s-e.","✏️"],
+["Which word is spelt correctly?",["friend","freind","frend"],"friend","A friend is someone you care about.","🤝"],
+["Choose the correct word.",["school","skool","scool"],"school","School begins with sch.","🏫"],
+["Which spelling is correct?",["little","littel","litle"],"little","Little has two t letters.","🐭"],
+["Choose the correct spelling.",["jumping","jumpping","jumpin"],"jumping","Add -ing to jump.","🏃"]]),
+"pattern":makeQs([
+["What number comes next: 2, 4, 6, 8, ...?",["9","10","12"],"10","Count forward in twos.","🔢"],
+["Complete: 5, 10, 15, ...",["18","20","25"],"20","Add five each time.","🪜"],
+["What comes next: 1, 3, 5, 7, ...?",["8","9","10"],"9","These are odd numbers. Add two.","⭐"],
+["Find the missing number: 10, 20, __, 40.",["25","30","35"],"30","Count in tens.","🔟"],
+["Which shape pattern continues: circle, square, circle, square, ...?",["circle","triangle","star"],"circle","The two shapes take turns.","🔵"]]),
+"placevalue":makeQs([
+["In 47, what is the value of the 4?",["4","40","400"],"40","The 4 is in the tens place.","🔢"],
+["Which number has 6 tens and 2 ones?",["26","62","602"],"62","Six tens are 60; add 2 ones.","🧮"],
+["What is the value of the digit 8 in 83?",["8","80","800"],"80","The 8 is in the tens place.","8️⃣"],
+["Which number is made from 3 tens and 5 ones?",["35","53","305"],"35","30 plus 5 equals 35.","🔟"],
+["Which is the smallest number?",["29","92","39"],"29","Compare the tens digits first.","🐢"]]),
+"mult2":makeQs([
+["What is 2 × 4?",["6","8","10"],"8","Two groups of four make eight.","✖️"],
+["What is 5 × 3?",["8","15","20"],"15","Count in fives: 5, 10, 15.","🖐️"],
+["What is 10 × 6?",["16","60","600"],"60","Multiplying by ten adds a zero to a whole number.","🔟"],
+["There are 4 bags with 2 apples each. How many apples?",["6","8","10"],"8","Add 2 four times.","🍎"],
+["What is 5 × 5?",["20","25","30"],"25","Five groups of five make 25.","⭐"]]),
+"division2":makeQs([
+["Share 8 sweets equally between 2 children. How many each?",["2","4","6"],"4","Split 8 into two equal groups.","🍬"],
+["What is 12 ÷ 3?",["3","4","5"],"4","3 groups of 4 make 12.","➗"],
+["What is 10 ÷ 2?",["4","5","6"],"5","Share ten into two equal groups.","🧸"],
+["There are 15 oranges in 5 bags. How many in each bag?",["2","3","4"],"3","Count five equal groups.","🍊"],
+["What is 20 ÷ 5?",["2","4","5"],"4","How many fives make twenty?","🖐️"]]),
+"fractions2":makeQs([
+["One of two equal parts is called a...",["half","third","quarter"],"half","Two equal parts make halves.","🍕"],
+["How many quarters make one whole?",["2","3","4"],"4","A quarter is one of four equal parts.","🟠"],
+["Which fraction means one out of four equal parts?",["1/2","1/4","3/4"],"1/4","The bottom number tells the total equal parts.","🍰"],
+["A pizza has 4 equal slices. You eat 1. What fraction did you eat?",["1/2","1/4","3/4"],"1/4","One slice out of four is one quarter.","🍕"],
+["Which is bigger?",["1/2","1/4","They are equal"],"1/2","A half is bigger than a quarter.","📏"]]),
+"spelling2":makeQs([
+["Choose the correctly spelt word.",["people","peeple","pepole"],"people","People has the letters p-e-o-p-l-e.","✏️"],
+["Which word has the correct spelling?",["window","windoe","windo"],"window","A window has a w at the beginning.","🪟"],
+["Choose the correct spelling.",["night","nite","nigt"],"night","Night has gh after ni.","🌙"],
+["Which is spelt correctly?",["school","shcool","scool"],"school","Remember the sch sound at the start.","🏫"],
+["Choose the correct plural.",["babys","babies","babyes"],"babies","Change y to ies for this word.","👶"]]),
+"vertadd":makeQs([
+["Calculate 248 + 135.",["373","383","393"],"383","Add ones, tens and hundreds, regroup when needed.","🧮"],
+["Calculate 367 + 224.",["581","591","601"],"591","7 + 4 = 11, carry one ten.","➕"],
+["What is 456 + 178?",["624","634","644"],"634","Add each column from right to left.","🧮"],
+["Calculate 129 + 286.",["405","415","425"],"415","Regroup the ones and tens columns.","✏️"],
+["What is 538 + 247?",["775","785","795"],"785","Add hundreds, tens and ones carefully.","⭐"]]),
+"vertsub":makeQs([
+["Calculate 452 − 128.",["314","324","334"],"324","Subtract ones, tens and hundreds; regroup if needed.","➖"],
+["What is 603 − 275?",["318","328","338"],"328","You need to regroup across the zero.","🧮"],
+["Calculate 741 − 356.",["375","385","395"],"385","Subtract from right to left and regroup.","✏️"],
+["What is 500 − 167?",["323","333","343"],"333","Regroup from the hundreds to the tens and ones.","🔢"],
+["Calculate 826 − 419.",["397","407","417"],"407","Check each column after borrowing.","⭐"]]),
+"mult3":makeQs([
+["What is 3 × 7?",["18","21","24"],"21","Count seven groups of three.","✖️"],
+["What is 4 × 8?",["28","32","36"],"32","Four groups of eight make 32.","🧮"],
+["What is 6 × 6?",["30","36","42"],"36","Remember the six times table.","6️⃣"],
+["What is 9 × 5?",["40","45","50"],"45","Count in nines or use 10 × 5 − 5.","⭐"],
+["There are 8 boxes with 4 pencils each. How many pencils?",["24","32","36"],"32","Multiply 8 by 4.","✏️"]]),
+"fractions3":makeQs([
+["Which fraction is equal to one half?",["2/4","1/3","3/4"],"2/4","Two quarters cover the same amount as one half.","🍕"],
+["What is one third of 12?",["3","4","6"],"4","Share 12 into 3 equal groups.","➗"],
+["Which fraction is the largest?",["1/4","1/2","1/3"],"1/2","With the same whole, one half is the largest here.","📏"],
+["A shape has 8 equal parts. 3 are shaded. What fraction is shaded?",["3/8","5/8","3/4"],"3/8","Count shaded parts over total parts.","🎨"],
+["What is one quarter of 20?",["4","5","10"],"5","Divide 20 by 4.","⭐"]]),
+"tenses":makeQs([
+["Which sentence is in the past tense?",["I play soccer.","I played soccer.","I will play soccer."],"I played soccer.","Past tense tells us something already happened.","⏳"],
+["Choose the future tense.",["She sings.","She sang.","She will sing."],"She will sing.","Will sing tells us it is going to happen.","🚀"],
+["Complete in the present tense: He ___ to school every day.",["walk","walks","walked"],"walks","He is one person, so use walks.","🏫"],
+["What is the past tense of eat?",["eated","ate","eating"],"ate","Eat has an irregular past-tense form.","🍎"],
+["Which word shows future time?",["yesterday","now","tomorrow"],"tomorrow","Tomorrow means the day after today.","📅"]]),
+"comprehension3":makeQs([
+["Lebo planted a seed. She watered it every day. What did Lebo plant?",["A seed","A tree","A flower"],"A seed","Look for the detail stated in the passage.","🌱"],
+["The bus was late, so Sipho arrived after the bell. Why was Sipho late?",["He missed lunch","The bus was late","He walked home"],"The bus was late","The word so introduces the reason or result.","🚌"],
+["Mia wore a coat because it was cold. How was the weather?",["Hot","Cold","Windy"],"Cold","Find the clue in the sentence.","🧥"],
+["A bird built a nest in the tree. Where was the nest?",["In a tree","Under a chair","In a pond"],"In a tree","The sentence tells you where.","🐦"],
+["Thabo shared his crayons with a friend. What does this show?",["Kindness","Anger","Carelessness"],"Kindness","Sharing is a helpful and kind action.","🖍️"]]),
+"longdiv":makeQs([
+["What is 84 ÷ 4?",["19","21","24"],"21","4 goes into 8 two times, then bring down the 4.","➗"],
+["What is 96 ÷ 3?",["30","32","34"],"32","Divide each place value from left to right.","🧮"],
+["What is 75 ÷ 5?",["12","15","18"],"15","5 × 15 = 75.","✏️"],
+["What is 144 ÷ 6?",["22","24","26"],"24","6 × 24 = 144.","🔢"],
+["What is 168 ÷ 7?",["22","24","26"],"24","Use the seven times table to check.","⭐"]]),
+"vertmult":makeQs([
+["Calculate 23 × 4.",["82","92","102"],"92","4 × 3 ones, then 4 × 2 tens.","✖️"],
+["Calculate 36 × 3.",["98","108","118"],"108","Multiply the ones, carry, then multiply the tens.","🧮"],
+["What is 42 × 5?",["200","210","220"],"210","5 × 2 = 10; regroup one ten.","✏️"],
+["Calculate 27 × 6.",["152","162","172"],"162","6 × 7 = 42, carry 4 tens.","🔢"],
+["What is 54 × 4?",["206","216","226"],"216","Multiply each column carefully.","⭐"]]),
+"decimals4":makeQs([
+["What is 0.5 as a fraction?",["1/2","1/5","5/100"],"1/2","Five tenths is the same as one half.","🔢"],
+["Which decimal is larger?",["0.7","0.4","0.2"],"0.7","Compare the tenths digits.","📏"],
+["What is 1.25 + 0.50?",["1.50","1.75","2.25"],"1.75","Line up the decimal points before adding.","➕"],
+["Which digit is in the tenths place in 3.6?",["3","6","0"],"6","The first digit after the decimal point is tenths.","🔍"],
+["What is 2.4 − 1.2?",["1.0","1.2","1.4"],"1.2","Subtract tenths from tenths and units from units.","⭐"]]),
+"geometry4":makeQs([
+["An angle smaller than a right angle is...",["acute","obtuse","straight"],"acute","An acute angle is less than 90 degrees.","📐"],
+["How many degrees are in a right angle?",["45°","90°","180°"],"90°","A square corner is 90 degrees.","📐"],
+["Which shape has 4 equal sides and 4 right angles?",["rectangle","square","triangle"],"square","A square has four equal sides and four right angles.","⬛"],
+["How many sides does a hexagon have?",["5","6","8"],"6","Hex means six.","🔷"],
+["An angle greater than 90° but less than 180° is...",["acute","right","obtuse"],"obtuse","Obtuse angles are wider than a right angle.","⭐"]]),
+"measurement4":makeQs([
+["Which unit is best for measuring a pencil?",["centimetres","kilometres","litres"],"centimetres","A pencil is a short length.","📏"],
+["How many centimetres are in 1 metre?",["10","100","1000"],"100","One metre equals one hundred centimetres.","📐"],
+["Which unit measures the mass of a bag of flour?",["kilograms","litres","metres"],"kilograms","Mass can be measured in kilograms.","⚖️"],
+["Which unit measures liquid capacity?",["litres","grams","centimetres"],"litres","Capacity tells how much liquid a container holds.","🥛"],
+["How many minutes are in one hour?",["30","60","100"],"60","There are sixty minutes in an hour.","⏰"]]),
+"grammar4":makeQs([
+["Which word is the verb in: The dog barked loudly?",["dog","barked","loudly"],"barked","A verb tells the action.","🐶"],
+["Which word is an adjective in: The bright sun shines?",["bright","sun","shines"],"bright","An adjective describes a noun.","☀️"],
+["Choose the correct pronoun for Maria.",["she","they","it"],"she","She can replace a girl's name.","👧"],
+["Which is a proper noun?",["city","Bloemfontein","school"],"Bloemfontein","A proper noun names a specific place and begins with a capital.","📍"],
+["Choose the correct plural of mouse.",["mouses","mice","mices"],"mice","Mouse has an irregular plural.","🐭"]]),
+"vertadd5":makeQs([
+["Calculate 3 486 + 2 759.",["6 145","6 245","6 345"],"6 245","Add from the ones column and regroup as needed.","🧮"],
+["What is 12 675 + 8 438?",["21 013","21 113","21 213"],"21 113","Keep each place-value column aligned.","➕"],
+["Calculate 5 908 + 3 276.",["9 084","9 184","9 284"],"9 184","Regroup across the hundreds and thousands.","✏️"],
+["What is 24 567 + 13 899?",["38 366","38 466","38 566"],"38 466","Add carefully from right to left.","🔢"],
+["Calculate 7 654 + 6 789.",["14 343","14 443","14 543"],"14 443","Check the carrying in each column.","⭐"]]),
+"vertmult5":makeQs([
+["Calculate 124 × 3.",["362","372","382"],"372","Multiply ones, tens and hundreds by 3.","✖️"],
+["What is 216 × 4?",["824","864","904"],"864","4 × 6 = 24, carry 2 tens.","🧮"],
+["Calculate 135 × 6.",["800","810","820"],"810","Multiply each digit and regroup.","✏️"],
+["What is 248 × 5?",["1 140","1 240","1 340"],"1 240","Five times 248 is half of 2 480.","🔢"],
+["Calculate 307 × 4.",["1 128","1 228","1 328"],"1 228","Remember the zero in the tens place.","⭐"]]),
+"longdiv5":makeQs([
+["What is 936 ÷ 4?",["224","234","244"],"234","Divide each digit from left to right.","➗"],
+["Calculate 1 248 ÷ 6.",["208","218","228"],"208","6 × 208 = 1 248.","🧮"],
+["What is 875 ÷ 5?",["165","175","185"],"175","Use the five times table to check.","✏️"],
+["Calculate 1 092 ÷ 7.",["146","156","166"],"156","7 × 156 = 1 092.","🔢"],
+["What is 1 365 ÷ 5?",["263","273","283"],"273","Divide the hundreds, tens and ones carefully.","⭐"]]),
+"percentages":makeQs([
+["What is 10% of 250?",["15","25","50"],"25","Ten percent is one tenth; divide by ten.","💯"],
+["What is 25% of 80?",["10","20","40"],"20","Twenty-five percent is one quarter.","🍰"],
+["What is 50% of 64?",["16","32","48"],"32","Fifty percent means one half.","½"],
+["What is 20% of 150?",["20","30","40"],"30","Find ten percent first, then double it.","📊"],
+["A R200 item is reduced by 10%. What is the discount?",["R10","R20","R30"],"R20","Ten percent of 200 is 20.","🛍️"]]),
+"fractions5":makeQs([
+["What is 1/2 + 1/4?",["2/6","3/4","1/4"],"3/4","Change one half to two quarters first.","🍕"],
+["Which fraction is equivalent to 3/5?",["6/10","3/10","5/6"],"6/10","Multiply the numerator and denominator by two.","🔢"],
+["What is 3/4 of 20?",["10","15","18"],"15","Divide 20 by 4, then multiply by 3.","🧮"],
+["Write 0.25 as a fraction.",["1/2","1/4","3/4"],"1/4","Twenty-five hundredths is one quarter.","📏"],
+["Which is greater?",["0.6","1/2","They are equal"],"0.6","One half is 0.5; compare the decimals.","⭐"]]),
+"area":makeQs([
+["Find the area of a rectangle 5 cm long and 3 cm wide.",["8 cm²","15 cm²","16 cm²"],"15 cm²","Area = length × width.","📐"],
+["A square has sides of 4 cm. What is its perimeter?",["8 cm","12 cm","16 cm"],"16 cm","Add all four sides.","⬛"],
+["Find the area of a square with side 6 m.",["12 m²","24 m²","36 m²"],"36 m²","Multiply 6 by 6.","🟦"],
+["A rectangle is 8 cm by 2 cm. What is its area?",["10 cm²","16 cm²","20 cm²"],"16 cm²","Area is length multiplied by width.","📏"],
+["A rectangle has length 7 cm and width 3 cm. Find its perimeter.",["10 cm","20 cm","21 cm"],"20 cm","Perimeter = 2 × (length + width).","⭐"]]),
+"algebra6":makeQs([
+["Solve: x + 7 = 15.",["7","8","9"],"8","Subtract 7 from both sides.","❓"],
+["Solve: 3x = 21.",["6","7","8"],"7","Divide both sides by 3.","🧮"],
+["Solve: x − 5 = 12.",["7","17","18"],"17","Add 5 to both sides.","✏️"],
+["If y + 9 = 20, what is y?",["9","11","29"],"11","Subtract 9 from 20.","🔍"],
+["Solve: 2x + 4 = 14.",["4","5","6"],"5","Subtract 4, then divide by 2.","⭐"]]),
+"vertmult6":makeQs([
+["Calculate 326 × 7.",["2 182","2 282","2 382"],"2 282","Multiply each place value by 7 and regroup.","✖️"],
+["What is 408 × 6?",["2 348","2 448","2 548"],"2 448","Remember the zero in the tens column.","🧮"],
+["Calculate 572 × 4.",["2 188","2 288","2 388"],"2 288","Multiply from right to left.","✏️"],
+["What is 1 205 × 3?",["3 515","3 615","3 715"],"3 615","Keep the place values aligned.","🔢"],
+["Calculate 684 × 5.",["3 320","3 420","3 520"],"3 420","Five times 684 is half of 6 840.","⭐"]]),
+"longdiv6":makeQs([
+["What is 1 248 ÷ 8?",["146","156","166"],"156","8 × 156 = 1 248.","➗"],
+["Calculate 2 016 ÷ 7.",["278","288","298"],"288","Check by multiplying your answer by 7.","🧮"],
+["What is 1 575 ÷ 9?",["165","175","185"],"175","9 × 175 = 1 575.","✏️"],
+["Calculate 2 340 ÷ 6.",["390","400","410"],"390","Divide carefully by place value.","🔢"],
+["What is 1 936 ÷ 8?",["232","242","252"],"242","8 × 242 = 1 936.","⭐"]]),
+"ratio6":makeQs([
+["The ratio of red to blue marbles is 2:3. How many parts are there altogether?",["2","3","5"],"5","Add the parts in the ratio.","⚖️"],
+["Simplify the ratio 4:8.",["1:2","2:4","4:2"],"1:2","Divide both numbers by their highest common factor.","🧮"],
+["If 1 pencil costs R3, what do 4 pencils cost?",["R7","R12","R15"],"R12","Multiply the unit price by four.","✏️"],
+["Share 20 sweets in the ratio 1:3. How many go to the smaller share?",["5","10","15"],"5","There are four equal parts; one part is five.","🍬"],
+["A car travels 120 km in 2 hours. What is its average speed?",["40 km/h","60 km/h","80 km/h"],"60 km/h","Speed = distance divided by time.","🚗"]]),
+"data6":makeQs([
+["A class has 8 red, 5 blue and 3 green balls. Which colour is most common?",["Red","Blue","Green"],"Red","The greatest frequency is eight.","📊"],
+["What is the mode of 2, 4, 4, 5, 7?",["2","4","5"],"4","The mode is the value that appears most often.","🔢"],
+["Find the range of 3, 8, 10, 12.",["7","9","15"],"9","Range = largest minus smallest.","📈"],
+["A coin is tossed once. What is the chance of heads?",["Certain","Even chance","Impossible"],"Even chance","A fair coin has two equally likely outcomes.","🪙"],
+["Which graph is useful to compare categories?",["Bar graph","Number line","Clock"],"Bar graph","Bars make category totals easy to compare.","📊"]]),
+"algebra7":makeQs([
+["Solve: 3x + 5 = 20.",["4","5","6"],"5","Subtract 5, then divide by 3.","❓"],
+["Solve: 2(x + 4) = 18.",["4","5","6"],"5","Divide by 2 first, then subtract 4.","🧮"],
+["If 5x = 45, what is x?",["8","9","10"],"9","Divide both sides by 5.","✏️"],
+["Solve: 4x − 7 = 13.",["4","5","6"],"5","Add 7 to both sides, then divide by 4.","🔍"],
+["If x/3 = 6, what is x?",["18","9","2"],"18","Multiply both sides by 3.","⭐"]]),
+"vertmult7":makeQs([
+["Calculate 1 246 × 8.",["9 868","9 968","10 068"],"9 968","Multiply each column and carry where needed.","✖️"],
+["What is 2 305 × 6?",["13 730","13 830","13 930"],"13 830","Remember the zero in the tens place.","🧮"],
+["Calculate 3 417 × 4.",["13 568","13 668","13 768"],"13 668","Multiply from ones to thousands.","✏️"],
+["What is 5 208 × 7?",["35 456","36 456","37 456"],"36 456","Keep the place values aligned.","🔢"],
+["Calculate 4 625 × 9.",["41 525","41 625","41 725"],"41 625","Multiply each digit by nine and regroup.","⭐"]]),
+"longdiv7":makeQs([
+["What is 3 456 ÷ 8?",["422","432","442"],"432","8 × 432 = 3 456.","➗"],
+["Calculate 4 725 ÷ 9.",["515","525","535"],"525","Check your answer with multiplication.","🧮"],
+["What is 5 616 ÷ 6?",["926","936","946"],"936","Divide from left to right.","✏️"],
+["Calculate 6 384 ÷ 7.",["902","912","922"],"912","7 × 912 = 6 384.","🔢"],
+["What is 8 190 ÷ 9?",["900","910","920"],"910","9 × 910 = 8 190.","⭐"]]),
+"exponents":makeQs([
+["What is 2³?",["6","8","9"],"8","2 × 2 × 2 = 8.","²"],
+["What is 5²?",["10","20","25"],"25","Five squared means 5 multiplied by 5.","🔢"],
+["In 4³, what is the base?",["3","4","12"],"4","The base is the number being multiplied repeatedly.","🧮"],
+["What is 10²?",["20","100","1000"],"100","10 × 10 = 100.","💯"],
+["Which is equal to 3²?",["3 × 2","3 × 3","2 × 2 × 2"],"3 × 3","The exponent 2 means two factors of 3.","⭐"]]),
+"finance":makeQs([
+["A toy costs R80 and is sold for R100. What is the profit?",["R10","R20","R30"],"R20","Profit = selling price minus cost price.","💰"],
+["An item costs R150 and is sold for R120. What is the loss?",["R20","R30","R40"],"R30","Loss = cost price minus selling price.","🛍️"],
+["What is 10% simple interest on R500 for one year?",["R5","R50","R100"],"R50","10% of 500 is 50.","📈"],
+["A shirt costs R200. A 25% discount is given. What is the discount?",["R25","R50","R75"],"R50","25% is one quarter of the price.","🏷️"],
+["You save R30 each week for 4 weeks. How much do you save?",["R90","R120","R150"],"R120","Multiply 30 by 4.","🐷"]])
+};
+Object.keys(TOPIC_BANKS).forEach(function(id){QUIZZES[id]=TOPIC_BANKS[id];});
+
 ["placevalue","mult2","division2","fractions2","spelling2","opposites","mult3","fractions3","tenses","comprehension3","decimals4","geometry4","measurement4","grammar4","percentages","fractions5","area","integers","algebra6","ratio6","data6","algebra7","integers7","exponents","finance","sight","spelling","pattern"].forEach(function(id){
   if(!QUIZZES[id]) QUIZZES[id]=makeGeneric(id);
 });
 
 function speak(t){if(!soundOn||!window.speechSynthesis)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=1.0;u.pitch=1.15;window.speechSynthesis.speak(u);}catch(e){}}
-function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("active");document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function showScreen(id){var s=document.querySelectorAll(".screen");for(var i=0;i<s.length;i++)s[i].classList.remove("active");document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="home")setTimeout(replayHomeMascot,80);}
 function startApp(){speak("Welcome to LuminaLearn!");setTimeout(function(){if(localStorage.getItem("ll_name")){learner.name=localStorage.getItem("ll_name");learner.school=localStorage.getItem("ll_school")||"My School";learner.grade=localStorage.getItem("ll_grade")||"R";stars=parseInt(localStorage.getItem("ll_stars")||"0",10);goHome();}else{showScreen("profile");}},400);}
 function saveName(){var n=document.getElementById("learnerName").value.trim()||"Superstar";var s=document.getElementById("learnerSchool").value.trim()||"My School";learner.name=n;learner.school=s;localStorage.setItem("ll_name",n);localStorage.setItem("ll_school",s);speak("Welcome to LuminaLearn, "+n+"! Let us start learning.");goHome();}
 function goProfile(){showScreen("profile");}
 function goHome(){showScreen("home");document.getElementById("homeHello").textContent="Hello, "+learner.name+"!";document.getElementById("homeGrade").textContent="Choose your grade below";document.getElementById("starCount").textContent=stars;renderGrades();refreshAdventureBoard();setTimeout(replayHomeMascot,60);}
-function replayHomeMascot(){var art=document.querySelector("#home .home-pair-art");var wave=document.querySelector("#home .mascot-wave");if(art){art.style.animation="none";void art.offsetWidth;art.style.animation="";}if(wave){wave.style.animation="none";void wave.offsetWidth;wave.style.animation="";}}
+function replayHomeMascot(){var art=document.querySelector("#home .home-pair-art");var wave=document.querySelector("#home .mascot-wave");if(art){art.style.animation="none";void art.offsetWidth;art.style.animation="mascotGreeting 3s cubic-bezier(.2,.75,.25,1) both";art.onanimationend=function(){art.style.animation="mascotIdle 3s ease-in-out infinite";};}if(wave){wave.style.animation="none";void wave.offsetWidth;wave.style.animation="handWave .5s ease-in-out 6";}}
+function replaySplashMascot(){var art=document.querySelector(".splash-art-wrap .mascot-pair-art");var wave=document.querySelector(".splash-wave");if(art){art.style.animation="mascotGreeting 3s cubic-bezier(.2,.75,.25,1) both";art.onanimationend=function(){art.style.animation="mascotIdle 3s ease-in-out infinite";};}if(wave){wave.style.animation="handWave .5s ease-in-out 6";}}
 function syncStarBadges(){["starCount","starCount2","starCount3","subjectStars"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=stars;});refreshAdventureBoard();}
 function updateAnswerProgress(){var total=currentQuiz.length||0,correct=Math.min(score,total),pct=total?Math.round(correct/total*100):0;var fill=document.getElementById("answerProgressFill"),percent=document.getElementById("answerPercent"),count=document.getElementById("correctAnswerCount"),earned=document.getElementById("lessonStarCount"),display=document.getElementById("earnedStarsDisplay");if(fill)fill.style.width=pct+"%";if(percent)percent.textContent=pct+"% progress";if(count)count.textContent=correct+" / "+total+" correct";if(earned)earned.textContent="⭐ "+lessonStars+" stars earned";if(display){var filled=Math.round(pct/10);display.textContent="";for(var i=0;i<10;i++){var star=document.createElement("span");star.textContent=i<filled?"⭐":"☆";if(i===filled-1&&lessonStars>0)star.className="star-earned-pop";display.appendChild(star);}display.setAttribute("aria-label",pct+" percent correct");}}
 function refreshAdventureBoard(){var board=document.getElementById("adventureBoard");if(!board)return;var level=Math.floor(Math.max(0,stars)/10)+1;var within=Math.max(0,stars)%10;var next=10-within;board.querySelector(".adventure-level").textContent="🏅 LEVEL "+level;board.querySelector(".adventure-progress span").style.width=(within*10)+"%";board.querySelector(".adventure-foot span:first-child").textContent="⭐ "+stars+" stars collected";board.querySelector(".adventure-foot span:last-child").textContent=next+" more to level up";}
 function renderGrades(){var g=document.getElementById("gradeGrid");g.innerHTML="";for(var i=0;i<GRADES.length;i++){var gr=GRADES[i];var d=document.createElement("div");d.className="grade-card";d.style.background="linear-gradient(135deg,"+gr.color+","+gr.color+"cc)";d.onclick=(function(id){return function(){pickGrade(id);};})(gr.id);d.innerHTML="<div style='font-size:28px'>"+gr.icon+"</div><h3>"+gr.title+"</h3><p>"+gr.desc+"</p>";g.appendChild(d);}}
 function pickGrade(g){learner.grade=g;localStorage.setItem("ll_grade",g);goTopics();}
-function isMathTopic(t){var label=String(t.label||"").toUpperCase();return label.indexOf("MATHS")>=0||label==="SHAPES"||label==="COLOURS";}
-function isLifeTopic(t){return String(t.label||"").toUpperCase().indexOf("LIFE SKILLS")>=0;}
+/* Keep every activity in one clear subject and remove accidental duplicate cards. */
+Object.keys(TOPIC_DATA).forEach(function(grade){var seen={};TOPIC_DATA[grade]=TOPIC_DATA[grade].filter(function(topic){if(!topic||!topic.id||seen[topic.id])return false;seen[topic.id]=true;return true;});});
+function getTopicSubject(t){var label=String(t.label||"").toUpperCase();if(label.indexOf("LIFE SKILLS")>=0)return "LIFE";if(label.indexOf("MATHS")>=0||label==="SHAPES"||label==="COLOURS")return "MATHS";return "ENGLISH";}
+function isMathTopic(t){return getTopicSubject(t)==="MATHS";}
+function isLifeTopic(t){return getTopicSubject(t)==="LIFE";}
 function goTopics(){
  showScreen("subjects");
  document.getElementById("subjectGradeTitle").textContent="Grade "+learner.grade+" • Choose a Subject";
@@ -740,9 +997,7 @@ function goSubjectTopics(subject){
  document.getElementById("topicsTitle").textContent="Grade "+learner.grade+" • "+title;
  document.getElementById("starCount2").textContent=stars;
  var list=document.getElementById("topicList");list.innerHTML="";
- var topics=(TOPIC_DATA[learner.grade]||TOPIC_DATA["R"]).filter(function(t){
-  return subject==="MATHS"?isMathTopic(t):subject==="LIFE"?isLifeTopic(t):!isMathTopic(t)&&!isLifeTopic(t);
- });
+ var topics=(TOPIC_DATA[learner.grade]||TOPIC_DATA["R"]).filter(function(t){return getTopicSubject(t)===subject;});
  if(!topics.length){list.innerHTML="<p>No activities have been added here yet. Please check back soon.</p>";}
  for(var i=0;i<topics.length;i++){
   var t=topics[i];var card=document.createElement("div");card.className="topic-card";card.style.setProperty("--topic-order",i);
@@ -944,6 +1199,7 @@ window.onload=function(){soundOn=true;};
 /* Progressive, lightweight learning visuals. Existing quiz and progress logic remains in place. */
 (function(){
   function addMascots(){
+    replaySplashMascot();
     var hero=document.querySelector("#home .hero");
     if(hero&&!hero.querySelector(".home-mascot-pair")){
       var pair=document.createElement("div");pair.className="home-mascot-pair";
