@@ -276,6 +276,28 @@ body{font-family:"Trebuchet MS","Comic Sans MS","Arial Rounded MT Bold",system-u
 #home .ziggy-home-card{display:block!important;visibility:visible!important;opacity:1!important;min-height:220px!important}
 #home .ziggy-home-card img{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,360px)!important;height:210px!important;min-height:210px!important;object-fit:contain!important;object-position:center!important;margin:0 auto 8px!important}
 
+
+/* LuminaLearn colourful floating wordmark — no mascot image required */
+.lumina-wordmark{display:flex!important;justify-content:center;align-items:center;flex-wrap:nowrap;gap:0!important;width:100%;white-space:nowrap;font-size:clamp(32px,9.2vw,56px)!important;letter-spacing:-2.5px!important;line-height:1.15!important;margin:34px auto 14px!important;background:none!important;-webkit-text-fill-color:initial!important;color:inherit!important;filter:drop-shadow(0 8px 8px #4338ca20)}
+.lumina-wordmark span{display:inline-block;animation:luminaFloat 2.8s ease-in-out infinite;will-change:transform}
+.lumina-wordmark span:nth-child(1){color:#ef4444;animation-delay:0s}
+.lumina-wordmark span:nth-child(2){color:#f97316;animation-delay:.08s}
+.lumina-wordmark span:nth-child(3){color:#eab308;animation-delay:.16s}
+.lumina-wordmark span:nth-child(4){color:#22c55e;animation-delay:.24s}
+.lumina-wordmark span:nth-child(5){color:#06b6d4;animation-delay:.32s}
+.lumina-wordmark span:nth-child(6){color:#3b82f6;animation-delay:.40s}
+.lumina-wordmark span:nth-child(7){color:#8b5cf6;animation-delay:.48s}
+.lumina-wordmark span:nth-child(8){color:#d946ef;animation-delay:.56s}
+.lumina-wordmark span:nth-child(9){color:#ec4899;animation-delay:.64s}
+.lumina-wordmark span:nth-child(10){color:#f43f5e;animation-delay:.72s}
+.lumina-wordmark span:nth-child(11){color:#7c3aed;animation-delay:.80s}
+@keyframes luminaFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-10px) rotate(-2deg) scale(1.06)}}
+#splash .splash-scene{display:none!important}
+#splash .splash-art-names,#splash .splash-wave,#splash .splash-speech{display:none!important}
+#splash .splash-title:not(.lumina-wordmark){display:none!important}
+@media(max-width:360px){.lumina-wordmark{font-size:30px!important;letter-spacing:-2px!important}}
+@media(prefers-reduced-motion:reduce){.lumina-wordmark span{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -284,7 +306,7 @@ body{font-family:"Trebuchet MS","Comic Sans MS","Arial Rounded MT Bold",system-u
 <div id="splash" class="screen active splash-screen">
   <div class="splash-wrap">
     <div class="splash-brand"><span>🌟</span> LUMINALEARN</div>
-    <h1 class="splash-title">Let’s Make<br>Learning Shine!</h1>
+    <h1 class="splash-title lumina-wordmark" aria-label="LuminaLearn"><span>L</span><span>u</span><span>m</span><span>i</span><span>n</span><span>a</span><span>L</span><span>e</span><span>a</span><span>r</span><span>n</span></h1>
     <p class="splash-tagline">Where Learning Shines Bright!</p>
     <div class="splash-scene" aria-label="Lumi the star and Teddy Tumi">
       <span class="splash-spark one">⭐</span><span class="splash-spark two">🌈</span><span class="splash-spark three">✨</span>
