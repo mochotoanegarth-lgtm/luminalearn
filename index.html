@@ -695,8 +695,8 @@ function genLongDiv(){
   var qs=[];
   var divs=[3,4,5,6,7,8,9,12];
   for(var i=0;i<10;i++){
-    var dv=divs[Math.floor(Math.random()*divs.length)];
-    var qu=4+Math.floor(Math.random()*12);
+    var dv=2+Math.floor(Math.random()*8);
+    var qu=10+Math.floor(Math.random()*21);
     var dd=dv*qu;
     qs.push({q:"LONG DIVISION: "+dd+" ÷ "+dv+" = ?",opts:[String(qu),String(qu+1),String(qu-1),String(qu+2)],ans:String(qu),hint:dv+" × "+qu+" = "+dd,vis:"➗",vertical:"  "+qu+"\n"+dv+" ) "+dd});
   }
@@ -898,11 +898,12 @@ var TOPIC_BANKS={
 ["What is 248 × 5?",["1 140","1 240","1 340"],"1 240","Five times 248 is half of 2 480.","🔢"],
 ["Calculate 307 × 4.",["1 128","1 228","1 328"],"1 228","Remember the zero in the tens place.","⭐"]]),
 "longdiv5":makeQs([
-["What is 936 ÷ 4?",["224","234","244"],"234","Divide each digit from left to right.","➗"],
-["Calculate 1 248 ÷ 6.",["208","218","228"],"208","6 × 208 = 1 248.","🧮"],
-["What is 875 ÷ 5?",["165","175","185"],"175","Use the five times table to check.","✏️"],
-["Calculate 1 092 ÷ 7.",["146","156","166"],"156","7 × 156 = 1 092.","🔢"],
-["What is 1 365 ÷ 5?",["263","273","283"],"273","Divide the hundreds, tens and ones carefully.","⭐"]]),
+["What is 96 ÷ 4?",["22","24","26"],"24","4 goes into 9 two times, then bring down the 6.","➗"],
+["Calculate 144 ÷ 6.",["22","24","26"],"24","6 × 24 = 144.","🧮"],
+["What is 225 ÷ 5?",["35","45","55"],"45","Use the five times table to check.","✏️"],
+["Calculate 336 ÷ 4.",["74","84","94"],"84","4 × 84 = 336.","🔢"],
+["What is 875 ÷ 5?",["165","175","185"],"175","Divide the hundreds, tens and ones carefully.","⭐"]
+])
 "percentages":makeQs([
 ["What is 10% of 250?",["15","25","50"],"25","Ten percent is one tenth; divide by ten.","💯"],
 ["What is 25% of 80?",["10","20","40"],"20","Twenty-five percent is one quarter.","🍰"],
@@ -934,11 +935,12 @@ var TOPIC_BANKS={
 ["What is 1 205 × 3?",["3 515","3 615","3 715"],"3 615","Keep the place values aligned.","🔢"],
 ["Calculate 684 × 5.",["3 320","3 420","3 520"],"3 420","Five times 684 is half of 6 840.","⭐"]]),
 "longdiv6":makeQs([
-["What is 1 248 ÷ 8?",["146","156","166"],"156","8 × 156 = 1 248.","➗"],
-["Calculate 2 016 ÷ 7.",["278","288","298"],"288","Check by multiplying your answer by 7.","🧮"],
-["What is 1 575 ÷ 9?",["165","175","185"],"175","9 × 175 = 1 575.","✏️"],
-["Calculate 2 340 ÷ 6.",["390","400","410"],"390","Divide carefully by place value.","🔢"],
-["What is 1 936 ÷ 8?",["232","242","252"],"242","8 × 242 = 1 936.","⭐"]]),
+["What is 168 ÷ 8?",["19","21","23"],"21","8 goes into 16 two times; bring down the 8.","➗"],
+["Calculate 216 ÷ 6.",["34","36","38"],"36","Check by multiplying 36 by 6.","🧮"],
+["What is 375 ÷ 5?",["65","75","85"],"75","5 × 75 = 375.","✏️"],
+["Calculate 672 ÷ 8.",["74","84","94"],"84","Divide carefully by place value.","🔢"],
+["What is 735 ÷ 7?",["95","105","115"],"105","Check your answer by multiplying by 7.","⭐"]
+])
 "ratio6":makeQs([
 ["The ratio of red to blue marbles is 2:3. How many parts are there altogether?",["2","3","5"],"5","Add the parts in the ratio.","⚖️"],
 ["Simplify the ratio 4:8.",["1:2","2:4","4:2"],"1:2","Divide both numbers by their highest common factor.","🧮"],
@@ -964,11 +966,12 @@ var TOPIC_BANKS={
 ["What is 5 208 × 7?",["35 456","36 456","37 456"],"36 456","Keep the place values aligned.","🔢"],
 ["Calculate 4 625 × 9.",["41 525","41 625","41 725"],"41 625","Multiply each digit by nine and regroup.","⭐"]]),
 "longdiv7":makeQs([
-["What is 3 456 ÷ 8?",["422","432","442"],"432","8 × 432 = 3 456.","➗"],
-["Calculate 4 725 ÷ 9.",["515","525","535"],"525","Check your answer with multiplication.","🧮"],
-["What is 5 616 ÷ 6?",["926","936","946"],"936","Divide from left to right.","✏️"],
-["Calculate 6 384 ÷ 7.",["902","912","922"],"912","7 × 912 = 6 384.","🔢"],
-["What is 8 190 ÷ 9?",["900","910","920"],"910","9 × 910 = 8 190.","⭐"]]),
+["What is 288 ÷ 8?",["34","36","38"],"36","8 goes into 28 three times; bring down the 8.","➗"],
+["Calculate 405 ÷ 9.",["35","45","55"],"45","Check your answer with multiplication.","🧮"],
+["What is 648 ÷ 6?",["98","108","118"],"108","Divide from left to right.","✏️"],
+["Calculate 784 ÷ 7.",["102","112","122"],"112","7 × 112 = 784.","🔢"],
+["What is 864 ÷ 9?",["86","96","106"],"96","9 × 96 = 864.","⭐"]
+])
 "exponents":makeQs([
 ["What is 2³?",["6","8","9"],"8","2 × 2 × 2 = 8.","²"],
 ["What is 5²?",["10","20","25"],"25","Five squared means 5 multiplied by 5.","🔢"],
@@ -1157,13 +1160,12 @@ function showStepExplanation(){
  var division=(/^longdiv/.test(curTopic||"")||String(q.q||"").toLowerCase().indexOf("long division:")===0)?buildLongDivisionSteps(q.q):null;
  if(division){
   var schoolStages=[
-   {title:"Step 1 · Write the first quotient digit",work:"      1\n    ______\n 7 ) 847",note:"7 goes into 8 one time. Write 1 above the 8."},
-   {title:"Step 2 · Multiply and subtract",work:"      1\n    ______\n 7 ) 847\n     7\n    ---\n     1",note:"1 × 7 = 7. Subtract 8 − 7 = 1."},
-   {title:"Step 3 · Bring down the 4",work:"      12\n    ______\n 7 ) 847\n     7\n    ---\n     14",note:"Bring the 4 down beside the remainder 1. Now we have 14. 7 goes into 14 two times, so write 2 above."},
-   {title:"Step 4 · Multiply and subtract again",work:"      12\n    ______\n 7 ) 847\n     7\n    ---\n     14\n     14\n    ---\n      0",note:"2 × 7 = 14. Subtract 14 − 14 = 0."},
-   {title:"Step 5 · Bring down the final 7",work:"      121\n    ______\n 7 ) 847\n     7\n    ---\n     14\n     14\n    ---\n      07\n       7\n      ---\n       0",note:"Bring down the last 7. 7 goes into 7 one time. Write the final 1 above. 1 × 7 = 7; subtract 7 − 7 = 0. The answer is 121."}
+   {title:"Step 1 · Divide the first digit",work:"      1\n    _____\n 7 ) 84",note:"7 goes into 8 one time. Write 1 above the 8."},
+   {title:"Step 2 · Multiply and subtract",work:"      1\n    _____\n 7 ) 84\n     7\n    ---\n     1",note:"1 × 7 = 7. Subtract 8 − 7 = 1. We have 1 left over."},
+   {title:"Step 3 · Bring down the 4",work:"      12\n    _____\n 7 ) 84\n     7\n    ---\n     14",note:"Bring the 4 down beside the remainder 1. Now we have 14. 7 goes into 14 two times, so write 2 above."},
+   {title:"Step 4 · Multiply and subtract again",work:"      12\n    _____\n 7 ) 84\n     7\n    ---\n     14\n     14\n    ---\n      0",note:"2 × 7 = 14. Subtract 14 − 14 = 0. The answer is 12."}
   ];
-  var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Long Division — Just Like Your Maths Book</h3><p style="font-size:13px;color:#475569">Watch the sum build up one line at a time. Tap Next step to reveal the next part. This worked example is 847 ÷ 7.</p><div id="explainStage">';
+  var html='<div class="lumi-explain" id="lumiExplain"><h3>🌟 Long Division — Just Like Your Maths Book</h3><p style="font-size:13px;color:#475569">Watch the sum build up one line at a time. Tap Next step to reveal the next part. This worked example is 84 ÷ 7.</p><div id="explainStage">';
   for(var i=0;i<schoolStages.length;i++){
    var st=schoolStages[i];
    html+='<div class="explain-step" data-step="'+i+'"><div class="step-no">'+st.title+'</div><pre style="font-family:ui-monospace,monospace;font-size:clamp(16px,4.6vw,21px);line-height:1.4;font-weight:900;color:#0f172a;background:#fff7ed;border:2px solid #fbbf24;border-radius:12px;padding:14px 8px;overflow-x:auto;text-align:left;margin:12px 0;white-space:pre">'+st.work+'</pre><div class="speech" style="text-align:left">'+st.note+'</div></div>';
