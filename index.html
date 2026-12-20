@@ -277,6 +277,40 @@ body{font-family:"Trebuchet MS","Comic Sans MS","Arial Rounded MT Bold",system-u
 #home .ziggy-home-card img{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,360px)!important;height:210px!important;min-height:210px!important;object-fit:contain!important;object-position:center!important;margin:0 auto 8px!important}
 
 
+
+/* Child-first learning environment: colourful, tactile and easy to navigate */
+.screen{padding:18px 16px 44px}
+.header{border-radius:0 0 20px 20px}
+.card{border-radius:24px;box-shadow:0 8px 22px #312e8112}
+.hero,.home-hero{border-radius:28px}
+#home .home-hero{background:linear-gradient(135deg,#2563eb 0%,#7c3aed 55%,#db2777 100%)}
+#home .home-hero h2{font-size:25px;letter-spacing:-.4px}
+#gradeGrid{gap:14px}
+#gradeGrid .grade-card{min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#subjectGrid .grade-card{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.topic-card{margin-bottom:3px}
+.topic-card .topic-body{padding:15px}
+.topic-card .topic-title{font-size:17px}
+.quiz-opt{border-radius:18px;border:2px solid #dbeafe;background:linear-gradient(145deg,#fff,#f8fbff);padding:16px;font-size:18px;font-weight:850;box-shadow:0 3px 0 #dbeafe;transition:transform .15s ease,border-color .15s ease}
+.quiz-opt:active{transform:translateY(2px);box-shadow:0 1px 0 #dbeafe}
+.quiz-opt:disabled{opacity:.75}
+#quiz .card{border:2px solid #e0e7ff;background:linear-gradient(155deg,#fff,#f7f5ff)}
+#qText{font-size:clamp(21px,5vw,27px);line-height:1.35;color:#312e81;font-weight:950}
+#qVisual{font-size:clamp(25px,7vw,42px);line-height:1.6;letter-spacing:3px}
+.addition-groups{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px 8px;background:linear-gradient(135deg,#fff7ed,#fefce8);border:2px solid #fde68a;border-radius:20px}
+.addition-group{flex:1 1 40%;min-width:110px;padding:10px 8px;background:#fff;border:2px solid #fed7aa;border-radius:16px}
+.addition-group-label{text-align:center;font-size:10px;font-weight:950;letter-spacing:.08em;color:#9a3412;margin-bottom:8px}
+.addition-counters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;min-height:42px}
+.addition-counters span{font-size:25px;line-height:1.2;animation:counterPop .35s ease both}
+.addition-plus{align-self:center;font-size:30px;font-weight:1000;color:#7c3aed;padding:0 3px}
+@keyframes counterPop{from{opacity:0;transform:scale(.65) translateY(5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#learningLab .lab-caption{font-size:14px;line-height:1.55;font-weight:750}
+#learningLab .lab-title{font-size:18px;font-weight:950;color:#4338ca}
+.btn-primary{background:linear-gradient(110deg,#2563eb,#7c3aed)!important}
+.btn-yellow{background:linear-gradient(110deg,#fde047,#fb923c)!important}
+@media(max-width:360px){.addition-group{min-width:95px}.addition-counters span{font-size:21px}.addition-groups{gap:5px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){.addition-counters span{animation:none!important}}
+
 /* LuminaLearn colourful floating wordmark — no mascot image required */
 .lumina-wordmark{display:flex!important;justify-content:center;align-items:center;flex-wrap:nowrap;gap:0!important;width:100%;white-space:nowrap;font-size:clamp(32px,9.2vw,56px)!important;letter-spacing:-2.5px!important;line-height:1.15!important;margin:34px auto 14px!important;background:none!important;-webkit-text-fill-color:initial!important;color:inherit!important;filter:drop-shadow(0 8px 8px #4338ca20)}
 .lumina-wordmark span{display:inline-block;animation:luminaFloat 2.8s ease-in-out infinite;will-change:transform}
@@ -1007,6 +1041,31 @@ var TOPIC_BANKS={
 };
 Object.keys(TOPIC_BANKS).forEach(function(id){QUIZZES[id]=TOPIC_BANKS[id];});
 
+/* Grade 1 Mathematics: concrete, picture-supported addition within 20. */
+QUIZZES.addition = [
+ {q:"Count the apples: 2 apples and 1 more. How many altogether?",opts:["2","3","4"],ans:"3",hint:"Point to each apple and count: 1, 2, 3.",vis:"🍎",visualGroups:[["🍎","🍎"],["🍎"]]},
+ {q:"1 + 2 = ?",opts:["2","3","4"],ans:"3",hint:"Start at 1. Count on two more: 2, 3.",vis:"🐞",visualGroups:[["🐞"],["🐞","🐞"]]},
+ {q:"3 + 2 = ?",opts:["4","5","6"],ans:"5",hint:"You have 3. Count on 2 more: 4, 5.",vis:"⭐",visualGroups:[["⭐","⭐","⭐"],["⭐","⭐"]]},
+ {q:"There are 4 birds. 1 more bird joins them. How many birds?",opts:["4","5","6"],ans:"5",hint:"Count the four birds, then one more.",vis:"🐦",visualGroups:[["🐦","🐦","🐦","🐦"],["🐦"]]},
+ {q:"5 + 2 = ?",opts:["6","7","8"],ans:"7",hint:"Start at 5 and count on: 6, 7.",vis:"🍓",visualGroups:[["🍓","🍓","🍓","🍓","🍓"],["🍓","🍓"]]},
+ {q:"4 + 4 = ?",opts:["7","8","9"],ans:"8",hint:"Double 4: four and four make eight.",vis:"🧸",visualGroups:[["🧸","🧸","🧸","🧸"],["🧸","🧸","🧸","🧸"]]},
+ {q:"6 + 3 = ?",opts:["8","9","10"],ans:"9",hint:"Start at 6. Count on 3: 7, 8, 9.",vis:"🌼",visualGroups:[["🌼","🌼","🌼","🌼","🌼","🌼"],["🌼","🌼","🌼"]]},
+ {q:"5 + 5 = ?",opts:["9","10","11"],ans:"10",hint:"Five and five make a ten. This is a number bond to 10.",vis:"🍊",visualGroups:[["🍊","🍊","🍊","🍊","🍊"],["🍊","🍊","🍊","🍊","🍊"]]},
+ {q:"7 + 2 = ?",opts:["8","9","10"],ans:"9",hint:"Start at 7 and count on two: 8, 9.",vis:"🚗",visualGroups:[["🚗","🚗","🚗","🚗","🚗","🚗","🚗"],["🚗","🚗"]]},
+ {q:"6 + 4 = ?",opts:["9","10","11"],ans:"10",hint:"6 needs 4 more to make 10.",vis:"⭐",visualGroups:[["⭐","⭐","⭐","⭐","⭐","⭐"],["⭐","⭐","⭐","⭐"]]},
+ {q:"8 + 2 = ?",opts:["9","10","11"],ans:"10",hint:"8 and 2 make a full ten.",vis:"🍎",visualGroups:[["🍎","🍎","🍎","🍎","🍎","🍎","🍎","🍎"],["🍎","🍎"]]},
+ {q:"9 + 1 = ?",opts:["9","10","11"],ans:"10",hint:"One more than 9 is 10.",vis:"🐝",visualGroups:[["🐝","🐝","🐝","🐝","🐝","🐝","🐝","🐝","🐝"],["🐝"]]},
+ {q:"10 + 2 = ?",opts:["11","12","13"],ans:"12",hint:"Start at 10 and count on two: 11, 12.",vis:"🎈",visualGroups:[["🎈","🎈","🎈","🎈","🎈","🎈","🎈","🎈","🎈","🎈"],["🎈","🎈"]]},
+ {q:"10 + 5 = ?",opts:["14","15","16"],ans:"15",hint:"One ten and five ones make fifteen.",vis:"🌟",visualGroups:[["🌟","🌟","🌟","🌟","🌟","🌟","🌟","🌟","🌟","🌟"],["🌟","🌟","🌟","🌟","🌟"]]},
+ {q:"11 + 3 = ?",opts:["13","14","15"],ans:"14",hint:"11, then count on 3: 12, 13, 14.",vis:"🐠",visualGroups:[["🐠","🐠","🐠","🐠","🐠","🐠","🐠","🐠","🐠","🐠","🐠"],["🐠","🐠","🐠"]]},
+ {q:"12 + 2 = ?",opts:["13","14","15"],ans:"14",hint:"12 plus 2 more is 14.",vis:"🍐",visualGroups:[["🍐","🍐","🍐","🍐","🍐","🍐","🍐","🍐","🍐","🍐","🍐","🍐"],["🍐","🍐"]]},
+ {q:"10 + 8 = ?",opts:["17","18","19"],ans:"18",hint:"Ten and eight ones make eighteen.",vis:"🚀",visualGroups:[["🚀","🚀","🚀","🚀","🚀","🚀","🚀","🚀","🚀","🚀"],["🚀","🚀","🚀","🚀","🚀","🚀","🚀","🚀"]]},
+ {q:"9 + 5 = ?",opts:["13","14","15"],ans:"14",hint:"Make ten first: 9 + 1 = 10. There are 4 more. 10 + 4 = 14.",vis:"🦋",visualGroups:[["🦋","🦋","🦋","🦋","🦋","🦋","🦋","🦋","🦋"],["🦋","🦋","🦋","🦋","🦋"]]},
+ {q:"8 + 7 = ?",opts:["14","15","16"],ans:"15",hint:"Make ten: take 2 from 7. 8 + 2 = 10, then add 5. The answer is 15.",vis:"🌈",visualGroups:[["🌈","🌈","🌈","🌈","🌈","🌈","🌈","🌈"],["🌈","🌈","🌈","🌈","🌈","🌈","🌈"]]},
+ {q:"13 + 6 = ?",opts:["18","19","20"],ans:"19",hint:"13 + 5 = 18, then one more makes 19.",vis:"🍉",visualGroups:[["🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉","🍉"],["🍉","🍉","🍉","🍉","🍉","🍉"]]}
+];
+
+
 ["placevalue","mult2","division2","fractions2","spelling2","opposites","mult3","fractions3","tenses","comprehension3","decimals4","geometry4","measurement4","grammar4","percentages","fractions5","area","integers","algebra6","ratio6","data6","algebra7","integers7","exponents","finance","sight","spelling","pattern"].forEach(function(id){
   if(!QUIZZES[id]) QUIZZES[id]=makeGeneric(id);
 });
@@ -1289,6 +1348,10 @@ window.onload=function(){soundOn=true;};
       var word=(question.match(/\b(Apple|Ball|Cat|Dog|Fish|Ship|Chair|Sun|Mango|Phone)\b/i)||[])[1]||"";
       return {title:"🔤 Sound & Letter Studio",letters:[chunk,word?"→":"",word],caption:"Say the sound aloud, then connect the letter or sound to a word."};
     }
+
+    if(id==="addition" && q && Array.isArray(q.visualGroups)){
+      return {title:"🍎 Count & Add Garden",groups:q.visualGroups,caption:"Count the first group. Now count the second group. Put them together and count all the pictures. You can also count on from the first number!"};
+    }
     if(/fraction|half|quarter|third/.test(id+" "+question.toLowerCase())){
       return {title:"🍕 Fraction Explorer",objects:["🍕","½","🍕"],caption:"A fraction shows equal parts of a whole. One of two equal parts is one half."};
     }
@@ -1310,7 +1373,13 @@ window.onload=function(){soundOn=true;};
     var lab=document.getElementById("learningLab");
     if(!lab){lab=document.createElement("div");lab.id="learningLab";lab.setAttribute("aria-live","polite");if(visual&&visual.parentNode)visual.parentNode.insertBefore(lab,visual.nextSibling);}
     var data=labMarkup(window.curTopic,q),content="";
-    if(data.letters){
+
+    if(data.groups){
+      content="<div class='addition-groups'>"+data.groups.map(function(group,index){
+        return "<div class='addition-group'><div class='addition-group-label'>"+(index===0?"FIRST GROUP":"ADD MORE")+"</div><div class='addition-counters'>"+group.map(function(item){return "<span>"+item+"</span>";}).join("")+"</div></div>";
+      }).join("<div class='addition-plus'>+</div>")+"</div>";
+    }else if(data.letters){
+
       content="<div class='lab-scene'>"+data.letters.map(function(v){return v? (v==="→"?"<span class='lab-arrow'>→</span>":"<span class='lab-letter'>"+v+"</span>"):"";}).join("")+"</div>";
     }else{
       content="<div class='lab-scene'>"+data.objects.map(function(v){return "<span class='lab-object'>"+v+"</span>";}).join("")+"</div>";
