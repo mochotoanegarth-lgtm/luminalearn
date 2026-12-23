@@ -41,16 +41,14 @@ const activities: Record<Subject, Activity[]> = {
 export default function Home() {
   const [grade,setGrade] = useState("Grade 1");
   const [subject,setSubject] = useState<Subject>("Maths");
-  const [question,setQuestion] = useState(0);
   const [choice,setChoice] = useState("");
   const [checked,setChecked] = useState(false);
   const [stars,setStars] = useState(0);
-  const [showLesson,setShowLesson] = useState(false);
   const activity = useMemo(()=>activities[subject][grades.indexOf(grade)] || activities.Maths[1],[subject,grade]);
   useEffect(()=>{const saved=Number(localStorage.getItem("luminalearn-stars")||0);setStars(saved);},[]);
-  useEffect(()=>{setQuestion(grades.indexOf(grade));setChoice("");setChecked(false);},[grade,subject]);
+  useEffect(()=>{setChoice("");setChecked(false);},[grade,subject]);
   function checkAnswer(){if(!choice)return;setChecked(true);if(choice===activity.answer){const next=stars+1;setStars(next);localStorage.setItem("luminalearn-stars",String(next));}}
-  function nextActivity(){setGrade(grades[(grades.indexOf(grade)+1)%grades.length]);setChoice("");setChecked(false);setShowLesson(false);}
+  function nextActivity(){setGrade(grades[(grades.indexOf(grade)+1)%grades.length]);setChoice("");setChecked(false);}
   return <main className="world">
     <div className="sky-glow glow-one"/><div className="sky-glow glow-two"/>
     <header className="topbar">
@@ -69,16 +67,15 @@ export default function Home() {
       <div className="hero-art" aria-label="Lumi the star and Teddy Tumi the bear">
         <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
         <span className="spark spark-a">✦</span><span className="spark spark-b">✧</span><span className="planet planet-a">🪐</span><span className="planet planet-b">☁️</span>
-        <div className="star-mascot"><span>✦</span><small>LUMI</small></div>
-        <div className="teddy-mascot"><span>🧸</span><small>TEDDY TUMI</small></div>
+        <div className="mascot-photo-card"><img src="/mascots/lumi-teddy.jpg" alt="Lumi the star and Teddy Tumi mascot" /><span>Let’s learn together! <b>✦</b></span></div>
         <div className="floating-note">You can do it! <b>★</b></div>
       </div>
     </section>
     <section className="welcome-strip"><span className="strip-icon">☀</span><div><b>Every learner is a star.</b><small>Take your time, try your best and enjoy the journey.</small></div><span className="strip-stars">✦ ✦ ✦</span></section>
     <section id="learn" className="learn-section">
       <div className="section-heading"><div><span className="eyebrow">YOUR LEARNING UNIVERSE</span><h2>Where shall we <em>go today?</em></h2><p>Choose your grade and pick a subject to begin a little learning adventure.</p></div><div className="star-counter"><span>⭐</span><b>{stars}</b><small>stars earned</small></div></div>
-      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>{setGrade(g);setShowLesson(true);}} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{["🌈","🚀","🦋","🐝","🦊","🐬","🦉","🌟"][i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small></button>)}</div>
-      <div className="subject-row">{(["Maths","English","Science"] as Subject[]).map((s,i)=><button key={s} onClick={()=>{setSubject(s);setShowLesson(true);}} className={"subject-card "+s.toLowerCase()+(subject===s?" active":"")}><span>{["🔢","📚","🔬"][i]}</span><div><b>{s}</b><small>{["Numbers, patterns & puzzles","Stories, words & language","Nature, space & discovery"][i]}</small></div><i>→</i></button>)}</div>
+      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>{setGrade(g);}} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{["🌈","🚀","🦋","🐝","🦊","🐬","🦉","🌟"][i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small></button>)}</div>
+      <div className="subject-row">{(["Maths","English","Science"] as Subject[]).map((s,i)=><button key={s} onClick={()=>{setSubject(s);}} className={"subject-card "+s.toLowerCase()+(subject===s?" active":"")}><span>{["🔢","📚","🔬"][i]}</span><div><b>{s}</b><small>{["Numbers, patterns & puzzles","Stories, words & language","Nature, space & discovery"][i]}</small></div><i>→</i></button>)}</div>
       <div className="lesson-card" id="lesson">
         <div className="lesson-top"><span className="lesson-badge">{activity.badge}</span><span className="lesson-grade">{grade} · {subject}</span></div>
         <div className="lesson-content"><div className="lesson-illustration">{subject==="Maths"?"🧮":subject==="English"?"📖":"🧪"}<span>✦</span></div><div className="lesson-question"><span className="eyebrow">TODAY’S MINI CHALLENGE</span><h3>{activity.title}</h3><p>{activity.prompt}</p><div className="answer-options">{activity.options.map(option=><button key={option} disabled={checked} onClick={()=>setChoice(option)} className={choice===option?"chosen":""}>{option}</button>)}</div><div className="lesson-actions"><button className="button-primary" onClick={checkAnswer} disabled={!choice||checked}>Check my answer ✓</button><button className="button-soft" onClick={nextActivity}>Next adventure →</button></div>{checked&&<div className={"answer-feedback "+(choice===activity.answer?"correct":"try-again")}><b>{choice===activity.answer?"Wonderful work! You earned a star! 🌟":"Good try! Let’s learn together."}</b><span>{activity.tip}</span>{choice!==activity.answer&&<button onClick={()=>{setChoice("");setChecked(false);}}>Try again</button>}</div>}</div></div>
