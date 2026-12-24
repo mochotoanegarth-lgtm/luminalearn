@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { activities, type Subject, type Activity } from "../../curriculum";
+import { activities, divisionByGrade, type Subject, type Activity } from "../../curriculum";
 
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
 const subjects:{name:Subject;icon:string;desc:string;colour:string}[]=[
@@ -26,7 +26,7 @@ function FocusLesson({activity,subject,onBack,onComplete}:{activity:Activity;sub
    <div className="focus-lesson-panel">
     <div className="focus-lesson-illustration">{icons[subject]}<span>✦</span><small>LET'S LEARN TOGETHER</small></div>
     <div className="focus-content">
-     <section className="focus-explain"><span>💡 FIRST, LET'S LEARN</span><p>{activity.tip}</p></section>
+     <section className="focus-explain"><span>💡 FIRST, LET'S LEARN</span><p>{activity.tip}</p>{activity.curriculum&&<div className="curriculum-reference"><b>📘 SCHOOL CURRICULUM LINK</b><span>{activity.curriculum}</span><small>{activity.term}</small></div>}</section>{activity.workedExample&&<section className="worked-example"><span>🧮 WATCH THE METHOD</span><h3>Let’s work it out together</h3><ol>{activity.workedExample.map((step,i)=><li key={i}>{step}</li>)}</ol></section>}
      <section className="focus-practice"><span>✋ TRY IT IN REAL LIFE</span><p>{activity.tryIt}</p></section>
      <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{activity.prompt}</h2>
       <div className="focus-options">{activity.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);if(result==="wrong")setResult(null);}} disabled={result==="correct"} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div>
@@ -50,7 +50,7 @@ export default function GradeLearningPage(){
  const grade=grades[gradeIndex]||"Grade 1";
  const [subject,setSubject]=useState<Subject>("Maths");
  const [selected,setSelected]=useState<{subject:Subject;activity:Activity}|null>(null);
- const topics=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*4,((gradeIndex<0?1:gradeIndex)*4)+4)})),[gradeIndex]);
+ const topics=useMemo(()=>subjects.map(s=>({...s,lessons:[...activities[s.name].slice((gradeIndex<0?1:gradeIndex)*4,((gradeIndex<0?1:gradeIndex)*4)+4),...(s.name==="Maths"&&gradeIndex>=4&&divisionByGrade[gradeIndex]?[divisionByGrade[gradeIndex]]:[])]})),[gradeIndex]);
  function topicKey(s:Subject,a:Activity){return `${grade}|${s}|${a.title}`;}
  function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}
  if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
