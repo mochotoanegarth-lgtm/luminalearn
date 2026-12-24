@@ -1,0 +1,18 @@
+import Link from "next/link";
+
+const resources=[
+  {icon:"🗺️",tag:"LESSON PLANNING",title:"A simple lesson journey",desc:"A flexible structure for a short, playful learning session.",steps:["Warm up with a question or quick discussion.","Introduce one new idea using a real-life example.","Let learners practise with a short activity.","Finish by asking learners to explain what they discovered."]},
+  {icon:"🔢",tag:"MATHS",title:"Count what you can see",desc:"Use everyday objects to make number sense practical.",steps:["Collect safe objects such as blocks, pencils or buttons.","Group and count them together.","Ask learners to make a group with one more or one less.","Invite learners to explain how they found the answer."]},
+  {icon:"📚",tag:"ENGLISH",title:"Story detectives",desc:"Build vocabulary, listening and comprehension through stories.",steps:["Read a short age-appropriate story aloud.","Ask who, what, where and why questions.","Explore one new word and use it in a sentence.","Invite learners to draw or retell their favourite part."]},
+  {icon:"🌱",tag:"SCIENCE",title:"Little nature explorers",desc:"Encourage curiosity through observation and simple investigations.",steps:["Choose a safe object from nature, such as a leaf.","Ask learners to observe its colour, shape and texture.","Compare it with another leaf or object.","Talk about what was similar and what was different."]}
+];
+export default function TeachersPage(){
+ return <main className="teacher-world">
+  <header className="teacher-top"><Link href="/" className="teacher-brand"><span>✦</span><b>LuminaLearn</b></Link><Link href="/" className="teacher-back">← Back to learning world</Link></header>
+  <section className="teacher-hero"><span className="teacher-kicker">🌼 THE GROWN-UPS’ CORNER</span><h1>Helping little minds<br/><em>grow brighter.</em></h1><p>Simple ideas to make learning meaningful, encouraging and fun — at school or at home.</p><div className="teacher-hero-art">📚<span>✦</span>🌱</div></section>
+  <section className="teacher-principles"><article><b>💛 Encourage effort</b><p>Celebrate trying, practising and asking questions — not only getting the right answer.</p></article><article><b>🧩 Keep it hands-on</b><p>Use stories, everyday objects, drawing, movement and conversation to bring ideas to life.</p></article><article><b>🌈 Go at their pace</b><p>Offer support when it is needed and let children build confidence one step at a time.</p></article></section>
+  <section className="teacher-resources"><div className="teacher-heading"><span>🧑‍🏫 READY-TO-USE IDEAS</span><h2>Little lessons, <em>big discoveries.</em></h2><p>Choose a topic to see a simple activity you can adapt to your learners’ age and ability.</p></div><div className="teacher-grid">{resources.map((r)=><article className="teacher-resource" key={r.title}><div className="teacher-resource-icon">{r.icon}</div><span>{r.tag}</span><h3>{r.title}</h3><p>{r.desc}</p><ol>{r.steps.map(s=><li key={s}>{s}</li>)}</ol></article>)}</div></section>
+  <section className="teacher-note"><span>🛡️</span><div><b>A safe, supportive learning space</b><p>Use age-appropriate materials, supervise practical activities, and avoid sharing children’s personal information in public spaces. These resources are general activity ideas, not a replacement for your school’s CAPS curriculum planning or learner support procedures.</p></div></section>
+  <footer className="teacher-footer"><span>© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</span><Link href="/">Return to the learning world ↑</Link></footer>
+ </main>
+}
