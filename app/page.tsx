@@ -64,7 +64,7 @@ export default function Home() {
         <div className="hero-proof"><span>🌟 Earn shiny stars</span><span>🧩 Play learning games</span><span>🚀 Go at your own pace</span></div>
       </div>
       <div className="hero-art" aria-label="Lumi the star and Teddy Tumi the bear">
-        <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
+        <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="hero-big-star" aria-label="Lumi the floating star"><span>★</span><small>LUMI</small></div>
         <span className="spark spark-a">✦</span><span className="spark spark-b">✧</span><span className="planet planet-a">🪐</span><span className="planet planet-b">☁️</span>
         <div className="mascot-photo-card"><img src="/mascots/lumi-teddy.jpg" alt="Lumi the star and Teddy Tumi mascot" /><span>Your new learning buddies! <b>★</b></span></div>
         <div className="floating-note">You are amazing! <b>★</b></div>
@@ -78,7 +78,7 @@ export default function Home() {
       <div className="section-heading"><div><span className="eyebrow">🎒 YOUR LEARNING PLAYGROUND</span><h2>Choose your <em>adventure!</em></h2><p>First choose your grade, then choose what you would like to explore.</p></div><div className="star-counter"><span>⭐</span><b>{loaded?stars:0}</b><small>my stars</small></div></div>
       <div className="progress-card"><div className="progress-copy"><span>🌱</span><div><b>My learning garden</b><small>{completed} little victories so far — keep growing!</small></div></div><div className="progress-track"><span style={{width:progress+"%"}}/></div><b className="progress-number">{progress}%</b></div>
       <div className="grade-heading"><b>1. Pick your grade</b><span>Choose where your adventure begins</span></div>
-      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>{setGrade(g);setActivityIndex(i*2);}} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{gradeIcons[i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small>{grade===g&&<i className="grade-check">✓</i>}</button>)}</div>
+      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>{window.location.assign("/learn/"+g.toLowerCase().replace(" ","-"));}} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{gradeIcons[i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small>{grade===g&&<i className="grade-check">✓</i>}</button>)}</div>
       <div className="grade-heading subject-heading"><b>2. Choose a subject</b><span>Which world shall we visit?</span></div>
       <div className="subject-row">{subjects.map((s,i)=><button key={s} onClick={()=>{setSubject(s);setActivityIndex(grades.indexOf(grade)*2);}} className={"subject-card "+s.toLowerCase()+(subject===s?" active":"")}><span>{subjectIcons[i]}</span><div><b>{s}</b><small>{["Numbers, patterns & puzzles","Stories, words & language","Nature, space & discovery"][i]}</small></div><i>{subject===s?"✓":"→"}</i></button>)}</div>
       <div className="lesson-card" id="lesson">
