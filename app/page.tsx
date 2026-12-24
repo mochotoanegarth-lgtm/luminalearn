@@ -44,13 +44,14 @@ const subjectIcons = ["🔢","📚","🔬"];
 export default function Home() {
   const [grade,setGrade] = useState("Grade 1");
   const [subject,setSubject] = useState<Subject>("Maths");
+  const [activityIndex,setActivityIndex] = useState(1);
   const [choice,setChoice] = useState("");
   const [checked,setChecked] = useState(false);
   const [stars,setStars] = useState(0);
   const [completed,setCompleted] = useState(0);
   const [showCelebration,setShowCelebration] = useState(false);
   const [loaded,setLoaded] = useState(false);
-  const activity = useMemo(()=>activities[subject][grades.indexOf(grade)] || activities[subject][0],[subject,grade]);
+  const activity = useMemo(()=>activities[subject][activityIndex] || activities[subject][0],[subject,activityIndex]);
   const progress = Math.min(100,Math.round((completed/24)*100));
 
   useEffect(()=>{
@@ -58,7 +59,7 @@ export default function Home() {
     setCompleted(Number(localStorage.getItem("luminalearn-completed")||0));
     setLoaded(true);
   },[]);
-  useEffect(()=>{setChoice("");setChecked(false);setShowCelebration(false);},[grade,subject]);
+  useEffect(()=>{setChoice("");setChecked(false);setShowCelebration(false);},[grade,subject,activityIndex]);
 
   function checkAnswer(){
     if(!choice || checked)return;
@@ -73,9 +74,8 @@ export default function Home() {
     }
   }
   function nextAdventure(){
-    const next=(grades.indexOf(grade)+1)%grades.length;
-    setGrade(grades[next]);
-    document.getElementById("learn")?.scrollIntoView({behavior:"smooth"});
+    setActivityIndex((current)=>(current+1)%activities[subject].length);
+    document.getElementById("lesson")?.scrollIntoView({behavior:"smooth",block:"center"});
   }
 
   return <main className="world">
@@ -109,9 +109,9 @@ export default function Home() {
       <div className="section-heading"><div><span className="eyebrow">🎒 YOUR LEARNING PLAYGROUND</span><h2>Choose your <em>adventure!</em></h2><p>First choose your grade, then choose what you would like to explore.</p></div><div className="star-counter"><span>⭐</span><b>{loaded?stars:0}</b><small>my stars</small></div></div>
       <div className="progress-card"><div className="progress-copy"><span>🌱</span><div><b>My learning garden</b><small>{completed} little victories so far — keep growing!</small></div></div><div className="progress-track"><span style={{width:progress+"%"}}/></div><b className="progress-number">{progress}%</b></div>
       <div className="grade-heading"><b>1. Pick your grade</b><span>Choose where your adventure begins</span></div>
-      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>setGrade(g)} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{gradeIcons[i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small>{grade===g&&<i className="grade-check">✓</i>}</button>)}</div>
+      <div className="grade-grid">{grades.map((g,i)=><button key={g} onClick={()=>{setGrade(g);setActivityIndex(i);}} className={"grade-card grade-"+i+(grade===g?" selected":"")}><span className="grade-icon">{gradeIcons[i]}</span><b>{g}</b><small>{["My first steps","Little explorer","Growing thinker","Curious creator","Bright discoverer","Brave problem-solver","Super learner","Future leader"][i]}</small>{grade===g&&<i className="grade-check">✓</i>}</button>)}</div>
       <div className="grade-heading subject-heading"><b>2. Choose a subject</b><span>Which world shall we visit?</span></div>
-      <div className="subject-row">{subjects.map((s,i)=><button key={s} onClick={()=>setSubject(s)} className={"subject-card "+s.toLowerCase()+(subject===s?" active":"")}><span>{subjectIcons[i]}</span><div><b>{s}</b><small>{["Numbers, patterns & puzzles","Stories, words & language","Nature, space & discovery"][i]}</small></div><i>{subject===s?"✓":"→"}</i></button>)}</div>
+      <div className="subject-row">{subjects.map((s,i)=><button key={s} onClick={()=>{setSubject(s);setActivityIndex(grades.indexOf(grade));}} className={"subject-card "+s.toLowerCase()+(subject===s?" active":"")}><span>{subjectIcons[i]}</span><div><b>{s}</b><small>{["Numbers, patterns & puzzles","Stories, words & language","Nature, space & discovery"][i]}</small></div><i>{subject===s?"✓":"→"}</i></button>)}</div>
       <div className="lesson-card" id="lesson">
         <div className="lesson-top"><span className="lesson-badge">{activity.badge}</span><span className="lesson-grade">{grade} · {subject}</span></div>
         <div className="lesson-content"><div className="lesson-illustration">{subject==="Maths"?"🧮":subject==="English"?"📖":"🧪"}<span>✦</span><small>MINI MISSION</small></div><div className="lesson-question"><span className="eyebrow">🪄 YOUR NEXT LITTLE CHALLENGE</span><h3>{activity.title}</h3><p>{activity.prompt}</p><div className="answer-options">{activity.options.map((option,i)=><button key={option} disabled={checked} onClick={()=>setChoice(option)} className={(choice===option?"chosen ":"")+(checked&&option===activity.answer?"right-answer":"")}>{String.fromCharCode(65+i)}. &nbsp;{option}</button>)}</div><div className="lesson-actions"><button className="button-primary" onClick={checkAnswer} disabled={!choice||checked}>Check my answer ✓</button><button className="button-soft" onClick={nextAdventure}>Next adventure →</button></div>{checked&&<div className={"answer-feedback "+(choice===activity.answer?"correct":"try-again")}><b>{choice===activity.answer?"Hooray! You did it! 🌟":"Lovely try, little explorer! 💛"}</b><span>{choice===activity.answer?activity.tip:"That’s how we learn! Have another go when you’re ready."}</span>{choice!==activity.answer&&<button onClick={()=>{setChoice("");setChecked(false);}}>Try again ↻</button>}</div>}</div></div>
@@ -121,7 +121,7 @@ export default function Home() {
 
     <section id="adventures" className="adventure-section"><div className="section-heading centered"><span className="eyebrow">💫 FRIENDS FOR THE JOURNEY</span><h2>You’re never learning <em>alone!</em></h2><p>Meet the two friends who will cheer you on every step of the way.</p></div><div className="friend-grid"><article className="friend-card lumi-card"><div className="friend-art"><span className="big-star">✦</span><span className="tiny-stars">✧　✦　✧</span></div><div><span className="friend-tag">YOUR SPARKLY GUIDE</span><h3>Meet Lumi</h3><p>A curious little star who loves asking questions, discovering new things and cheering you on. Lumi believes every child can shine!</p></div></article><article className="friend-card teddy-card"><div className="friend-art"><span className="big-teddy">🧸</span><span className="tiny-stars">♡　✦　♡</span></div><div><span className="friend-tag">YOUR KIND COMPANION</span><h3>Meet Teddy Tumi</h3><p>A gentle friend who reminds you that mistakes help us learn and every try makes you stronger. Teddy is always on your team!</p></div></article></div></section>
 
-    <section id="grownups" className="grownups"><div><span className="eyebrow">🌼 FOR THE GROWN-UPS</span><h2>A happy place to <em>grow and learn.</em></h2><p>LuminaLearn is being developed around CAPS-inspired learning for Grade R to Grade 7, with Maths, English and Science activities. Children can practise at their own pace and celebrate progress along the way.</p><small>Parent tools, teacher resources, secure learner access PINs and expanded progress reports are planned as the next stages.</small></div><div className="grownup-bubble">🌱<b>Little steps<br/>grow big minds.</b><span>Powered by Zenithora Elevate Partners</span></div></section>
+    <section id="grownups" className="grownups"><div><span className="eyebrow">🌼 FOR THE GROWN-UPS</span><h2>A happy place to <em>grow and learn.</em></h2><p>LuminaLearn is being developed around CAPS-inspired learning for Grade R to Grade 7, with Maths, English and Science activities. Children can practise at their own pace and celebrate progress along the way.</p><small>Parent tools, teacher resources, secure learner access PINs and expanded progress reports are being developed in stages.</small><a className="button-primary grownup-link" href="/teachers">Explore teacher resources →</a></div><div className="grownup-bubble">🌱<b>Little steps<br/>grow big minds.</b><span>Powered by Zenithora Elevate Partners</span></div></section>
     <footer><a className="brand" href="#"><span className="brand-mark">✦</span><span><b>LuminaLearn</b><small>WHERE LEARNING SHINES BRIGHT</small></span></a><span>© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</span><a href="#learn">Back to the stars ↑</a></footer>
     {showCelebration&&<div className="celebration-pop" role="status"><span>🌟</span><b>YOU’RE A SUPERSTAR!</b><small>One more star for your collection!</small><button onClick={()=>setShowCelebration(false)} aria-label="Close celebration">×</button></div>}
   </main>;
