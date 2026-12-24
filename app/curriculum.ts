@@ -1,7 +1,7 @@
 "use client";
 
 export type Subject = "Maths" | "English" | "Science";
-export type Activity = { title: string; prompt: string; options: string[]; answer: string; tip: string; badge: string; objective: string; tryIt: string };
+export type Activity = { title: string; prompt: string; options: string[]; answer: string; tip: string; badge: string; objective: string; tryIt: string; curriculum?: string; term?: string; workedExample?: string[] };
 const item = (title:string,prompt:string,options:string[],answer:string,tip:string,badge:string,objective:string,tryIt:string):Activity=>({title,prompt,options,answer,tip,badge,objective,tryIt});
 
 export const activities: Record<Subject, Activity[]> = {
@@ -131,3 +131,58 @@ for (const subject of ["Maths","English","Science"] as Subject[]) {
  }
  activities[subject] = byGrade;
 }
+
+
+// South African DBE ATP-aligned division pathway.
+// Grade 4: 3-digit ÷ 1-digit; Grade 5: 3-digit ÷ 2-digit;
+// Grade 6: 4-digit ÷ 3-digit; Grade 7: long division and checking strategies.
+export const divisionByGrade: Record<number, Activity> = {
+ 4: {
+  title:"Long division: 3-digit ÷ 1-digit",
+  prompt:"Work out 864 ÷ 4. What is the answer?",
+  options:["206","216","224"], answer:"216",
+  tip:"Use the long-division steps: divide, multiply, subtract, bring down. Start with 8 ÷ 4 = 2. Bring down 6: 6 ÷ 4 = 1 remainder 2. Bring down 4 to make 24; 24 ÷ 4 = 6. The answer is 216.",
+  badge:"➗ Whole numbers · Division",
+  objective:"I can divide a 3-digit whole number by a 1-digit number using a written method.",
+  tryIt:"Write 864 ÷ 4. Set it out using the long-division bracket. Say each step aloud: divide, multiply, subtract, bring down.",
+  curriculum:"DBE ATP Grade 4 · Whole numbers: division of at least 3-digit by 1-digit numbers",
+  term:"Term 1–2 foundation / practise throughout the year",
+  workedExample:["Set out 4 ) 864.","8 ÷ 4 = 2. Write 2 above the 8.","2 × 4 = 8. Subtract: 8 − 8 = 0.","Bring down 6. 6 ÷ 4 = 1 remainder 2. Write 1 above the 6.","1 × 4 = 4. Subtract: 6 − 4 = 2.","Bring down 4 to make 24. 24 ÷ 4 = 6.","6 × 4 = 24. Subtract: 24 − 24 = 0. Answer: 216. Check: 216 × 4 = 864."]
+ },
+ 5: {
+  title:"Long division: 3-digit ÷ 2-digit",
+  prompt:"Work out 672 ÷ 21. What is the answer?",
+  options:["30","32","34"], answer:"32",
+  tip:"Estimate first: 21 is close to 20, and 672 ÷ 20 is about 34. Try 3 as the first quotient digit: 21 × 3 = 63. Subtract from 67 to get 4, bring down 2 to make 42. 21 goes into 42 twice. The answer is 32.",
+  badge:"➗ Whole numbers · Division",
+  objective:"I can divide a 3-digit whole number by a 2-digit number and check using multiplication.",
+  tryIt:"Set out 672 ÷ 21. Estimate, divide the first part, subtract, bring down the next digit, then check 32 × 21.",
+  curriculum:"DBE ATP Grade 5 · Whole numbers: division of at least 3-digit by 2-digit numbers",
+  term:"Term 2",
+  workedExample:["Set out 21 ) 672.","21 does not go into 6, so look at 67.","21 goes into 67 three times: 3 × 21 = 63.","Subtract 67 − 63 = 4. Bring down 2 to make 42.","21 goes into 42 two times: 2 × 21 = 42.","Subtract 42 − 42 = 0. Answer: 32.","Check: 32 × 21 = 672."]
+ },
+ 6: {
+  title:"Long division: 4-digit ÷ 3-digit",
+  prompt:"Work out 4 368 ÷ 112. What is the answer?",
+  options:["38","39","42"], answer:"39",
+  tip:"Look at the first three digits: 436. 112 goes into 436 three times because 112 × 3 = 336. Subtract to get 100, bring down 8 to make 1 008. 112 goes into 1 008 nine times. The answer is 39.",
+  badge:"➗ Whole numbers · Division",
+  objective:"I can use long division to divide a 4-digit whole number by a 3-digit number.",
+  tryIt:"Set out 4 368 ÷ 112. Estimate first, show each subtraction clearly and check your quotient by multiplying it by 112.",
+  curriculum:"DBE ATP Grade 6 · Whole numbers: division of at least 4-digit by 3-digit numbers; long division",
+  term:"Term 1 · Division",
+  workedExample:["Set out 112 ) 4 368.","112 goes into 436 three times: 3 × 112 = 336.","Subtract: 436 − 336 = 100. Bring down 8 to make 1 008.","112 goes into 1 008 nine times: 9 × 112 = 1 008.","Subtract to get 0. Answer: 39.","Check: 39 × 112 = 4 368."]
+ },
+ 7: {
+  title:"Long division: multi-step whole-number problems",
+  prompt:"A school has 5 184 exercise books. They are packed equally into 24 boxes. How many books go in each box?",
+  options:["206","216","224"], answer:"216",
+  tip:"Divide 5 184 by 24. 24 goes into 51 twice (48), remainder 3. Bring down 8 to make 38; 24 goes once, remainder 14. Bring down 4 to make 144; 24 goes six times. The quotient is 216. Check: 216 × 24 = 5 184.",
+  badge:"➗ Whole numbers · Problem-solving",
+  objective:"I can use long division to solve and check a real-life whole-number problem.",
+  tryIt:"Write the number sentence 5 184 ÷ 24. Estimate the answer, use long division, then check with multiplication. A calculator may be used to check your result.",
+  curriculum:"DBE ATP Grade 7 · Whole numbers: calculations using all operations; long division; solving problems",
+  term:"Term 1 · Whole numbers",
+  workedExample:["Write 24 ) 5 184.","24 goes into 51 twice: 2 × 24 = 48. Subtract: 51 − 48 = 3.","Bring down 8 to make 38. 24 goes into 38 once. Subtract: 38 − 24 = 14.","Bring down 4 to make 144. 24 goes into 144 six times.","6 × 24 = 144. Subtract to get 0. Answer: 216 books per box.","Check: 216 × 24 = 5 184. The answer is reasonable."]
+ }
+};
