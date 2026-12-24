@@ -3,18 +3,61 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { activities, type Subject, type Activity } from "../../curriculum";
+
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
-const subjects:{name:Subject;icon:string;desc:string}[]=[{name:"Maths",icon:"🔢",desc:"Numbers, patterns and problem-solving"},{name:"English",icon:"📚",desc:"Sounds, reading, writing and language"},{name:"Science",icon:"🔬",desc:"Nature, people, materials and discovery"}];
+const subjects:{name:Subject;icon:string;desc:string;colour:string}[]=[
+ {name:"Maths",icon:"🔢",desc:"Numbers, patterns and problem-solving",colour:"maths"},
+ {name:"English",icon:"📚",desc:"Sounds, reading, writing and language",colour:"english"},
+ {name:"Science",icon:"🔬",desc:"Nature, people, materials and discovery",colour:"science"}
+];
 const icons:Record<Subject,string>={Maths:"🧮",English:"📖",Science:"🧪"};
-function Lesson({activity,grade,subject,index}:{activity:Activity;grade:string;subject:Subject;index:number}){
- const [choice,setChoice]=useState("");const [attempts,setAttempts]=useState(0);const [result,setResult]=useState<"correct"|"wrong"|null>(null);const [showSteps,setShowSteps]=useState(false);const correct=choice===activity.answer;
+
+function FocusLesson({activity,subject,onBack}:{activity:Activity;subject:Subject;onBack:()=>void}){
+ const [choice,setChoice]=useState("");const [attempts,setAttempts]=useState(0);
+ const [result,setResult]=useState<"correct"|"wrong"|null>(null);const [showSteps,setShowSteps]=useState(false);
+ const correct=choice===activity.answer;
  function check(){if(!choice||result==="correct")return;if(correct){setResult("correct");return;}const next=attempts+1;setAttempts(next);setResult("wrong");if(next>=3)setShowSteps(true);}
  function retry(){setChoice("");setResult(null);}
- return <article className="grade-lesson-card"><div className="grade-lesson-top"><span>{activity.badge}</span><small>LESSON {index+1}</small></div><div className="grade-lesson-body"><div className="grade-lesson-icon">{icons[subject]}</div><div className="grade-lesson-main"><h3>{activity.title}</h3><p className="grade-objective">{activity.objective}</p><div className="grade-teach-box"><b>🌟 Learn it</b><p>{activity.tip}</p></div><div className="grade-practice-box"><b>✋ Try it in real life</b><p>{activity.tryIt}</p></div><div className="grade-question"><b>🎯 Your turn</b><p>{activity.prompt}</p><div className="grade-answer-options">{activity.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);if(result==="wrong")setResult(null);}} disabled={result==="correct"} className={choice===option?"picked":""}>{String.fromCharCode(65+i)}. {option}</button>)}</div><div className="grade-quiz-actions"><button className="button-primary" onClick={check} disabled={!choice||result==="correct"}>Check answer</button>{result==="wrong"&&<button className="button-soft" onClick={retry}>Try again</button>}</div>{result==="correct"&&<div className="grade-feedback success"><b>Wonderful work! 🌟</b><p>{activity.tip}</p></div>}{result==="wrong"&&<div className="grade-feedback gentle"><b>Good try! Let's think it through. 💛</b><p>{attempts<3?"That answer is not quite right yet. You have "+(3-attempts)+" "+(3-attempts===1?"try":"tries")+" before Lumi and Teddy show you the steps.":"Let's work through the steps together below."}</p></div>}{showSteps&&<div className="step-by-step"><h4>🪄 Let's solve it step by step</h4><ol><li><b>Read the question again.</b><span>Look for the important words, numbers or clues in the question.</span></li><li><b>Use the activity.</b><span>{activity.tryIt}</span></li><li><b>Remember this learning clue.</b><span>{activity.tip}</span></li><li><b>Choose the answer that matches.</b><span>Compare each option with what you have just worked out. You can do it!</span></li></ol><button className="button-soft" onClick={retry}>I understand — try again</button></div>}</div></div></div></article>;
+ return <main className="topic-focus-world">
+  <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
+  <section className="focus-stage">
+   <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING MOMENT</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">{activity.badge}</span></div>
+   <div className="focus-lesson-panel">
+    <div className="focus-lesson-illustration">{icons[subject]}<span>✦</span><small>LET'S LEARN TOGETHER</small></div>
+    <div className="focus-content">
+     <section className="focus-explain"><span>💡 FIRST, LET'S LEARN</span><p>{activity.tip}</p></section>
+     <section className="focus-practice"><span>✋ TRY IT IN REAL LIFE</span><p>{activity.tryIt}</p></section>
+     <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{activity.prompt}</h2>
+      <div className="focus-options">{activity.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);if(result==="wrong")setResult(null);}} disabled={result==="correct"} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div>
+      <div className="focus-actions"><button className="button-primary" onClick={check} disabled={!choice||result==="correct"}>Check my answer ✓</button>{result==="wrong"&&<button className="button-soft" onClick={retry}>Try again ↻</button>}</div>
+      {result==="correct"&&<div className="focus-feedback success"><b>🌟 AMAZING! YOU DID IT!</b><p>{activity.tip}</p><button className="button-primary" onClick={onBack}>Choose another topic →</button></div>}
+      {result==="wrong"&&<div className="focus-feedback gentle"><b>💛 Good try, little explorer!</b><p>{attempts<3?"That is not quite right yet. Try again — you have "+(3-attempts)+" "+(3-attempts===1?"try":"tries")+" before Lumi and Teddy show you the steps.":"Let's work through it together."}</p></div>}
+      {showSteps&&<div className="step-by-step focus-steps"><h3>🪄 Let's solve it step by step</h3><ol><li><b>Read the question again.</b><span>Look for the important words, numbers or clues.</span></li><li><b>Try the activity.</b><span>{activity.tryIt}</span></li><li><b>Remember the learning clue.</b><span>{activity.tip}</span></li><li><b>Compare your choices.</b><span>Choose the answer that matches what you worked out. You can do it!</span></li></ol><button className="button-soft" onClick={retry}>I understand — try again</button></div>}
+     </section>
+    </div>
+   </div>
+   <div className="focus-encouragement">💜 Take your time. You are learning something wonderful!</div>
+  </section>
+ </main>;
 }
+
 export default function GradeLearningPage(){
  const params=useParams<{grade:string}>();
- const gradeIndex=grades.findIndex(g=>g.toLowerCase().replace(" ","-")===params.grade);const grade=grades[gradeIndex]||"Grade 1";
- const lessons=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*2,((gradeIndex<0?1:gradeIndex)*2)+2)})),[gradeIndex]);
- return <main className="grade-world"><header className="grade-topbar"><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><Link href="/#learn" className="grade-back">← All grades</Link></header><section className="grade-welcome"><div><span className="eyebrow">🌈 YOUR LEARNING WORLD</span><h1>{grade} <em>adventures!</em></h1><p>Welcome, little explorer! Choose a subject below. Each lesson helps you learn, practise and grow at your own pace.</p><div className="grade-welcome-pills"><span>📖 6 learning activities</span><span>💛 Step-by-step help</span><span>🌟 Learn at your pace</span></div></div><div className="grade-welcome-star">★<small>LUMI</small></div></section><div className="grade-subject-jump">{subjects.map(s=><a key={s.name} href={"#"+s.name.toLowerCase()}>{s.icon} {s.name} <span>↓</span></a>)}</div>{lessons.map(subject=><section className="grade-subject-section" id={subject.name.toLowerCase()} key={subject.name}><div className="grade-subject-heading"><div className="grade-subject-icon">{subject.icon}</div><div><span className="eyebrow">EXPLORE AND DISCOVER</span><h2>{subject.name}</h2><p>{subject.desc}</p></div></div><div className="grade-lessons-grid">{subject.lessons.map((activity,i)=><Lesson key={subject.name+"-"+i} activity={activity} grade={grade} subject={subject.name} index={i}/>)}</div></section>)}<section className="grade-finish"><span>🚀</span><div><b>You're growing brighter every day!</b><p>Keep practising. Every question is a chance to discover something new.</p></div><Link href="/#learn" className="button-primary">Choose another grade →</Link></section><footer className="grade-footer">© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</footer></main>;
+ const gradeIndex=grades.findIndex(g=>g.toLowerCase().replace(" ","-")===params.grade);
+ const grade=grades[gradeIndex]||"Grade 1";
+ const [subject,setSubject]=useState<Subject>("Maths");
+ const [selected,setSelected]=useState<{subject:Subject;activity:Activity}|null>(null);
+ const topics=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*2,((gradeIndex<0?1:gradeIndex)*2)+2)})),[gradeIndex]);
+ if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} onBack={()=>setSelected(null)}/>;
+ const active=topics.find(s=>s.name===subject)!;
+ return <main className="grade-world topic-picker-world">
+  <header className="grade-topbar"><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><Link href="/#learn" className="grade-back">← All grades</Link></header>
+  <section className="topic-picker-hero"><div><span className="eyebrow">🌈 YOUR LEARNING WORLD</span><h1>{grade} <em>topic explorer!</em></h1><p>Choose a subject, then pick one topic. Each topic opens on its own big screen so you can focus and learn step by step.</p></div><div className="topic-picker-star">★<small>LUMI</small></div></section>
+  <div className="topic-subject-tabs" aria-label="Choose a subject">{subjects.map(s=><button key={s.name} onClick={()=>setSubject(s.name)} className={subject===s.name?"active "+s.colour:s.colour}><span>{s.icon}</span><b>{s.name}</b><small>{s.desc}</small><i>{subject===s.name?"✓":"→"}</i></button>)}</div>
+  <section className="topic-selection-section"><div className="topic-section-heading"><div><span className="eyebrow">📚 {grade.toUpperCase()} · {subject.toUpperCase()}</span><h2>Choose your {subject} topic</h2><p>Pick one learning adventure to begin.</p></div><span className="topic-count">{active.lessons.length} TOPICS</span></div>
+   <div className="topic-cards">{active.lessons.map((activity,i)=><button className={"topic-card "+active.colour} key={activity.title} onClick={()=>setSelected({subject,activity})}><span className="topic-card-icon">{icons[subject]}</span><span className="topic-card-copy"><small>TOPIC {i+1}</small><b>{activity.title}</b><em>{activity.objective}</em></span><span className="topic-card-arrow">Start learning →</span></button>)}</div>
+  </section>
+  <section className="topic-picker-footer"><span>🧸</span><div><b>Lumi and Teddy Tumi are cheering you on!</b><p>Remember, you can take your time and try as many times as you need.</p></div><Link href="/#learn" className="button-soft">Choose another grade</Link></section>
+  <footer className="grade-footer">© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</footer>
+ </main>;
 }
