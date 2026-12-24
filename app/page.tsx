@@ -66,7 +66,7 @@ export default function Home() {
       <div className="hero-art" aria-label="Lumi the star and Teddy Tumi the bear">
         <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="hero-big-star" aria-label="Lumi the floating star"><span>★</span><small>LUMI</small></div>
         <span className="spark spark-a">✦</span><span className="spark spark-b">✧</span><span className="planet planet-a">🪐</span><span className="planet planet-b">☁️</span>
-        <div className="mascot-photo-card"><img src="/mascots/lumi-teddy.jpg" alt="Lumi the star and Teddy Tumi mascot" /><span>Your new learning buddies! <b>★</b></span></div>
+        <div className="mascot-photo-card"><div className="buddy-scene" role="img" aria-label="Lumi the smiling golden star and Teddy Tumi the friendly teddy bear"><div className="buddy-sparkles">✦　✧　✦</div><div className="buddy lumi-buddy"><span className="buddy-character">⭐</span><b>Lumi</b><small>YOUR SPARKLY GUIDE</small></div><div className="buddy teddy-buddy"><span className="buddy-character">🧸</span><b>Teddy Tumi</b><small>YOUR KIND COMPANION</small></div><div className="buddy-ground">☁️　✨　☁️</div></div><span>Your new learning buddies! <b>★</b></span></div>
         <div className="floating-note">You are amazing! <b>★</b></div>
         <div className="hero-sticker">✨<b>LET’S<br/>GROW!</b></div>
       </div>
