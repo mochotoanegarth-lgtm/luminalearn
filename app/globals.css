@@ -181,3 +181,16 @@ footer{max-width:1200px;margin:auto;padding:22px 30px 30px;display:flex;align-it
 .read-aloud-button:focus-visible,.topic-card:focus-visible{outline:3px solid #8a76ed;outline-offset:3px}
 @media(max-width:600px){.topic-progress-line{max-width:100%}.read-aloud-button{width:100%;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.topic-progress-line span,.read-aloud-button{transition:none}}
+
+/* DBE ATP curriculum references and worked long-division steps */
+.atp-chip{display:inline-flex;align-items:center;width:max-content;margin-top:9px;padding:5px 9px;border-radius:99px;background:#e8f7ef;color:#16764f;font-size:9px;font-weight:900;letter-spacing:.6px}
+.curriculum-reference{display:grid;gap:5px;margin-top:16px;padding:13px 15px;border:1px solid #d9eadf;border-radius:14px;background:#f3fbf6;color:#315b47}
+.curriculum-reference b{font-size:10px;letter-spacing:.7px;color:#16764f}
+.curriculum-reference span{font-size:13px;line-height:1.5;font-weight:700}
+.curriculum-reference small{font-size:11px;color:#657d70}
+.worked-example{margin:16px 0;padding:20px;border:1px solid #e6defb;border-radius:18px;background:linear-gradient(145deg,#fbf9ff,#fff)}
+.worked-example>span{font-size:11px;font-weight:900;letter-spacing:.8px;color:#7058c4}
+.worked-example h3{margin:8px 0 14px;color:#29243b;font-size:20px}
+.worked-example ol{display:grid;gap:10px;margin:0;padding-left:24px}
+.worked-example li{padding:9px 12px;border-radius:10px;background:#fff;color:#3f3a50;font-size:14px;line-height:1.5;box-shadow:0 2px 8px #43356b0a}
+@media(max-width:600px){.worked-example{padding:15px}.worked-example h3{font-size:18px}.worked-example li{font-size:13px}}
