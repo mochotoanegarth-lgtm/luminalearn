@@ -51,7 +51,9 @@ export default function GradeLearningPage(){
  const [subject,setSubject]=useState<Subject>("Maths");
  const [selected,setSelected]=useState<{subject:Subject;activity:Activity}|null>(null);
  const topics=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*2,((gradeIndex<0?1:gradeIndex)*2)+2)})),[gradeIndex]);
- function topicKey(s:Subject,a:Activity){return `${grade}|${s}|${a.title}`;}\n function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}\n if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
+ function topicKey(s:Subject,a:Activity){return `${grade}|${s}|${a.title}`;}
+ function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}
+ if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
  const active=topics.find(s=>s.name===subject)!;
  return <main className="grade-world topic-picker-world">
   <header className="grade-topbar"><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><Link href="/#learn" className="grade-back">← All grades</Link></header>
