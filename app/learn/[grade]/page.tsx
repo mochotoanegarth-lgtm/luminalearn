@@ -50,7 +50,7 @@ export default function GradeLearningPage(){
  const grade=grades[gradeIndex]||"Grade 1";
  const [subject,setSubject]=useState<Subject>("Maths");
  const [selected,setSelected]=useState<{subject:Subject;activity:Activity}|null>(null);
- const topics=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*2,((gradeIndex<0?1:gradeIndex)*2)+2)})),[gradeIndex]);
+ const topics=useMemo(()=>subjects.map(s=>({...s,lessons:activities[s.name].slice((gradeIndex<0?1:gradeIndex)*4,((gradeIndex<0?1:gradeIndex)*4)+4)})),[gradeIndex]);
  function topicKey(s:Subject,a:Activity){return `${grade}|${s}|${a.title}`;}
  function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}
  if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
