@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { activities, type Subject, type Activity } from "../../curriculum";
@@ -12,16 +12,16 @@ const subjects:{name:Subject;icon:string;desc:string;colour:string}[]=[
 ];
 const icons:Record<Subject,string>={Maths:"🧮",English:"📖",Science:"🧪"};
 
-function FocusLesson({activity,subject,onBack}:{activity:Activity;subject:Subject;onBack:()=>void}){
+function FocusLesson({activity,subject,onBack,onComplete}:{activity:Activity;subject:Subject;onBack:()=>void;onComplete:()=>void}){
  const [choice,setChoice]=useState("");const [attempts,setAttempts]=useState(0);
  const [result,setResult]=useState<"correct"|"wrong"|null>(null);const [showSteps,setShowSteps]=useState(false);
  const correct=choice===activity.answer;
- function check(){if(!choice||result==="correct")return;if(correct){setResult("correct");return;}const next=attempts+1;setAttempts(next);setResult("wrong");if(next>=3)setShowSteps(true);}
- function retry(){setChoice("");setResult(null);}
+ function check(){if(!choice||result==="correct")return;if(correct){setResult("correct");onComplete();return;}const next=attempts+1;setAttempts(next);setResult("wrong");if(next>=3)setShowSteps(true);}
+ function retry(){setChoice("");setResult(null);}\n function readAloud(){if(typeof window==="undefined"||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const words=new SpeechSynthesisUtterance(`${activity.title}. ${activity.objective}. ${activity.tip}. ${activity.prompt}`);words.lang="en-ZA";words.rate=0.88;window.speechSynthesis.speak(words);}
  return <main className="topic-focus-world">
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
   <section className="focus-stage">
-   <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING MOMENT</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">{activity.badge}</span></div>
+   <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING MOMENT</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">{activity.badge}</span><button className="read-aloud-button" onClick={readAloud}>🔊 Read this lesson aloud</button></div>
    <div className="focus-lesson-panel">
     <div className="focus-lesson-illustration">{icons[subject]}<span>✦</span><small>LET'S LEARN TOGETHER</small></div>
     <div className="focus-content">
@@ -41,7 +41,7 @@ function FocusLesson({activity,subject,onBack}:{activity:Activity;subject:Subjec
  </main>;
 }
 
-export default function GradeLearningPage(){
+export default function GradeLearningPage(){\n const [completedKeys,setCompletedKeys]=useState<string[]>([]);\n useEffect(()=>{try{setCompletedKeys(JSON.parse(localStorage.getItem("luminalearn-completed-topics")||"[]"));}catch{setCompletedKeys([]);}},[]);
  const params=useParams<{grade:string}>();
  const gradeIndex=grades.findIndex(g=>g.toLowerCase().replace(" ","-")===params.grade);
  const grade=grades[gradeIndex]||"Grade 1";
@@ -54,8 +54,8 @@ export default function GradeLearningPage(){
   <header className="grade-topbar"><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><Link href="/#learn" className="grade-back">← All grades</Link></header>
   <section className="topic-picker-hero"><div><span className="eyebrow">🌈 YOUR LEARNING WORLD</span><h1>{grade} <em>topic explorer!</em></h1><p>Choose a subject, then pick one topic. Each topic opens on its own big screen so you can focus and learn step by step.</p></div><div className="topic-picker-star">★<small>LUMI</small></div></section>
   <div className="topic-subject-tabs" aria-label="Choose a subject">{subjects.map(s=><button key={s.name} onClick={()=>setSubject(s.name)} className={subject===s.name?"active "+s.colour:s.colour}><span>{s.icon}</span><b>{s.name}</b><small>{s.desc}</small><i>{subject===s.name?"✓":"→"}</i></button>)}</div>
-  <section className="topic-selection-section"><div className="topic-section-heading"><div><span className="eyebrow">📚 {grade.toUpperCase()} · {subject.toUpperCase()}</span><h2>Choose your {subject} topic</h2><p>Pick one learning adventure to begin.</p></div><span className="topic-count">{active.lessons.length} TOPICS</span></div>
-   <div className="topic-cards">{active.lessons.map((activity,i)=><button className={"topic-card "+active.colour} key={activity.title} onClick={()=>setSelected({subject,activity})}><span className="topic-card-icon">{icons[subject]}</span><span className="topic-card-copy"><small>TOPIC {i+1}</small><b>{activity.title}</b><em>{activity.objective}</em></span><span className="topic-card-arrow">Start learning →</span></button>)}</div>
+  <section className="topic-selection-section"><div className="topic-section-heading"><div><span className="eyebrow">📚 {grade.toUpperCase()} · {subject.toUpperCase()}</span><h2>Choose your {subject} topic</h2><p>Pick one learning adventure to begin.</p><div className="topic-progress-line"><span style={{width:`${active.lessons.length?Math.round(active.lessons.filter(a=>completedKeys.includes(topicKey(subject,a))).length/active.lessons.length*100):0}%`}}/></div><small className="topic-progress-label">{active.lessons.filter(a=>completedKeys.includes(topicKey(subject,a))).length} of {active.lessons.length} topics completed</small></div><span className="topic-count">{active.lessons.length} TOPICS</span></div>
+   <div className="topic-cards">{active.lessons.map((activity,i)=><button className={"topic-card "+active.colour+(completedKeys.includes(topicKey(subject,activity))?" topic-completed":"")} key={activity.title} onClick={()=>setSelected({subject,activity})}><span className="topic-card-icon">{completedKeys.includes(topicKey(subject,activity))?"✓":icons[subject]}</span><span className="topic-card-copy"><small>TOPIC {i+1} {completedKeys.includes(topicKey(subject,activity))?"· COMPLETED":""}</small><b>{activity.title}</b><em>{activity.objective}</em></span><span className="topic-card-arrow">{completedKeys.includes(topicKey(subject,activity))?"Practise again ↻":"Start learning →"}</span></button>)}</div>
   </section>
   <section className="topic-picker-footer"><span>🧸</span><div><b>Lumi and Teddy Tumi are cheering you on!</b><p>Remember, you can take your time and try as many times as you need.</p></div><Link href="/#learn" className="button-soft">Choose another grade</Link></section>
   <footer className="grade-footer">© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</footer>
