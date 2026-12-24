@@ -150,3 +150,21 @@ footer{max-width:1200px;margin:auto;padding:22px 30px 30px;display:flex;align-it
 @media(max-width:800px){.topic-picker-hero,.topic-subject-tabs,.topic-selection-section,.topic-picker-footer{margin-left:15px;margin-right:15px}.topic-card{padding:17px}.topic-card-arrow{font-size:9px}.focus-lesson-panel{grid-template-columns:1fr}.focus-lesson-illustration{position:relative;top:auto;min-height:150px;font-size:70px}.focus-stage{margin-top:25px}}
 @media(max-width:600px){.topic-picker-hero{padding:25px 21px;margin-top:15px}.topic-picker-hero h1{font-size:36px}.topic-picker-hero p{font-size:11px}.topic-picker-star{flex-basis:68px;width:68px;height:68px;font-size:43px}.topic-picker-star small{font-size:6px}.topic-subject-tabs{grid-template-columns:1fr;gap:9px}.topic-subject-tabs button{min-height:83px;padding:12px 45px 12px 14px;display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-content:center}.topic-subject-tabs button>span{grid-row:span 2;font-size:24px}.topic-subject-tabs button>b{font-size:17px}.topic-subject-tabs button>small{font-size:9px}.topic-subject-tabs button>i{top:29px}.topic-section-heading h2{font-size:24px}.topic-cards{grid-template-columns:1fr}.topic-card{min-height:120px;padding:14px;gap:12px}.topic-card-icon{flex-basis:48px;width:48px;height:48px;border-radius:15px;font-size:26px}.topic-card-copy b{font-size:19px}.topic-card-copy em{font-size:10px}.topic-card-arrow{padding:8px;font-size:8px}.topic-picker-footer{flex-wrap:wrap;padding:15px}.topic-picker-footer a{margin-left:0;width:100%}.topic-focus-world{padding:0 13px 30px}.focus-topbar{height:65px}.focus-back{padding:9px 10px;font-size:10px}.focus-subject{font-size:10px}.focus-stage{margin-top:22px}.focus-heading h1{font-size:37px}.focus-heading>p{font-size:11px}.focus-lesson-panel{padding:15px;border-radius:20px;gap:15px}.focus-lesson-illustration{min-height:115px;font-size:56px}.focus-explain,.focus-practice{padding:13px}.focus-explain p,.focus-practice p{font-size:12px}.focus-question h2{font-size:21px}.focus-options{grid-template-columns:1fr}.focus-options button{min-height:53px;font-size:12px}.focus-actions .button-primary,.focus-actions .button-soft{width:100%}}
 @media(prefers-reduced-motion:reduce){.topic-picker-star{animation:none}}
+
+
+/* Visible illustrated mascot scene: no external image dependency */
+.buddy-scene{height:245px;position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 25% 20%,#fff7c8 0 13%,transparent 14%),linear-gradient(145deg,#fff1c9 0%,#ffe1e8 54%,#e9e4ff 100%);display:flex;align-items:center;justify-content:center;gap:24px;padding:25px 18px 35px}
+.buddy-scene:before,.buddy-scene:after{content:"";position:absolute;border-radius:50%;background:#fff9;filter:blur(1px)}
+.buddy-scene:before{width:180px;height:180px;left:-65px;bottom:-105px}
+.buddy-scene:after{width:155px;height:155px;right:-60px;top:-90px}
+.buddy-sparkles{position:absolute;top:13px;left:0;right:0;text-align:center;color:#e8ad43;font-size:23px;letter-spacing:7px}
+.buddy{position:relative;z-index:1;width:46%;height:165px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 22px #8066a522;border:2px solid #fff9}
+.lumi-buddy{background:linear-gradient(145deg,#ffe98e,#ffc65f);transform:rotate(-5deg)}
+.teddy-buddy{background:linear-gradient(145deg,#f7d9c8,#eab9a8);transform:rotate(5deg)}
+.buddy-character{font-size:76px;line-height:1.05;filter:drop-shadow(0 5px 3px #7b5b3822);animation:buddy-bob 3s ease-in-out infinite}
+.teddy-buddy .buddy-character{animation-delay:.5s}
+.buddy b{font:700 16px Fredoka,sans-serif;color:#55456e;margin-top:5px}
+.buddy small{font-size:7px;letter-spacing:1px;font-weight:900;color:#796b80;margin-top:3px}
+.buddy-ground{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:20px;opacity:.8}
+@keyframes buddy-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@media(max-width:600px){.buddy-scene{height:215px;gap:14px;padding:23px 12px 32px}.buddy{height:145px}.buddy-character{font-size:62px}.buddy b{font-size:14px}.buddy small{font-size:6px}}
