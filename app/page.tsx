@@ -52,7 +52,7 @@ export default function Home() {
     <header className="topbar">
       <a className="brand" href="#" aria-label="LuminaLearn home"><span className="brand-mark">✦</span><span><b>LuminaLearn</b><small>WHERE LEARNING SHINES BRIGHT</small></span></a>
       <nav><a href="#learn">Learning world</a><a href="#adventures">Meet our friends</a><a href="#grownups">Parents & teachers</a></nav>
-      <a className="top-cta" href="#learn">Let’s play & learn <span>✦</span></a>
+      <a className="top-cta" href="/trial">Parent trial preview <span>✦</span></a>
     </header>
 
     <section className="hero">
