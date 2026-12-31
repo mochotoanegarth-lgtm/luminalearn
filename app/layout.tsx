@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./animations.css";
 
 export const metadata: Metadata = {
   title: "LuminaLearn | Where Learning Shines Bright",
