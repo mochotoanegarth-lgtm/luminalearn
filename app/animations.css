@@ -1,0 +1,72 @@
+/* LuminaLearn motion layer — lightweight CSS/SVG-friendly animations */
+:root {
+  --ll-motion-soft: cubic-bezier(.22,.8,.25,1);
+}
+@keyframes ll-float { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(0,-10px,0)} }
+@keyframes ll-float-small { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-6px) rotate(2deg)} }
+@keyframes ll-twinkle { 0%,100%{opacity:.55;transform:scale(.82) rotate(0)} 50%{opacity:1;transform:scale(1.18) rotate(18deg)} }
+@keyframes ll-glow { 0%,100%{filter:drop-shadow(0 5px 9px #f4c75b44)} 50%{filter:drop-shadow(0 8px 18px #f4c75b99)} }
+@keyframes ll-enter { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes ll-pop { 0%{transform:scale(.88)} 65%{transform:scale(1.045)} 100%{transform:scale(1)} }
+@keyframes ll-confetti { 0%{opacity:0;transform:translateY(10px) rotate(0) scale(.5)} 15%{opacity:1} 100%{opacity:0;transform:translateY(-70px) rotate(160deg) scale(1.15)} }
+@keyframes ll-progress-shine { 0%{background-position:100% 0} 100%{background-position:-100% 0} }
+@keyframes ll-wave { 0%,100%{transform:rotate(0)} 18%{transform:rotate(12deg)} 36%{transform:rotate(-9deg)} 54%{transform:rotate(12deg)} 72%{transform:rotate(-5deg)} }
+@keyframes ll-orbit { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.world { isolation:isolate; }
+.hero-copy { animation:ll-enter .7s var(--ll-motion-soft) both; }
+.hero-art { animation:ll-enter .85s .12s var(--ll-motion-soft) both; }
+.hero-big-star { animation:ll-float 4.2s ease-in-out infinite,ll-glow 3.4s ease-in-out infinite; }
+.hero-big-star span { display:inline-block; animation:ll-twinkle 2.7s ease-in-out infinite; }
+.spark { animation:ll-twinkle 2.3s ease-in-out infinite; transform-origin:center; }
+.spark-b { animation-delay:.8s; }
+.planet-a { animation:ll-float 6s ease-in-out infinite; }
+.planet-b { animation:ll-float-small 5s ease-in-out infinite .4s; }
+.floating-note { animation:ll-float-small 4.5s ease-in-out infinite; }
+.hero-sticker { animation:ll-float 4s ease-in-out infinite .5s; }
+.orbit-a { animation:ll-orbit 38s linear infinite; }
+.orbit-b { animation:ll-orbit 52s linear infinite reverse; }
+.buddy-scene { animation:ll-pop .65s .25s var(--ll-motion-soft) both; }
+.buddy.lumi-buddy { animation:ll-float-small 3.8s ease-in-out infinite; }
+.buddy.teddy-buddy { animation:ll-float-small 4.2s ease-in-out infinite .45s; }
+.buddy-character { animation:ll-float 2.9s ease-in-out infinite; }
+.teddy-buddy .buddy-character { animation-delay:.45s; }
+.buddy-sparkles { animation:ll-twinkle 2.6s ease-in-out infinite; }
+.grade-card,.subject-card,.topic-card,.topic-subject-tabs button,.friend-card {
+  transition:transform .24s var(--ll-motion-soft),box-shadow .24s ease,border-color .24s ease;
+}
+.grade-card:hover,.subject-card:hover,.topic-card:not(.topic-locked):hover,.friend-card:hover {
+  transform:translateY(-5px);
+}
+.grade-card:active,.subject-card:active,.topic-card:not(.topic-locked):active { transform:scale(.985); }
+.grade-card { animation:ll-enter .48s var(--ll-motion-soft) both; }
+.grade-card:nth-child(2){animation-delay:.035s}.grade-card:nth-child(3){animation-delay:.07s}.grade-card:nth-child(4){animation-delay:.105s}
+.grade-card:nth-child(5){animation-delay:.14s}.grade-card:nth-child(6){animation-delay:.175s}.grade-card:nth-child(7){animation-delay:.21s}.grade-card:nth-child(8){animation-delay:.245s}
+.subject-card { animation:ll-enter .5s .12s var(--ll-motion-soft) both; }
+.lesson-card { animation:ll-enter .62s .18s var(--ll-motion-soft) both; }
+.lesson-illustration { animation:ll-float-small 4.4s ease-in-out infinite; }
+.answer-options button { transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease; }
+.answer-options button:not(:disabled):hover { transform:translateY(-2px);box-shadow:0 8px 18px #6553a51a; }
+.answer-options button.chosen { animation:ll-pop .24s ease-out; }
+.answer-feedback { animation:ll-enter .35s var(--ll-motion-soft) both; }
+.answer-feedback.correct { animation:ll-pop .42s var(--ll-motion-soft) both; }
+.celebration-pop { animation:ll-pop .45s var(--ll-motion-soft) both; }
+.celebration-pop>span { display:inline-block; animation:ll-float 1.8s ease-in-out infinite,ll-glow 2s ease-in-out infinite; }
+.progress-track>span,.topic-progress-line span { background-image:linear-gradient(110deg,transparent 25%,#ffffff80 48%,transparent 70%);background-size:220% 100%;animation:ll-progress-shine 3.4s linear infinite; }
+.friend-card { animation:ll-enter .6s var(--ll-motion-soft) both; }
+.friend-card:nth-child(2){animation-delay:.12s}
+.friend-art .big-star { display:inline-block;animation:ll-float 3.6s ease-in-out infinite,ll-glow 3s ease-in-out infinite; }
+.friend-art .big-teddy { display:inline-block;animation:ll-float-small 4s ease-in-out infinite; }
+.topic-picker-star { animation:ll-float 4s ease-in-out infinite,ll-glow 3s ease-in-out infinite; }
+.topic-card { animation:ll-enter .48s var(--ll-motion-soft) both; }
+.focus-heading { animation:ll-enter .55s var(--ll-motion-soft) both; }
+.focus-lesson-panel { animation:ll-enter .65s .1s var(--ll-motion-soft) both; }
+.focus-lesson-illustration { animation:ll-float-small 4.5s ease-in-out infinite; }
+.focus-options button { transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.focus-options button:not(:disabled):hover { transform:translateY(-2px);box-shadow:0 7px 16px #5745a114; }
+.focus-options button.picked { animation:ll-pop .22s ease-out; }
+.focus-feedback,.focus-steps { animation:ll-enter .35s var(--ll-motion-soft) both; }
+button:focus-visible,a:focus-visible { outline-offset:4px; }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
+}
