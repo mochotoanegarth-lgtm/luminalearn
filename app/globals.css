@@ -243,3 +243,15 @@ footer{max-width:1200px;margin:auto;padding:22px 30px 30px;display:flex;align-it
 .focus-lesson-illustration .focus-subject-icon{font-size:42px}
 .focus-lesson-illustration:has(.teddy-tumi-art) .teddy-tumi-art{width:94px}
 \n.teddy-buddy .buddy-character svg,.big-teddy svg{display:block;width:100%;height:100%;max-height:150px}.teddy-buddy .buddy-character{display:block;width:104px;height:110px;font-size:0}.big-teddy{display:block;width:112px;height:112px;font-size:0}
+.stage-path-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px auto;max-width:900px}
+.stage-path-card{border:2px solid #e6e9f2;border-radius:22px;padding:22px 16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#25304a;cursor:pointer;box-shadow:0 8px 24px rgba(46,55,95,.08);transition:transform .2s,box-shadow .2s}
+.stage-path-card:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(46,55,95,.14)}
+.stage-path-card:disabled{opacity:.48;cursor:not-allowed;background:#f5f6fa}
+.stage-path-card>span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;background:#e8f1ff;color:#3564b7}
+.stage-path-card>b{font-size:21px}.stage-path-card>small{font-size:13px;color:#65718a;min-height:34px}.stage-path-card>em{font-size:12px;font-style:normal;font-weight:800;color:#3564b7}
+.stage-medium>span{background:#fff0cf;color:#9c6b13}.stage-hard>span{background:#ffe4e8;color:#b43c54}
+.stage-path-card.stage-done{border-color:#77c69a;background:#f2fff6}.stage-path-card.stage-done>span{background:#d9f5e2;color:#21834b}
+.stage-question-panel{max-width:850px;margin:22px auto;background:#fff;border:1px solid #e8ebf3;border-radius:24px;padding:clamp(16px,3vw,30px);box-shadow:0 12px 36px rgba(40,52,90,.08)}
+.stage-question-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#536078}.stage-question-top>b{color:#263451;font-size:18px}.stage-question-top>span{font-size:13px;font-weight:700}
+.stage-question-progress{height:9px;border-radius:20px;background:#edf0f6;overflow:hidden;margin-bottom:22px}.stage-question-progress>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7a9df5,#67c9b0);transition:width .25s}
+@media(max-width:650px){.stage-path-cards{grid-template-columns:1fr;gap:12px}.stage-path-card{padding:17px;display:grid;grid-template-columns:48px 1fr;column-gap:13px;text-align:left}.stage-path-card>span{grid-row:span 3}.stage-path-card>b,.stage-path-card>small,.stage-path-card>em{justify-self:start}.stage-path-card>small{min-height:0}.stage-question-top{flex-wrap:wrap}}
