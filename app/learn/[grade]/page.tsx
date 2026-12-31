@@ -25,10 +25,12 @@ function StagedFocusLesson({activity,subject,stages,onBack,onComplete}:{activity
  const [choice,setChoice]=useState("");
  const [done,setDone]=useState<StageName[]>([]);
  const [wrong,setWrong]=useState(false);
+ const [answered,setAnswered]=useState(false);
  const questions=stage?stages[stage]:[];
  const question=questions[index];
- function chooseStage(name:StageName){if(names.indexOf(name)>done.length)return;setStage(name);setIndex(0);setChoice("");setWrong(false);}
- function check(){if(!question||!choice)return;if(choice!==question.answer){setWrong(true);return;}if(index<questions.length-1){setIndex(v=>v+1);setChoice("");setWrong(false);return;}const next=[...done,stage!];setDone(next);setStage(null);setChoice("");setWrong(false);if(next.length===3)onComplete();}
+ function chooseStage(name:StageName){if(names.indexOf(name)>done.length)return;setStage(name);setIndex(0);setChoice("");setWrong(false);setAnswered(false);}
+ function check(){if(!question||!choice||answered)return;if(choice!==question.answer){setWrong(true);return;}setWrong(false);setAnswered(true);}
+ function nextQuestion(){if(!answered||!stage)return;if(index<questions.length-1){setIndex(v=>v+1);setChoice("");setWrong(false);setAnswered(false);return;}const next=[...done,stage];setDone(next);setStage(null);setIndex(0);setChoice("");setWrong(false);setAnswered(false);if(next.length===3)onComplete();}
  return <main className="topic-focus-world">
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
   <section className="focus-stage">
@@ -37,7 +39,7 @@ function StagedFocusLesson({activity,subject,stages,onBack,onComplete}:{activity
     <div className="stage-question-top"><button className="focus-back" onClick={()=>setStage(null)}>← Stages</button><b>{stage} stage</b><span>Question {index+1} of 10</span></div>
     <div className="stage-question-progress"><span style={{width:((index+1)*10)+"%"}}/></div>
     <section className="focus-explain"><span>💡 LEARNING CLUE</span><p>{question.tip}</p></section>
-    <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{question.prompt}</h2><div className="focus-options">{question.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);setWrong(false);}} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div><div className="focus-actions"><button className="button-primary" onClick={check} disabled={!choice}>Check my answer ✓</button></div>{wrong&&<div className="focus-feedback gentle"><b>💛 Good try!</b><p>Think about the learning clue and try another answer.</p></div>}</section>
+    <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{question.prompt}</h2><div className="focus-options">{question.options.map((option,i)=><button key={option} onClick={()=>{if(!answered){setChoice(option);setWrong(false);}}} disabled={answered} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div><div className="focus-actions">{!answered?<button className="button-primary" onClick={check} disabled={!choice}>Check my answer ✓</button>:<button className="button-primary" onClick={nextQuestion}>{index===questions.length-1?"Complete stage ✓":"Next question →"}</button>}</div>{wrong&&<div className="focus-feedback gentle"><b>💛 Good try!</b><p>Think about the learning clue and try another answer.</p></div>}{answered&&<div className="focus-feedback success"><b>🌟 Well done!</b><p>You got it right. Click {index===questions.length-1?"Complete stage":"Next question"} when you are ready.</p></div>}</section>
    </div>}
    <div className="focus-encouragement">💜 {done.length} of 3 stages completed. Keep going, little explorer!</div>
   </section>
