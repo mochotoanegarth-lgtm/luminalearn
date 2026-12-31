@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { activities, divisionByGrade, type Subject, type Activity } from "../../curriculum";
+import { getTopicStages, type TopicStages, type StageName } from "../../staged-questions";
 
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
 const subjects:{name:Subject;icon:string;desc:string;colour:string}[]=[
@@ -17,13 +18,41 @@ function TeddyTumi(){return <svg className="teddy-tumi-art" viewBox="0 0 220 220
 function AppleCountingScene(){return <div className="apple-counting-scene" role="img" aria-label="Three illustrated apples"><svg viewBox="0 0 360 130"><defs><linearGradient id="appleRed" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FF927D"/><stop offset="1" stopColor="#E43F55"/></linearGradient></defs>{[55,180,305].map((x,i)=><g key={x}><path d={"M"+x+" 37 Q"+(x-8)+" 18 "+(x+1)+" 8"} fill="none" stroke="#75503A" strokeWidth="5" strokeLinecap="round"/><path d={"M"+(x+1)+" 18 Q"+(x+18)+" 1 "+(x+31)+" 13 Q"+(x+18)+" 31 "+(x+1)+" 25"} fill="#70B77B"/><path d={"M"+x+" 32 C"+(x-30)+" 12 "+(x-49)+" 39 "+(x-43)+" 73 C"+(x-38)+" 106 "+(x-18)+" 116 "+x+" 107 C"+(x+18)+" 116 "+(x+39)+" 106 "+(x+43)+" 73 C"+(x+49)+" 39 "+(x+30)+" 12 "+x+" 32Z"} fill="url(#appleRed)"/><ellipse cx={x-16} cy="55" rx="7" ry="15" fill="white" opacity=".3"/><text x={x} y="128" textAnchor="middle" fontSize="11" fontWeight="700" fill="#7B7180">{i+1}</text></g>)}</svg></div>}
 function ShapeCountingScene(){return <div className="shape-counting-scene" role="img" aria-label="Circle, triangle, square and rectangle"><svg viewBox="0 0 360 140"><circle cx="48" cy="62" r="34" fill="#FFB84D" stroke="#E99A28" strokeWidth="4"/><path d="M137 23 L178 99 L96 99Z" fill="#79C8B4" stroke="#4DAA93" strokeWidth="4" strokeLinejoin="round"/><rect x="204" y="28" width="68" height="68" rx="9" fill="#A78BFA" stroke="#8066D7" strokeWidth="4"/><rect x="294" y="40" width="58" height="58" rx="9" fill="#F48DB5" stroke="#D96B98" strokeWidth="4"/><g fill="#625B78" fontSize="10" fontWeight="700" textAnchor="middle"><text x="48" y="128">CIRCLE</text><text x="137" y="128">TRIANGLE</text><text x="238" y="115">SQUARE</text><text x="323" y="115">RECTANGLE</text></g></svg></div>}
 
+function StagedFocusLesson({activity,subject,stages,onBack,onComplete}:{activity:Activity;subject:Subject;stages:TopicStages;onBack:()=>void;onComplete:()=>void}){
+ const names:StageName[]=["Easy","Medium","Hard"];
+ const [stage,setStage]=useState<StageName|null>(null);
+ const [index,setIndex]=useState(0);
+ const [choice,setChoice]=useState("");
+ const [done,setDone]=useState<StageName[]>([]);
+ const [wrong,setWrong]=useState(false);
+ const questions=stage?stages[stage]:[];
+ const question=questions[index];
+ function chooseStage(name:StageName){if(names.indexOf(name)>done.length)return;setStage(name);setIndex(0);setChoice("");setWrong(false);}
+ function check(){if(!question||!choice)return;if(choice!==question.answer){setWrong(true);return;}if(index<questions.length-1){setIndex(v=>v+1);setChoice("");setWrong(false);return;}const next=[...done,stage!];setDone(next);setStage(null);setChoice("");setWrong(false);if(next.length===3)onComplete();}
+ return <main className="topic-focus-world">
+  <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
+  <section className="focus-stage">
+   <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING JOURNEY</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">30 QUESTIONS · 3 STAGES</span></div>
+   {!stage?<><div className="stage-path-cards">{names.map((name,i)=>{const locked=i>done.length;return <button key={name} disabled={locked} onClick={()=>chooseStage(name)} className={"stage-path-card stage-"+name.toLowerCase()+(done.includes(name)?" stage-done":"")}><span>{done.includes(name)?"✓":i+1}</span><b>{name}</b><small>{i===0?"Build your confidence":i===1?"Use what you have learned":"Show what you have mastered"}</small><em>{done.includes(name)?"Completed":locked?"Complete the previous stage first":"10 questions"}</em></button>})}</div><div className="focus-teddy-cheer"><TeddyTumi/><span><b>Teddy Tumi says:</b> Take it one step at a time. You can do it!</span></div></>:<div className="stage-question-panel">
+    <div className="stage-question-top"><button className="focus-back" onClick={()=>setStage(null)}>← Stages</button><b>{stage} stage</b><span>Question {index+1} of 10</span></div>
+    <div className="stage-question-progress"><span style={{width:((index+1)*10)+"%"}}/></div>
+    <section className="focus-explain"><span>💡 LEARNING CLUE</span><p>{question.tip}</p></section>
+    <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{question.prompt}</h2><div className="focus-options">{question.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);setWrong(false);}} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div><div className="focus-actions"><button className="button-primary" onClick={check} disabled={!choice}>Check my answer ✓</button></div>{wrong&&<div className="focus-feedback gentle"><b>💛 Good try!</b><p>Think about the learning clue and try another answer.</p></div>}</section>
+   </div>}
+   <div className="focus-encouragement">💜 {done.length} of 3 stages completed. Keep going, little explorer!</div>
+  </section>
+ </main>;
+}
+
 function FocusLesson({activity,subject,onBack,onComplete}:{activity:Activity;subject:Subject;onBack:()=>void;onComplete:()=>void}){
+ const staged=getTopicStages(activity,subject);
  const [choice,setChoice]=useState("");const [attempts,setAttempts]=useState(0);
  const [result,setResult]=useState<"correct"|"wrong"|null>(null);const [showSteps,setShowSteps]=useState(false);
  const correct=choice===activity.answer;
  function check(){if(!choice||result==="correct")return;if(correct){setResult("correct");onComplete();return;}const next=attempts+1;setAttempts(next);setResult("wrong");if(next>=3)setShowSteps(true);}
  function retry(){setChoice("");setResult(null);}
  function readAloud(){if(typeof window==="undefined"||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const words=new SpeechSynthesisUtterance(`${activity.title}. ${activity.objective}. ${activity.tip}. ${activity.prompt}`);words.lang="en-ZA";words.rate=0.88;window.speechSynthesis.speak(words);}
+ if(staged)return <StagedFocusLesson activity={activity} subject={subject} stages={staged} onBack={onBack} onComplete={onComplete}/>;
  return <main className="topic-focus-world">
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
   <section className="focus-stage">
