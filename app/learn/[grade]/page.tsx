@@ -106,7 +106,7 @@ function FocusLesson({activity,subject,gradeIndex,onBack,onComplete}:{activity:A
 export default function GradeLearningPage(){
  const [completedKeys,setCompletedKeys]=useState<string[]>([]);
  const [trialMode,setTrialMode]=useState<boolean|null>(null);
- useEffect(()=>{try{setCompletedKeys(JSON.parse(localStorage.getItem("luminalearn-completed-topics")||"[]"));}catch{setCompletedKeys([]);}setTrialMode(new URLSearchParams(window.location.search).get("trial")==="1");const requestedSubject=new URLSearchParams(window.location.search).get("subject");if(requestedSubject==="English"||requestedSubject==="Science")setSubject(requestedSubject);},[]);
+ useEffect(()=>{try{setCompletedKeys(JSON.parse(localStorage.getItem("luminalearn-completed-topics")||"[]"));}catch{setCompletedKeys([]);}setTrialMode(new URLSearchParams(window.location.search).get("trial")==="1");const requestedSubject=new URLSearchParams(window.location.search).get("subject");if(window.location.pathname==="/learn/grade-r"&&(requestedSubject==="English"||requestedSubject==="Science"))setSubject(requestedSubject);},[]);
  const params=useParams<{grade:string}>();
  const gradeIndex=grades.findIndex(g=>g.toLowerCase().replace(" ","-")===params.grade);
  const grade=grades[gradeIndex]||"Grade 1";
