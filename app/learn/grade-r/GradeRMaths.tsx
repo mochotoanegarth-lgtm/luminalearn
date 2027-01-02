@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { gradeRMathsTopics, type GradeRChoice, type GradeRMathsTopic, type GradeRQuestion } from "../../../src/data/gradeR/maths";
+import Lumi from "../../components/Lumi";
 
 type SavedTopic = { completed: boolean; score: number; stars: number; updatedAt: string };
 type SavedProgress = Record<string, SavedTopic>;
@@ -21,7 +22,7 @@ function speak(text:string) {
   window.speechSynthesis.speak(utterance);
 }
 function LumiNote({text}:{text:string}) {
-  return <div className="gr-lumi-note"><motion.span aria-hidden="true" animate={{y:[0,-5,0],rotate:[0,7,-7,0]}} transition={{duration:2.4,repeat:Infinity}}>⭐</motion.span><p><b>Lumi says:</b> {text}</p></div>;
+  return <Lumi message={text} compact />;
 }
 function ChoiceButton({choice,index,selected,disabled,onClick}:{choice:GradeRChoice;index:number;selected:boolean;disabled:boolean;onClick:()=>void}) {
   return <motion.button type="button" whileTap={{scale:.96,rotate:/🔺|🟦|🟪|⚪|🟠/.test(choice.picture)?12:0}} whileHover={{y:-3}} disabled={disabled} onClick={onClick} className={"gr-choice"+(selected?" selected":"")}>
