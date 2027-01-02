@@ -58,6 +58,30 @@ function buildQuestions(id: string): GradeRQuestion[] {
   } else if(id==="ordinal"){
     const tasks:Array<[string,string,[string,string,string],string]>=[["Who is first in the taxi queue?","🚕 🚌 🚗 🚙",["Taxi","Bus","Car"],"Taxi"],["Which runner is third?","🥇 🥈 🥉 🏅",["First","Second","Third"],"Third"],["What comes after second?","1st 2nd ?",["Third","Fourth","First"],"Third"],["Which is fifth?","1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣",["Third","Fourth","Fifth"],"Fifth"],["Who is fourth?","🐻 🐼 🦁 🐸 🐵",["Bear","Frog","Monkey"],"Frog"]];
     for(let i=0;i<20;i++){const [p,pic,opts,ans]=tasks[i%5];add("tap-picture",p,[pic],[["o1"+i,opts[0],"🟢"],["o2"+i,opts[1],"🟡"],["o3"+i,opts[2],"🟣"]],ans,"Start at the first object and count its place in the line.");}
+  } else if(id==="colours-around-me"){
+    const tasks:Array<[string,string,string,[string,string,string],string]>=[
+      ["Find the red object.","🍎","apple",["Apple","Banana","Grass"],"Apple"],
+      ["What colour is the banana?","🍌","banana",["Yellow","Blue","Purple"],"Yellow"],
+      ["What colour is the taxi?","🚕","taxi",["Yellow","Green","Pink"],"Yellow"],
+      ["What colour is the grass?","🌿","grass",["Green","Red","Blue"],"Green"],
+      ["Which objects are red?","🍎 🍓","red objects",["Red","Blue","Yellow"],"Red"],
+      ["Find the yellow object.","🍌","banana",["Banana","Soccer ball","Blue book"],"Banana"],
+      ["Which group has only green things?","🌿 🥦","green things",["Grass and broccoli","Apple and strawberry","Banana and taxi"],"Grass and broccoli"],
+      ["What colour is the sky on a clear day?","☀️ 🌤️","sky",["Blue","Orange","Purple"],"Blue"],
+      ["Find the blue object.","🚌","blue bus",["Blue bus","Red apple","Yellow banana"],"Blue bus"],
+      ["Sort the red things.","🍓 🍎","red things",["Strawberry and apple","Banana and lemon","Grass and leaf"],"Strawberry and apple"],
+      ["What colour is a ripe tomato?","🍅","tomato",["Red","Blue","Black"],"Red"],
+      ["What colour is a lemon?","🍋","lemon",["Yellow","Purple","Green"],"Yellow"],
+      ["Which colour comes next: red, yellow, red, yellow?","🔴 🟡 🔴 🟡 ?","pattern",["Red","Blue","Green"],"Red"],
+      ["Which colour comes next: blue, green, blue, green?","🔵 🟢 🔵 🟢 ?","pattern",["Blue","Yellow","Red"],"Blue"],
+      ["Which colour comes next: red, red, blue, red, red, blue?","🔴 🔴 🔵 🔴 🔴 🔵 ?","pattern",["Red","Green","Yellow"],"Red"],
+      ["Find the green object.","🥦","broccoli",["Broccoli","Orange","Strawberry"],"Broccoli"],
+      ["What colour is an orange fruit?","🍊","orange fruit",["Orange","Blue","Pink"],"Orange"],
+      ["Which group has yellow things?","🍌 🌽","yellow things",["Banana and mielie","Grass and broccoli","Blue bus and sky"],"Banana and mielie"],
+      ["Put the same colours together. Which pair matches?","🔴 🔴","red pair",["Two red apples","Blue ball and yellow taxi","Green leaf and red apple"],"Two red apples"],
+      ["What colour is a strawberry?","🍓","strawberry",["Red","Purple","Blue"],"Red"]
+    ];
+    for(let i=0;i<20;i++){const [prompt,pic,label,opts,answer]=tasks[i];add("sort",prompt,[pic],[[`colour-a${i}`,opts[0],opts[0].toLowerCase().includes("red")?"🔴":opts[0].toLowerCase().includes("yellow")?"🟡":opts[0].toLowerCase().includes("green")?"🟢":opts[0].toLowerCase().includes("blue")?"🔵":"🟠"],[`colour-b${i}`,opts[1],"🟣"],[`colour-c${i}`,opts[2],"🟤"]],answer,"Look at the object. Think about its real colour.");}
   } else if(id==="stories"){
     const tasks:Array<[string,string,[string,string,string],string]>=[["There are 2 apples. Mum gives you 1 more. How many now?","🍎 🍎 ➜ 🍎",["2 apples","3 apples","4 apples"],"3 apples"],["You have 5 oranges and eat 1. How many are left?","🍊 🍊 🍊 🍊 🍊",["3 oranges","4 oranges","5 oranges"],"4 oranges"],["Two children have a ball each. One more child joins. How many balls?","⚽ ⚽ ➜ ⚽",["2 balls","3 balls","4 balls"],"3 balls"],["There are 4 taxis. One drives away. How many stay?","🚕 🚕 🚕 🚕",["2 taxis","3 taxis","4 taxis"],"3 taxis"],["You have 3 sweets and get 2 more. How many sweets?","🍬 🍬 🍬 ➜ 🍬 🍬",["4 sweets","5 sweets","3 sweets"],"5 sweets"]];
     for(let i=0;i<20;i++){const [p,pic,opts,ans]=tasks[i%5];add("story",p,[pic],[["a1"+i,opts[0],"🟢"],["a2"+i,opts[1],"🟡"],["a3"+i,opts[2],"🟣"]],ans,"Act out the story with your fingers or real objects.");}
@@ -112,6 +136,11 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
   {title:"First",sentence:"First means number one in a line or race.",picture:"🥇",alt:"Gold first-place medal"},
   {title:"Next places",sentence:"After first comes second, then third.",picture:"🥇 🥈 🥉",alt:"First second and third medals"},
   {title:"All five places",sentence:"We can name places from first all the way to fifth.",picture:"1st 2nd 3rd 4th 5th",alt:"Ordinal numbers first to fifth"}]),
+ topic("colours-around-me","Colours Around Me",1,"Identify, name, compare and sort familiar objects by colour; recognise simple repeating colour patterns.","🎨","sky",[
+  {title:"Meet the colours",sentence:"Red, yellow and blue are colours we see every day.",picture:"🍎 🍌 🚌",alt:"Red apple, yellow banana and blue bus"},
+  {title:"Look around you",sentence:"A taxi can be yellow, grass is green and an orange is orange.",picture:"🚕 🌿 🍊",alt:"Yellow taxi, green grass and orange fruit"},
+  {title:"Make a colour pattern",sentence:"Red, yellow, red, yellow. What colour comes next?",picture:"🔴 🟡 🔴 🟡",alt:"Red and yellow repeating pattern"}
+]),
  topic("stories","Simple Addition and Subtraction with Pictures up to 5",4,"Solve everyday joining and taking-away stories with concrete objects and pictures up to five; no formal number sentences.", "🍊","gold",[
   {title:"Join the groups",sentence:"Two apples and one more apple make a group of three.",picture:"🍎 🍎 ➜ 🍎",alt:"Two apples joined by one more"},
   {title:"Take some away",sentence:"Five oranges and one taken away leaves four oranges.",picture:"🍊 🍊 🍊 🍊 🍊",alt:"Five oranges"},
