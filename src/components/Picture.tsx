@@ -5,7 +5,7 @@ import Lumi from "../../app/components/Lumi";
 
 type PictureProps={name:string;label?:string;showLabel?:boolean;size?:number;className?:string};
 const WORD_PICTURES:Record<string,string>={
- apple:"🍎",apples:"🍎",orange:"🍊",oranges:"🍊",banana:"🍌",taxi:"🚕",bus:"🚌","soccer ball":"⚽","soccer balls":"⚽",ball:"⚽",balls:"⚽",elephant:"🐘",dog:"🐕",cat:"🐈",pig:"🐷",snake:"🐍",snake:"🐍",mielie:"🌽",corn:"🌽",pap:"🥣","school bag":"🎒",book:"📚",pencil:"✏️",lion:"🦁",goat:"🐐",fish:"🐟",rabbit:"🐇",hat:"🎩",moon:"🌙",sun:"☀️",star:"⭐",stars:"⭐",tree:"🌳",flower:"🌼",teddy:"🧸",basket:"🧺",box:"📦",egg:"🥚",jam:"🍓",van:"🚐",water:"💧",yoyo:"🪀",zebra:"🦓",queen:"👑",umbrella:"☂️",insect:"🐜",nest:"🪺",hand:"✋",nose:"👃",red:"",blue:"",yellow:"",green:"",purple:"",pink:""
+ apple:"🍎",apples:"🍎",orange:"🍊",oranges:"🍊",banana:"🍌",taxi:"🚕",bus:"🚌","soccer ball":"⚽","soccer balls":"⚽",ball:"⚽",balls:"⚽",elephant:"🐘",dog:"🐕",cat:"🐈",pig:"🐷",snake:"🐍",mielie:"🌽",corn:"🌽",pap:"🥣","school bag":"🎒",book:"📚",pencil:"✏️",lion:"🦁",goat:"🐐",fish:"🐟",rabbit:"🐇",hat:"🎩",moon:"🌙",sun:"☀️",star:"⭐",stars:"⭐",tree:"🌳",flower:"🌼",teddy:"🧸",basket:"🧺",box:"📦",egg:"🥚",jam:"🍓",van:"🚐",water:"💧",yoyo:"🪀",zebra:"🦓",queen:"👑",umbrella:"☂️",insect:"🐜",nest:"🪺",hand:"✋",nose:"👃",red:"",blue:"",yellow:"",green:"",purple:"",pink:""
 };
 const COLOURS:Record<string,string>={red:"#ff0000",blue:"#0000ff",yellow:"#ffff00",green:"#008000",purple:"#800080",pink:"#ff69b4",orange:"#ff8c00",black:"#000000",white:"#ffffff",brown:"#8b4513"};
 const EMOJI_WORDS:Record<string,string>=Object.fromEntries(Object.entries(WORD_PICTURES).filter(([,v])=>v).map(([k,v])=>[v,k]));
