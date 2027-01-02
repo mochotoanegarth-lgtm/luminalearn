@@ -160,10 +160,6 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
   {title:"A circle",sentence:"A circle is round and has no corners.",picture:"🟠",alt:"Orange circle"},
   {title:"A triangle",sentence:"A triangle has three straight sides and three corners.",picture:"🔺",alt:"Red triangle"},
   {title:"A square and rectangle",sentence:"A square has four equal sides; a rectangle has two long and two short sides.",picture:"🟪 ▭",alt:"Square and rectangle"}]),
- topic("position","Position: On/Under, In/Out, Front/Behind, Left/Right, Up/Down",3,"Use position and direction words to describe where objects are in relation to each other.", "📦","aqua",[
-  {title:"On, under, in and out",sentence:"On is above. Under is below. In is inside. Out is outside.",picture:"🧸 📦 ⚽ 🧺 🍎 🍊",alt:"Teddy on a box, ball under a box, apple in a basket and orange outside"},
-  {title:"Front and behind",sentence:"Front is the side nearest you. Behind is the side farther away.",picture:"🧒 🌳",alt:"Child in front of a tree and child behind a tree"},
-  {title:"Left, right, up and down",sentence:"Left is on your left. Right is on your right. Up is at the top. Down is at the bottom.",picture:"POSITION_DIRECTIONS",alt:"Large left, right, up and down arrows with L and R hand labels"}]),
  topic("measurement","Size and Measurement",3,"Compare familiar objects by size, length, height, mass and capacity using everyday language.", "📏","blue",[
   {title:"Big and small",sentence:"An elephant is big and an ant is small.",picture:"🐘 🐜",alt:"Big elephant and small ant"},
   {title:"Long and tall",sentence:"A bus is long and a tree can be tall.",picture:"🚌 🌳",alt:"Long bus and tall tree"},
