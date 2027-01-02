@@ -19,7 +19,8 @@ function makeQuestions(tasks:Task[],prefix:string):GradeRLanguageQuestion[]{
     const t=tasks[index%tasks.length];
     const choices=t.choices.map(([id,label,pic],i)=>choice(prefix+"-"+(index+1)+"-"+i,label,pic));
     const answerIndex=t.choices.findIndex(([id,label])=>id===t.answer||label===t.answer);
-    const correct=choices[answerIndex<0?0:answerIndex];
+    if(answerIndex<0) throw new Error(`Grade R English answer mismatch in ${prefix}, question ${index+1}: "${t.answer}" does not match any option.`);
+    const correct=choices[answerIndex];
     return {id:prefix+"-q"+(index+1),type:t.type,difficulty:index<7?"Easy":index<14?"Medium":"Challenge",prompt:t.prompt,picture:t.picture,choices,answer:correct.id,hint:t.hint,audioText:t.audioText};
   });
 }
