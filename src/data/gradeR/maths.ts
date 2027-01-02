@@ -118,4 +118,9 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
   {title:"Tell the story",sentence:"Use the pictures and your fingers to act out what happens.",picture:"🧒 🍬 🍬 🍬",alt:"Child with sweets"}])
 ];
 
+for (const lesson of gradeRMathsTopics) {
+  if (lesson.questions.length !== 20) throw new Error(`Grade R Maths topic ${lesson.id} must contain exactly 20 questions.`);
+  if (lesson.questions.some(question => question.choices.length !== 3)) throw new Error(`Every question in ${lesson.id} must have exactly three choices.`);
+}
+
 export const gradeRMathsQuestionCounts = gradeRMathsTopics.map(t => ({id:t.id,title:t.title,count:t.questions.length}));
