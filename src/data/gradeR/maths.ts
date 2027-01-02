@@ -186,6 +186,10 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
 for (const lesson of gradeRMathsTopics) {
   if (lesson.questions.length !== 20) throw new Error(`Grade R Maths topic ${lesson.id} must contain exactly 20 questions.`);
   if (lesson.questions.some(question => question.choices.length !== 3)) throw new Error(`Every question in ${lesson.id} must have exactly three choices.`);
+  for (const question of lesson.questions) {
+    if (new Set(question.choices.map(choice => choice.id)).size !== question.choices.length) throw new Error(`Duplicate answer option ID in ${lesson.id}/${question.id}.`);
+    if (!question.choices.some(choice => choice.id === question.answer || choice.label === question.answer)) throw new Error(`Answer key does not match any option in ${lesson.id}/${question.id}.`);
+  }
   // Position coordinate contract: LEFT x<33%, RIGHT x>66%, UP y<33%, DOWN y>66%; opposing objects must sit beyond the opposite 66%/33% boundary.
   if (lesson.id === "position") for (const question of lesson.questions) { const p=question.positionLayout; if (!p) throw new Error(`Missing position scene: ${question.id}`); if (p.axis === "horizontal" && ((p.target === "left" && !(p.targetX < 33 && p.otherX > 66)) || (p.target === "right" && !(p.targetX > 66 && p.otherX < 33)))) throw new Error(`Position coordinate mismatch: ${question.id}`); if (p.axis === "vertical" && ((p.target === "up" && !(p.targetY < 33 && p.otherY > 66)) || (p.target === "down" && !(p.targetY > 66 && p.otherY < 33)))) throw new Error(`Position coordinate mismatch: ${question.id}`); }
 }
