@@ -33,7 +33,7 @@ function ChoiceButton({choice,index,selected,disabled,onClick}:{choice:GradeRCho
 function CountingPicture({question,onCount,counted}:{question:GradeRQuestion;onCount:(index:number)=>void;counted:number[]}) {
   const reduce=useReducedMotion();
   return <div className="gr-counting-objects" aria-label="Tap each object to count it">
-    {question.picture.map((pic,i)=><motion.button key={i} type="button" aria-label={`Count object ${i+1}`} onClick={()=>onCount(i)} initial={{opacity:0,scale:.35,y:18}} animate={{opacity:1,scale:counted.includes(i)?[1,1.22,1]:1,y:0}} transition={{delay:reduce?0:i*.16,duration:reduce?.01:.35,type:"spring"}} className={counted.includes(i)?"counted":""}><span className="gr-count-number-above">{counted.includes(i)?i+1:""}</span><Picture name={pic} showLabel={false} size={88}/></motion.button>)}
+    {question.picture.map((pic,i)=><motion.button key={i} type="button" aria-label={`Count object ${i+1}`} onClick={()=>onCount(i)} initial={{opacity:0,scale:.35,y:18}} animate={{opacity:1,scale:counted.includes(i)?[1,1.22,1]:1,y:0}} transition={{delay:reduce?0:i*.16,duration:reduce?.01:.35,type:"spring"}} className={counted.includes(i)?"counted":""}><span className="gr-count-number-above">{counted.includes(i)?counted.indexOf(i)+1:""}</span><Picture name={pic} showLabel={false} size={88}/></motion.button>)}
     <span className="gr-count-number" aria-live="polite">{counted.length>0?counted.length:"Tap each one!"}</span>
   </div>;
 }
