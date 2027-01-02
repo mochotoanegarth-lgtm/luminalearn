@@ -538,3 +538,82 @@ h1{letter-spacing:-.5px}
  .topic-focus-world .focus-heading h1,.grade-world .topic-picker-hero h1{font-size:1.55rem}
  .topic-focus-world .focus-question h2{font-size:1.05rem}
 }
+
+
+/* Fix Lumi speech bubbles collapsing into vertical text inside Grade R lesson cards.
+   The global min-width reset was allowing this flex child to shrink to its
+   min-content width. Give the companion a full row and let the bubble use it. */
+.gr-maths-world .lumi-companion,
+.gr-language-world .lumi-companion{
+  display:flex;
+  flex-flow:row nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,2vw,16px);
+  width:min(100%,560px);
+  max-width:560px;
+  min-width:0;
+  margin:16px auto 22px;
+  grid-column:1 / -1;
+}
+.gr-maths-world .lumi-companion-star,
+.gr-language-world .lumi-companion-star{
+  display:block;
+  flex:0 0 clamp(52px,8vw,76px);
+  width:clamp(52px,8vw,76px);
+  min-width:clamp(52px,8vw,76px);
+  height:clamp(52px,8vw,76px);
+}
+.gr-maths-world .lumi-speech,
+.gr-language-world .lumi-speech{
+  display:block;
+  flex:1 1 0;
+  width:auto;
+  min-width:0;
+  max-width:100%;
+  padding:12px clamp(12px,2vw,18px);
+  white-space:normal;
+  writing-mode:horizontal-tb;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.gr-maths-world .lumi-speech p,
+.gr-language-world .lumi-speech p{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:3px 0 0;
+  white-space:normal;
+  writing-mode:horizontal-tb;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-align:center;
+  font-size:clamp(13px,1.7vw,16px);
+  line-height:1.4;
+}
+.gr-maths-world .lumi-speech small,
+.gr-language-world .lumi-speech small{
+  white-space:normal;
+  writing-mode:horizontal-tb;
+  text-align:center;
+}
+@media(max-width:420px){
+  .gr-maths-world .lumi-companion,
+  .gr-language-world .lumi-companion{
+    width:100%;
+    gap:8px;
+    margin:12px auto 18px;
+  }
+  .gr-maths-world .lumi-companion-star,
+  .gr-language-world .lumi-companion-star{
+    flex-basis:50px;
+    width:50px;
+    min-width:50px;
+    height:50px;
+  }
+  .gr-maths-world .lumi-speech,
+  .gr-language-world .lumi-speech{
+    padding:9px 11px;
+    border-width:2px;
+  }
+}
