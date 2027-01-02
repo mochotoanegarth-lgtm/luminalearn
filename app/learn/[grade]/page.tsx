@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { activities, divisionByGrade, type Subject, type Activity } from "../../curriculum";
 import { getTopicStages, type TopicStages, type StageName } from "../../staged-questions";
+import Lumi from "../../components/Lumi";
 
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
 const subjects:{name:Subject;icon:string;desc:string;colour:string}[]=[
@@ -35,6 +36,7 @@ function StagedFocusLesson({activity,subject,stages,onBack,onComplete}:{activity
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
   <section className="focus-stage">
    <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING JOURNEY</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">30 QUESTIONS · 3 STAGES</span></div>
+   <Lumi message="You have got this! Let’s take one question at a time." />
    {!stage?<><div className="stage-path-cards">{names.map((name,i)=>{const locked=i>done.length;return <button key={name} disabled={locked} onClick={()=>chooseStage(name)} className={"stage-path-card stage-"+name.toLowerCase()+(done.includes(name)?" stage-done":"")}><span>{done.includes(name)?"✓":i+1}</span><b>{name}</b><small>{i===0?"Build your confidence":i===1?"Use what you have learned":"Show what you have mastered"}</small><em>{done.includes(name)?"Completed":locked?"Complete the previous stage first":"10 questions"}</em></button>})}</div><div className="focus-teddy-cheer"><TeddyTumi/><span><b>Teddy Tumi says:</b> Take it one step at a time. You can do it!</span></div></>:<div className="stage-question-panel">
     <div className="stage-question-top"><button className="focus-back" onClick={()=>setStage(null)}>← Stages</button><b>{stage} stage</b><span>Question {index+1} of 10</span></div>
     <div className="stage-question-progress"><span style={{width:((index+1)*10)+"%"}}/></div>
@@ -59,6 +61,7 @@ function FocusLesson({activity,subject,onBack,onComplete}:{activity:Activity;sub
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
   <section className="focus-stage">
    <div className="focus-heading"><span className="eyebrow">🌟 YOUR LEARNING MOMENT</span><h1>{activity.title}</h1><p>{activity.objective}</p><span className="focus-badge">{activity.badge}</span><button className="read-aloud-button" onClick={readAloud}>🔊 Read this lesson aloud</button></div>
+   <Lumi message="Let’s learn together! Take your time and have a go." />
    <div className="focus-lesson-panel">
     <div className="focus-lesson-illustration">{activity.title.toLowerCase().includes("count")||activity.title.toLowerCase().includes("number matching")?<AppleCountingScene/>:activity.title.toLowerCase().includes("shape")?<ShapeCountingScene/>:<><span className="focus-subject-icon">{icons[subject]}</span><TeddyTumi/><small>LET'S LEARN TOGETHER</small></>}</div>
     <div className="focus-content">
@@ -67,7 +70,7 @@ function FocusLesson({activity,subject,onBack,onComplete}:{activity:Activity;sub
      <section className="focus-question"><span>🎯 YOUR TURN!</span><h2>{activity.prompt}</h2>
       <div className="focus-options">{activity.options.map((option,i)=><button key={option} onClick={()=>{setChoice(option);if(result==="wrong")setResult(null);}} disabled={result==="correct"} className={choice===option?"picked":""}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}</div>
       <div className="focus-actions"><button className="button-primary" onClick={check} disabled={!choice||result==="correct"}>Check my answer ✓</button>{result==="wrong"&&<button className="button-soft" onClick={retry}>Try again ↻</button>}</div>
-      {result==="correct"&&<div className="focus-feedback success"><b>🌟 AMAZING! YOU DID IT!</b><p>{activity.tip}</p><button className="button-primary" onClick={onBack}>Choose another topic →</button></div>}
+      {result==="correct"&&<div className="focus-feedback success"><Lumi message="Great job! You did it!" celebrate compact /><b>🌟 GREAT JOB! YOU DID IT!</b><p>{activity.tip}</p><button className="button-primary" onClick={onBack}>Choose another topic →</button></div>}
       {result==="wrong"&&<div className="focus-feedback gentle"><b>💛 Good try, little explorer!</b><p>{attempts<3?"That is not quite right yet. Try again — you have "+(3-attempts)+" "+(3-attempts===1?"try":"tries")+" before Lumi and Teddy show you the steps.":"Let's work through it together."}</p></div>}
       {showSteps&&<div className="step-by-step focus-steps"><h3>🪄 Let's solve it step by step</h3><ol><li><b>Read the question again.</b><span>Look for the important words, numbers or clues.</span></li><li><b>Try the activity.</b><span>{activity.tryIt}</span></li><li><b>Remember the learning clue.</b><span>{activity.tip}</span></li><li><b>Compare your choices.</b><span>Choose the answer that matches what you worked out. You can do it!</span></li></ol><button className="button-soft" onClick={retry}>I understand — try again</button></div>}
      </section>
