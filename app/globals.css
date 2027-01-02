@@ -424,3 +424,5 @@ h1{letter-spacing:-.5px}
 .gr-trace-reset{grid-column:1/-1;justify-self:center;border:0;border-radius:99px;padding:8px 15px;background:#f0eaff;color:#6348a8;font-weight:900;cursor:pointer}
 @media(max-width:420px){.gr-trace-card{grid-template-columns:1fr;justify-items:center}.gr-trace-letter{font-size:100px}.gr-trace-dots{width:155px;height:135px}.gr-language-speaker{width:100%;max-width:280px;min-height:56px}.gr-choice{min-height:124px}}
 @media(prefers-reduced-motion:reduce){.gr-language-speaker.is-speaking .gr-sound-wave i{animation:none!important;height:8px}}
+
+.gr-rhyme-pair{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px auto 15px;color:#6b50b1;font-weight:1000}.gr-rhyme-pair span{font-size:34px;filter:drop-shadow(0 3px 3px #7357d922)}.gr-rhyme-pair b{padding:8px 13px;border-radius:99px;background:#fff1b9;border:2px solid #f0d77a;font-size:13px}
