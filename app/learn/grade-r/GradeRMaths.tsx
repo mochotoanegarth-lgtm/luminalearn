@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { gradeRMathsTopics, type GradeRChoice, type GradeRMathsTopic, type GradeRQuestion } from "../../data/gradeR/maths";
+import { gradeRMathsTopics, type GradeRChoice, type GradeRMathsTopic, type GradeRQuestion } from "../../../src/data/gradeR/maths";
 
 type SavedTopic = { completed: boolean; score: number; stars: number; updatedAt: string };
 type SavedProgress = Record<string, SavedTopic>;
@@ -86,7 +86,7 @@ export default function GradeRMaths() {
   const skillText=useMemo(()=>topic?topic.capsFocus:"", [topic]);
 
   if(!topic)return <main className="gr-maths-world">
-    <header className="gr-maths-header"><a href="/" className="gr-maths-brand">✦ LuminaLearn <small>GRADE R MATHS</small></a><span>🌈 Play, count and shine!</span></header>
+    <header className="gr-maths-header"><a href="/" className="gr-maths-brand">✦ LuminaLearn <small>GRADE R MATHS</small></a><span>🌈 Play, count and shine!</span><nav className="gr-subject-links"><a href="/learn/grade-r?subject=English">English</a><a href="/learn/grade-r?subject=Science">Science</a></nav></header>
     <section className="gr-maths-hero"><div><span className="gr-eyebrow">🌟 LITTLE EXPLORERS · AGE 5–6</span><h1>Maths is an <em>adventure!</em></h1><p>Let’s learn with Lumi. Choose a topic, explore the pictures and have fun with numbers.</p><LumiNote text="We can learn one little step at a time. Ready?" /></div><div className="gr-hero-art" aria-hidden="true"><motion.span animate={{y:[0,-10,0],rotate:[-5,5,-5]}} transition={{duration:3,repeat:Infinity}}>⭐</motion.span><span>🍎</span><span>⚽</span><span>🔺</span></div></section>
     <section className="gr-topic-area"><div className="gr-topic-heading"><div><span className="gr-eyebrow">YOUR LEARNING PATH</span><h2>Choose a maths lesson</h2><p>12 topics · 20 questions in every topic</p></div><div className="gr-progress-pill">⭐ {progressCount} / 12 mastered</div></div>
       <div className="gr-topic-grid">{gradeRMathsTopics.map((item,i)=>{const result=saved[item.id];return <motion.button type="button" key={item.id} className={`gr-topic-card gr-${item.colour}`} onClick={()=>openTopic(item)} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:Math.min(i*.035,.4)}} whileHover={{y:-4}} whileTap={{scale:.98}}>
