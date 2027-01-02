@@ -341,3 +341,18 @@ h1{letter-spacing:-.5px}
 .lesson-next-button{min-height:60px;min-width:min(260px,100%);padding:14px 28px;font-size:20px;border-radius:22px}
 .focus-finish-card .lumi-companion{margin:4px auto 12px}
 @media(max-width:640px){.lesson-path{padding:12px 14px;margin:6px auto 18px}.lesson-path-star{font-size:20px}.lesson-finish-screen,.focus-finish-card{border-radius:25px;padding:22px 16px}.lesson-next-button{width:100%}}
+
+
+/* Optional embedded video lessons */
+.video-lesson-card{width:min(900px,100%);margin:20px auto 26px;padding:clamp(16px,3vw,25px);border:3px solid #d9ccff;border-radius:30px;background:linear-gradient(145deg,#fffdf5,#f0f8ff);box-shadow:0 9px 0 #7357d91a}
+.video-lesson-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.video-lesson-heading h2{margin:4px 0 0;color:#674bc0;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(24px,4vw,34px)}
+.video-lesson-heading .lumi-companion{margin:0;max-width:230px}
+.video-lesson-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:4px solid #fff;border-radius:24px;background:#29213f;box-shadow:0 7px 0 #d8cafa}
+.video-lesson-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-chapters{margin:18px 0 15px}.video-chapters>b{display:block;margin-bottom:10px;color:#51417f;font-weight:1000}
+.video-chapters>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.video-chapters button{min-height:50px;padding:10px;border:2px solid #d9ccff;border-radius:16px;background:#fff;color:#5e4a9b;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #d9ccff}
+.video-chapters button.active{background:#fff1a9;border-color:#e9c94e;color:#674b9b}
+.video-try-button{min-height:56px;width:100%;border-radius:19px;font-size:19px}
+@media(max-width:600px){.video-lesson-heading{align-items:flex-start}.video-lesson-heading .lumi-companion{max-width:155px}.video-chapters>div{grid-template-columns:1fr}.video-chapters button{min-height:46px}.video-lesson-frame{border-radius:18px}}
