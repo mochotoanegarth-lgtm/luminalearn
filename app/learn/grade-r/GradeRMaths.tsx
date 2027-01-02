@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { gradeRMathsTopics, type GradeRChoice, type GradeRMathsTopic, type GradeRQuestion } from "../../../src/data/gradeR/maths";
-import Lumi from "../../components/Lumi";\nimport Picture from "../../../src/components/Picture";
+import Lumi from "../../components/Lumi";
+import Picture from "../../../src/components/Picture";
 
 type SavedTopic = { completed: boolean; score: number; stars: number; updatedAt: string };
 type SavedProgress = Record<string, SavedTopic>;
