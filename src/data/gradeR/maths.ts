@@ -59,7 +59,7 @@ function buildQuestions(id: string): GradeRQuestion[] {
     const tasks:Array<[string,string,[string,string,string],string]>=[["Who is first in the taxi queue?","🚕 🚌 🚗 🚙",["Taxi","Bus","Car"],"Taxi"],["Which runner is third?","🥇 🥈 🥉 🏅",["First","Second","Third"],"Third"],["What comes after second?","1st 2nd ?",["Third","Fourth","First"],"Third"],["Which is fifth?","1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣",["Third","Fourth","Fifth"],"Fifth"],["Who is fourth?","🐻 🐼 🦁 🐸 🐵",["Bear","Frog","Monkey"],"Frog"]];
     for(let i=0;i<20;i++){const [p,pic,opts,ans]=tasks[i%5];add("tap-picture",p,[pic],[["o1"+i,opts[0],"🟢"],["o2"+i,opts[1],"🟡"],["o3"+i,opts[2],"🟣"]],ans,"Start at the first object and count its place in the line.");}
   } else if(id==="stories"){
-    const tasks:Array<[string,string,[string,string,string],string]>=[["There are 2 apples. Mum gives you 1 more. How many now?","🍎 🍎 ➕ 🍎",["2 apples","3 apples","4 apples"],"3 apples"],["You have 5 oranges and eat 1. How many are left?","🍊 🍊 🍊 🍊 🍊",["3 oranges","4 oranges","5 oranges"],"4 oranges"],["Two children have a ball each. One more child joins. How many balls?","⚽ ⚽ ➕ ⚽",["2 balls","3 balls","4 balls"],"3 balls"],["There are 4 taxis. One drives away. How many stay?","🚕 🚕 🚕 🚕",["2 taxis","3 taxis","4 taxis"],"3 taxis"],["You have 3 sweets and get 2 more. How many sweets?","🍬 🍬 🍬 ➕ 🍬 🍬",["4 sweets","5 sweets","3 sweets"],"5 sweets"]];
+    const tasks:Array<[string,string,[string,string,string],string]>=[["There are 2 apples. Mum gives you 1 more. How many now?","🍎 🍎 ➜ 🍎",["2 apples","3 apples","4 apples"],"3 apples"],["You have 5 oranges and eat 1. How many are left?","🍊 🍊 🍊 🍊 🍊",["3 oranges","4 oranges","5 oranges"],"4 oranges"],["Two children have a ball each. One more child joins. How many balls?","⚽ ⚽ ➜ ⚽",["2 balls","3 balls","4 balls"],"3 balls"],["There are 4 taxis. One drives away. How many stay?","🚕 🚕 🚕 🚕",["2 taxis","3 taxis","4 taxis"],"3 taxis"],["You have 3 sweets and get 2 more. How many sweets?","🍬 🍬 🍬 ➜ 🍬 🍬",["4 sweets","5 sweets","3 sweets"],"5 sweets"]];
     for(let i=0;i<20;i++){const [p,pic,opts,ans]=tasks[i%5];add("story",p,[pic],[["a1"+i,opts[0],"🟢"],["a2"+i,opts[1],"🟡"],["a3"+i,opts[2],"🟣"]],ans,"Act out the story with your fingers or real objects.");}
   }
   return rows.map((r,i)=>make("q"+(i+1),r[0],r[1],r[2],r[3],r[4],r[5]));
@@ -113,7 +113,7 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
   {title:"Next places",sentence:"After first comes second, then third.",picture:"🥇 🥈 🥉",alt:"First second and third medals"},
   {title:"All five places",sentence:"We can name places from first all the way to fifth.",picture:"1st 2nd 3rd 4th 5th",alt:"Ordinal numbers first to fifth"}]),
  topic("stories","Simple Addition and Subtraction with Pictures up to 5",4,"Solve everyday joining and taking-away stories with concrete objects and pictures up to five; no formal number sentences.", "🍊","gold",[
-  {title:"Join the groups",sentence:"Two apples and one more apple make a group of three.",picture:"🍎 🍎 ➕ 🍎",alt:"Two apples joined by one more"},
+  {title:"Join the groups",sentence:"Two apples and one more apple make a group of three.",picture:"🍎 🍎 ➜ 🍎",alt:"Two apples joined by one more"},
   {title:"Take some away",sentence:"Five oranges and one taken away leaves four oranges.",picture:"🍊 🍊 🍊 🍊 🍊",alt:"Five oranges"},
   {title:"Tell the story",sentence:"Use the pictures and your fingers to act out what happens.",picture:"🧒 🍬 🍬 🍬",alt:"Child with sweets"}])
 ];
