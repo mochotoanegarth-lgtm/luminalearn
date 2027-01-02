@@ -402,3 +402,25 @@ h1{letter-spacing:-.5px}
 @media(prefers-reduced-motion:reduce){.gr-maths-world *{scroll-behavior:auto!important}}
 
 .gr-question-card{overflow:hidden}.gr-correct-burst{position:absolute;z-index:4;left:50%;top:155px;pointer-events:none;width:1px;height:1px}.gr-correct-burst span{position:absolute;left:0;top:0;font-size:23px;filter:drop-shadow(0 2px 3px #e2bd4b88)}
+
+
+/* Grade R English Home Language and phonics additions */
+.gr-language-hero{background:linear-gradient(120deg,#e9fff5,#f1eaff 58%,#fff3d9)}
+.gr-language-learn-picture{font-size:clamp(48px,9vw,82px);letter-spacing:5px}
+.gr-language-question-picture{min-height:120px;font-size:clamp(35px,7vw,62px)}
+.gr-language-speaker{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 14px;min-height:52px;padding:12px 18px;touch-action:manipulation}
+.gr-language-speaker.is-speaking{background:#fff1b9;border-color:#edce62;color:#76539e}
+.gr-sound-wave{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;width:29px}
+.gr-sound-wave i{display:block;width:3px;height:6px;border-radius:5px;background:currentColor;transform-origin:center;opacity:.65}
+.gr-language-speaker.is-speaking .gr-sound-wave i{animation:gr-sound-wave .65s ease-in-out infinite alternate}
+.gr-language-speaker.is-speaking .gr-sound-wave i:nth-child(2){animation-delay:.12s}.gr-language-speaker.is-speaking .gr-sound-wave i:nth-child(3){animation-delay:.24s}.gr-language-speaker.is-speaking .gr-sound-wave i:nth-child(4){animation-delay:.36s}.gr-language-speaker.is-speaking .gr-sound-wave i:nth-child(5){animation-delay:.48s}
+@keyframes gr-sound-wave{from{height:5px;opacity:.55}to{height:21px;opacity:1}}
+.gr-trace-card{position:relative;width:min(360px,100%);margin:16px auto;padding:12px;border:2px solid #d9cef8;border-radius:22px;background:linear-gradient(145deg,#fff,#f5f0ff);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.gr-trace-letter{font:900 clamp(100px,20vw,150px)/1 Fredoka,Nunito,sans-serif;color:#8b70d7;text-shadow:3px 4px 0 #e8defb}
+.gr-trace-dots{position:relative;width:140px;height:140px;border:2px dashed #d9cef8;border-radius:18px;background:#fff}
+.gr-trace-dots button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border:2px solid #b9a6eb;border-radius:50%;background:#fff;color:#694bb3;font-weight:1000;cursor:pointer;touch-action:manipulation}
+.gr-trace-dots button.done{background:#dff8e9;border-color:#8bd2a6;color:#26734c}
+.gr-trace-card>small{grid-column:1/-1;color:#6d5a99;font-weight:900}
+.gr-trace-reset{grid-column:1/-1;justify-self:center;border:0;border-radius:99px;padding:8px 15px;background:#f0eaff;color:#6348a8;font-weight:900;cursor:pointer}
+@media(max-width:420px){.gr-trace-card{grid-template-columns:1fr;justify-items:center}.gr-trace-letter{font-size:100px}.gr-trace-dots{width:155px;height:135px}.gr-language-speaker{width:100%;max-width:280px;min-height:56px}.gr-choice{min-height:124px}}
+@media(prefers-reduced-motion:reduce){.gr-language-speaker.is-speaking .gr-sound-wave i{animation:none!important;height:8px}}
