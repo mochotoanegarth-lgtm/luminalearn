@@ -479,3 +479,62 @@ h1{letter-spacing:-.5px}
 .gr-position-question-scene .position-ball{filter:drop-shadow(0 5px 3px #24334a25)}
 .gr-position-coordinate-check{display:none}
 @media(max-width:600px){.gr-maths-world .gr-choice,.gr-language-world .gr-choice{min-height:142px;padding:10px 5px}.gr-maths-world .gr-choice b,.gr-language-world .gr-choice b{font-size:22px;line-height:1.4}.gr-maths-world .gr-question-card h2,.gr-language-world .gr-question-card h2{font-size:24px;line-height:1.4}.gr-maths-world .gr-active-heading h1,.gr-language-world .gr-active-heading h1{font-size:32px}.gr-position-question-scene{height:205px;padding:5px}.gr-position-arrow{min-height:98px}.gr-position-hands{gap:14px}}
+
+
+/* Responsive type and layout safety for Grade R and Grade 1 lessons.
+   Keep every text block inside its card on phones, tablets and desktop frames. */
+.gr-maths-world,.gr-language-world,.grade-world,.topic-focus-world{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+.gr-maths-world *,.gr-language-world *,.grade-world *,.topic-focus-world *{min-width:0;box-sizing:border-box}
+.gr-maths-world h1,.gr-maths-world h2,.gr-maths-world h3,.gr-language-world h1,.gr-language-world h2,.gr-language-world h3,
+.grade-world h1,.grade-world h2,.grade-world h3,.topic-focus-world h1,.topic-focus-world h2,.topic-focus-world h3{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.gr-maths-world .gr-active-heading h1,.gr-language-world .gr-active-heading h1,
+.gr-maths-world .gr-topic-heading h2,.gr-language-world .gr-topic-heading h2,
+.gr-maths-world .gr-finish-card h1,.gr-language-world .gr-finish-card h1{font-size:clamp(1.55rem,4.4vw,2.45rem);line-height:1.16;letter-spacing:normal}
+.gr-maths-world .gr-question-card h2,.gr-language-world .gr-question-card h2{font-size:clamp(1.15rem,3.5vw,1.65rem);line-height:1.28;letter-spacing:normal}
+.gr-maths-world .gr-topic-card h3,.gr-language-world .gr-topic-card h3{font-size:clamp(1.15rem,2.8vw,1.65rem);line-height:1.2}
+.gr-maths-world .gr-choice,.gr-language-world .gr-choice{width:100%;min-width:0;max-width:100%;height:auto;min-height:118px;padding:clamp(6px,1.5vw,12px);white-space:normal;overflow-wrap:anywhere}
+.gr-maths-world .gr-choice b,.gr-language-world .gr-choice b{font-size:clamp(.9rem,2.2vw,1.2rem);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.gr-maths-world .gr-primary-button,.gr-language-world .gr-primary-button,
+.gr-maths-world .gr-speaker-button,.gr-language-world .gr-speaker-button{max-width:100%;font-size:clamp(.9rem,2.4vw,1.15rem);line-height:1.25;padding:12px 16px;white-space:normal;overflow-wrap:anywhere}
+.gr-maths-world .gr-learn-card p,.gr-language-world .gr-learn-card p,
+.gr-maths-world .gr-question-card p,.gr-language-world .gr-question-card p,
+.gr-maths-world .gr-active-heading p,.gr-language-world .gr-active-heading p{font-size:clamp(.9rem,2.3vw,1.1rem);line-height:1.5;overflow-wrap:anywhere}
+.gr-maths-world .gr-question-card,.gr-language-world .gr-question-card,
+.gr-maths-world .gr-learn-card,.gr-language-world .gr-learn-card,
+.gr-maths-world .gr-topic-card,.gr-language-world .gr-topic-card,
+.topic-focus-world .focus-question,.topic-focus-world .focus-lesson-panel,
+.grade-world .topic-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.topic-focus-world .focus-stage,.grade-world .topic-selection-section{width:min(100%,1120px);min-width:0}
+.topic-focus-world .focus-heading h1,.grade-world .topic-picker-hero h1{font-size:clamp(1.65rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:normal;overflow-wrap:anywhere}
+.topic-focus-world .focus-heading p,.grade-world .topic-picker-hero p{font-size:clamp(.9rem,2.2vw,1.1rem);line-height:1.5;overflow-wrap:anywhere}
+.topic-focus-world .focus-question h2{font-size:clamp(1.1rem,3.2vw,1.65rem);line-height:1.3;overflow-wrap:anywhere}
+.topic-focus-world .focus-options button{min-width:0;max-width:100%;height:auto;min-height:54px;padding:12px;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:clamp(.88rem,2vw,1rem);line-height:1.35}
+.topic-focus-world .focus-options button b{flex:0 0 28px;font-size:clamp(.9rem,2vw,1rem)}
+.topic-focus-world .focus-explain p,.topic-focus-world .focus-practice p{font-size:clamp(.9rem,2.1vw,1.05rem);line-height:1.5;overflow-wrap:anywhere}
+.grade-world .topic-card-copy{min-width:0;max-width:100%}
+.grade-world .topic-card-copy b{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.25;overflow-wrap:anywhere}
+.grade-world .topic-card-copy em,.grade-world .topic-card-arrow{font-size:clamp(.78rem,1.8vw,.95rem);line-height:1.4;overflow-wrap:anywhere}
+.grade-world .topic-card-arrow{white-space:normal}
+.topic-focus-world .focus-topbar,.grade-world .grade-topbar{flex-wrap:wrap;gap:10px}
+.topic-focus-world .focus-topbar>* ,.grade-world .grade-topbar>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .gr-maths-world .gr-topic-grid,.gr-language-world .gr-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gr-maths-world .gr-choice-grid,.gr-language-world .gr-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gr-maths-world .gr-choice,.gr-language-world .gr-choice{min-height:108px;padding:7px 5px}
+ .gr-maths-world .gr-choice-picture,.gr-language-world .gr-choice-picture{min-height:68px}
+ .gr-maths-world .gr-choice-picture .ll-picture-art,.gr-language-world .gr-choice-picture .ll-picture-art{width:clamp(52px,17vw,76px);height:clamp(52px,17vw,76px);min-width:0;min-height:0}
+ .gr-maths-world .gr-choice b,.gr-language-world .gr-choice b{font-size:clamp(.82rem,3vw,1rem)}
+ .gr-maths-world .gr-primary-button,.gr-language-world .gr-primary-button{width:100%;min-height:46px}
+ .gr-maths-world .gr-position-hands,.gr-language-world .gr-position-hands{flex-wrap:wrap}
+ .topic-focus-world .focus-options{grid-template-columns:1fr}
+ .topic-focus-world .focus-options button{width:100%}
+ .grade-world .topic-card{gap:10px;padding:13px}
+}
+@media(max-width:390px){
+ .gr-maths-world .gr-topic-grid,.gr-language-world .gr-topic-grid{grid-template-columns:1fr}
+ .gr-maths-world .gr-choice-grid,.gr-language-world .gr-choice-grid{grid-template-columns:1fr 1fr}
+ .gr-maths-world .gr-question-picture,.gr-language-world .gr-question-picture{gap:8px}
+ .gr-maths-world .gr-question-picture .ll-picture-art,.gr-language-world .gr-question-picture .ll-picture-art{width:clamp(48px,14vw,62px);height:clamp(48px,14vw,62px)}
+ .topic-focus-world .focus-heading h1,.grade-world .topic-picker-hero h1{font-size:1.55rem}
+ .topic-focus-world .focus-question h2{font-size:1.05rem}
+}
