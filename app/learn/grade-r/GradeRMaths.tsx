@@ -25,9 +25,9 @@ function speak(text:string) {
 function LumiNote({text}:{text:string}) {
   return <Lumi message={text} compact />;
 }
-function ChoiceButton({choice,index,selected,disabled,onClick}:{choice:GradeRChoice;index:number;selected:boolean;disabled:boolean;onClick:()=>void}) {
+function ChoiceButton({choice,index,selected,disabled,showLabel=true,onClick}:{choice:GradeRChoice;index:number;selected:boolean;disabled:boolean;showLabel?:boolean;onClick:()=>void}) {
   return <motion.button type="button" whileTap={{scale:.96,rotate:/🔺|🟦|🟪|⚪|🟠/.test(choice.picture)?12:0}} whileHover={{y:-3}} disabled={disabled} onClick={onClick} className={"gr-choice"+(selected?" selected":"")}>
-    <span className="gr-choice-picture"><Picture name={choice.picture} label={choice.label} size={92}/></span><b>{choice.label}</b><small>{String.fromCharCode(65+index)}</small>
+    <span className="gr-choice-picture"><Picture name={choice.picture} label={choice.label} showLabel={showLabel} size={92}/></span>{showLabel&&<b>{choice.label}</b>}<small>{String.fromCharCode(65+index)}</small>
   </motion.button>;
 }
 function CountingPicture({question,onCount,counted}:{question:GradeRQuestion;onCount:(index:number)=>void;counted:number[]}) {
