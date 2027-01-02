@@ -318,3 +318,166 @@ h1{letter-spacing:-.5px}
 @media(min-width:681px) and (max-width:980px){.hero{padding-left:26px;padding-right:26px;gap:15px}.topbar{padding:0 22px}.topbar nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){.lumi-companion-star,.lumi-companion,.button-primary,.button-soft{animation:none!important;transition:none!important}}
 
+
+
+/* Final responsive alignment pass: keep all lesson copy horizontal and inside
+   its own card on phone, tablet and desktop viewports. */
+:root {
+  --ll-ink: #34265f;
+  --ll-purple: #7654d6;
+  --ll-sky: #e8f7ff;
+  --ll-cream: #fffaf0;
+  --ll-mint: #a9edcb;
+  --ll-sun: #ffe16b;
+  --ll-coral: #ff9a87;
+}
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+body { font-family:'Nunito',system-ui,sans-serif; color:var(--ll-ink); }
+h1,h2,h3,h4,.brand b,.grade-brand b,.focus-heading h1,.topic-picker-hero h1 {
+  font-family:'Fredoka','Nunito',system-ui,sans-serif;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.world,.grade-world,.topic-focus-world,.trial-world { min-width:0; width:100%; }
+.topic-focus-world .focus-stage,
+.topic-focus-world .focus-lesson-panel,
+.topic-focus-world .stage-question-panel,
+.topic-focus-world .focus-question,
+.topic-focus-world .focus-options,
+.grade-world .topic-selection-section,
+.grade-world .topic-card,
+.world .hero-copy { min-width:0; max-width:100%; }
+.topic-focus-world .focus-stage { width:min(100% - 28px, 1040px); margin-inline:auto; }
+.topic-focus-world .focus-heading h1,
+.grade-world .topic-picker-hero h1,
+.world .hero h1 {
+  max-width:100%;
+  font-size:clamp(2rem,6vw,4.5rem);
+  line-height:1.08;
+  letter-spacing:normal;
+  overflow-wrap:anywhere;
+}
+.topic-focus-world .focus-heading p,
+.topic-focus-world .focus-explain p,
+.topic-focus-world .focus-practice p,
+.topic-focus-world .focus-feedback p,
+.grade-world .topic-card-copy em {
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+/* Lumi is a fixed star column plus a flexible speech column; never let flex
+   shrink the bubble to the width of a single letter. */
+.lumi-companion,
+.lumi-companion.lumi-compact,
+.topic-focus-world .lumi-companion,
+.world .lumi-companion,
+.grade-world .lumi-companion {
+  display:grid !important;
+  grid-template-columns:clamp(48px,7vw,68px) minmax(0,1fr) !important;
+  align-items:center !important;
+  justify-content:initial !important;
+  gap:clamp(8px,1.6vw,14px) !important;
+  width:min(100%,560px) !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:16px auto 20px !important;
+}
+.lumi-companion .lumi-companion-star {
+  display:block;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  max-width:68px !important;
+  flex:none !important;
+  justify-self:center;
+}
+.lumi-companion .lumi-speech {
+  display:block !important;
+  position:relative;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box;
+  padding:clamp(10px,2vw,14px) clamp(12px,2.4vw,18px) !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  overflow-wrap:break-word !important;
+  word-break:normal !important;
+  hyphens:none !important;
+}
+.lumi-companion .lumi-speech small {
+  display:block;
+  white-space:nowrap !important;
+  word-break:keep-all !important;
+  font-size:10px;
+  line-height:1.3;
+}
+.lumi-companion .lumi-speech p {
+  display:block;
+  width:100% !important;
+  min-width:0 !important;
+  margin:4px 0 0 !important;
+  font-family:'Nunito',system-ui,sans-serif;
+  font-size:clamp(13px,2vw,16px) !important;
+  font-weight:900;
+  line-height:1.45 !important;
+  text-align:left;
+  white-space:normal !important;
+  overflow-wrap:break-word !important;
+  word-break:normal !important;
+  hyphens:none !important;
+}
+.topic-focus-world .focus-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.topic-focus-world .focus-options button {
+  display:flex; align-items:center; gap:10px;
+  width:100%; min-width:0; max-width:100%;
+  min-height:58px; height:auto; padding:12px 14px;
+  white-space:normal; overflow-wrap:anywhere; word-break:normal;
+  line-height:1.35; text-align:left;
+}
+.topic-focus-world .focus-options button b { flex:0 0 30px; }
+.topic-focus-world .focus-question h2 { font-size:clamp(1.15rem,3.2vw,1.7rem); line-height:1.3; overflow-wrap:anywhere; }
+.topic-focus-world .focus-topbar,.grade-world .grade-topbar { flex-wrap:wrap; gap:10px; }
+.topic-focus-world .focus-topbar > *, .grade-world .grade-topbar > * { min-width:0; max-width:100%; }
+.grade-world .topic-card { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; }
+.grade-world .topic-card-copy { min-width:0; }
+.grade-world .topic-card-copy b,.grade-world .topic-card-copy em { display:block; white-space:normal; overflow-wrap:anywhere; }
+.button-primary,.button-soft,.top-cta,.focus-back,.stage-path-card,.topic-card,.grade-card,.subject-card,.answer-options button,.focus-options button,.read-aloud-button {
+  border-radius:22px;
+  min-height:50px;
+  touch-action:manipulation;
+}
+@media(max-width:640px) {
+  .topic-focus-world .focus-stage { width:calc(100% - 24px); }
+  .lumi-companion,.lumi-companion.lumi-compact,.topic-focus-world .lumi-companion,
+  .world .lumi-companion,.grade-world .lumi-companion {
+    grid-template-columns:48px minmax(0,1fr) !important;
+    gap:8px !important;
+    width:100% !important;
+    margin:12px auto 16px !important;
+  }
+  .lumi-companion .lumi-companion-star { width:48px !important; max-width:48px !important; }
+  .lumi-companion .lumi-speech { padding:10px 12px !important; border-width:2px !important; }
+  .lumi-companion .lumi-speech p { font-size:13px !important; line-height:1.4 !important; }
+  .topic-focus-world .focus-options { grid-template-columns:1fr; gap:9px; }
+  .topic-focus-world .focus-options button { min-height:54px; padding:11px 12px; }
+  .grade-world .topic-card { grid-template-columns:42px minmax(0,1fr); }
+  .grade-world .topic-card-arrow { grid-column:2; justify-self:start; white-space:normal; }
+  .hero { grid-template-columns:1fr; }
+  .hero h1 { font-size:clamp(2.8rem,12vw,4.2rem); }
+}
+@media(max-width:360px) {
+  .lumi-companion,.lumi-companion.lumi-compact,.topic-focus-world .lumi-companion,
+  .world .lumi-companion,.grade-world .lumi-companion {
+    grid-template-columns:42px minmax(0,1fr) !important;
+    gap:7px !important;
+  }
+  .lumi-companion .lumi-companion-star { width:42px !important; max-width:42px !important; }
+  .lumi-companion .lumi-speech p { font-size:12px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lumi-companion,.lumi-companion-star,.grade-card,.subject-card,.topic-card,.lesson-card {
+    animation:none !important; transition:none !important;
+  }
+}
