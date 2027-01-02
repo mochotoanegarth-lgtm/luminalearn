@@ -318,3 +318,26 @@ h1{letter-spacing:-.5px}
 @media(min-width:681px) and (max-width:980px){.hero{padding-left:26px;padding-right:26px;gap:15px}.topbar{padding:0 22px}.topbar nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){.lumi-companion-star,.lumi-companion,.button-primary,.button-soft{animation:none!important;transition:none!important}}
 
+
+
+/* Lesson celebrations: playful feedback, star path and accessible controls. */
+.lesson-path{width:min(760px,100%);margin:8px auto 22px;padding:13px 18px 10px;background:#fffdf7;border:2px solid #e3d8ff;border-radius:24px;box-shadow:0 6px 0 #7654d612}
+.lesson-path-track{height:17px;position:relative;border-radius:99px;background:#eee8ff;border:2px solid #d9ccff;overflow:visible}
+.lesson-path-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#8b6de7,#72d8b2,#ffcf55);max-width:100%}
+.lesson-path-star{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:23px;filter:drop-shadow(0 2px 2px #7c5a3440);z-index:1}
+.lesson-path-star.start{left:0}.lesson-path-star.middle{left:50%}.lesson-path-star.end{left:100%}
+.lesson-path small{display:block;text-align:right;margin-top:8px;color:#6d579e;font-weight:900;font-size:12px}
+.lesson-star-burst{position:absolute;z-index:8;left:50%;top:58px;pointer-events:none;width:1px;height:1px}
+.lesson-star-burst span{position:absolute;left:0;top:0;font-size:22px;filter:drop-shadow(0 2px 3px #d4a83c66)}
+.star-earned-float{position:absolute;z-index:9;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:999px;padding:9px 16px;background:#fff0a7;border:2px solid #f2cd4c;color:#674b9b;font-weight:1000;font-size:19px;box-shadow:0 5px 0 #c89d382b}
+.question-speaker{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 15px;padding:9px 16px;border-radius:16px;border:2px solid #b8e9d1;background:#eafff2;color:#246d4c;font-weight:900;cursor:pointer}
+.question-speaker:focus-visible,.lesson-next-button:focus-visible{outline:4px solid #ffcf55;outline-offset:3px}
+.focus-feedback.gentle .lumi-companion{justify-content:flex-start;margin:8px 0}
+.lesson-finish-screen,.focus-finish-card{position:relative;overflow:hidden;text-align:center;margin:24px auto;padding:clamp(22px,5vw,42px);max-width:760px;border:3px solid #f0d77a;border-radius:32px;background:linear-gradient(145deg,#fff9d9,#fff0f7 55%,#eaf9ff);box-shadow:0 12px 0 #7654d614,0 22px 45px #6d58a31c}
+.lesson-finish-screen h1{font-family:Fredoka,Nunito,sans-serif;color:#694bc1;font-size:clamp(36px,7vw,58px);margin:10px 0}
+.lesson-finish-screen p,.focus-finish-card p{color:#665b82;font-weight:800}
+.lesson-finish-badge{display:grid;place-items:center;width:88px;height:88px;margin:14px auto;border-radius:50%;background:#ffed9a;border:4px solid #f4cf4e;font-size:48px;box-shadow:0 7px 0 #c99e3c35}
+.lesson-stars-earned{display:block;width:max-content;max-width:100%;margin:18px auto;padding:12px 20px;border-radius:999px;background:#fff;border:2px solid #f1d36d;color:#7654c8;font-size:18px}
+.lesson-next-button{min-height:60px;min-width:min(260px,100%);padding:14px 28px;font-size:20px;border-radius:22px}
+.focus-finish-card .lumi-companion{margin:4px auto 12px}
+@media(max-width:640px){.lesson-path{padding:12px 14px;margin:6px auto 18px}.lesson-path-star{font-size:20px}.lesson-finish-screen,.focus-finish-card{border-radius:25px;padding:22px 16px}.lesson-next-button{width:100%}}
