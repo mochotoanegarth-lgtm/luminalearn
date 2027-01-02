@@ -132,6 +132,18 @@ for (const subject of ["Maths","English","Science"] as Subject[]) {
  activities[subject] = byGrade;
 }
 
+// Catch incorrect answer keys and malformed choices in the Grade 1 lesson set
+// before learners reach the quiz screen.
+for (const subject of ["Maths","English","Science"] as Subject[]) {
+ const gradeOneLessons = activities[subject].slice(4, 8);
+ if (gradeOneLessons.length !== 4) throw new Error(`Grade 1 ${subject} must contain four lessons.`);
+ for (const lesson of gradeOneLessons) {
+  if (!lesson.prompt.trim() || lesson.options.length !== 3 || new Set(lesson.options).size !== 3 || !lesson.options.includes(lesson.answer)) {
+   throw new Error(`Grade 1 ${subject} lesson "${lesson.title}" has an invalid prompt, options or answer key.`);
+  }
+ }
+}
+
 
 // South African DBE ATP-aligned division pathway.
 // Grade 4: 3-digit ÷ 1-digit; Grade 5: 3-digit ÷ 2-digit;
