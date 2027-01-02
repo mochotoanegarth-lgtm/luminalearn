@@ -70,7 +70,7 @@ function FocusLesson({activity,subject,gradeIndex,onBack,onComplete}:{activity:A
  const correct=choice===activity.answer;
  function check(){if(!choice||result==="correct")return;if(correct){setResult("correct");setStars(v=>v+1);setPraise(v=>v+1);setBurst(true);window.setTimeout(()=>setBurst(false),950);onComplete();return;}const next=attempts+1;setAttempts(next);setResult("wrong");if(next>=3)setShowSteps(true);}
  function retry(){setChoice("");setResult(null);}
- function readAloud(){if(typeof window==="undefined"||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const words=new SpeechSynthesisUtterance(`${activity.title}. ${activity.objective}. ${activity.tip}. ${activity.prompt}`);words.lang="en-ZA";words.rate=0.88;window.speechSynthesis.speak(words);}
+ function readAloud(){if(typeof window==="undefined"||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const words=new SpeechSynthesisUtterance(activity.prompt);words.lang="en-ZA";words.rate=0.88;window.speechSynthesis.speak(words);}
  if(staged)return <StagedFocusLesson activity={activity} subject={subject} stages={staged} gradeIndex={gradeIndex} onBack={onBack} onComplete={onComplete}/>;
  return <main className="topic-focus-world">
   <header className="focus-topbar"><button className="focus-back" onClick={onBack}>← All topics</button><Link className="grade-brand" href="/"><span>✦</span><b>LuminaLearn</b></Link><span className="focus-subject">{icons[subject]} {subject}</span></header>
