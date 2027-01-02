@@ -1,6 +1,6 @@
 export type GradeRQuestionType = "tap-picture" | "count" | "sort" | "pattern" | "find-shape" | "story";
 export type GradeRChoice = { id: string; label: string; picture: string };
-export type GradeRQuestion = { id: string; type: GradeRQuestionType; positionLayout?: { axis: "horizontal" | "vertical"; target: "left" | "right" | "up" | "down"; targetX: number; targetY: number; otherX: number; otherY: number }; difficulty: "Easy" | "Medium" | "Challenge"; prompt: string; picture: string[]; choices: GradeRChoice[]; answer: string; hint: string };
+export type GradeRQuestion = { id: string; type: GradeRQuestionType; positionLayout?: { axis: "horizontal" | "vertical" | "relation"; target: "left" | "right" | "up" | "down" | "on" | "under" | "in" | "out" | "front" | "behind"; targetX: number; targetY: number; otherX: number; otherY: number; object: string; landmark: string }; difficulty: "Easy" | "Medium" | "Challenge"; prompt: string; picture: string[]; choices: GradeRChoice[]; answer: string; hint: string };
 export type GradeRLearnCard = { title: string; sentence: string; picture: string; alt: string };
 export type GradeRMathsTopic = { id: string; title: string; term: number; capsFocus: string; icon: string; colour: string; learnCards: [GradeRLearnCard, GradeRLearnCard, GradeRLearnCard]; questions: GradeRQuestion[] };
 
@@ -73,8 +73,20 @@ function buildQuestions(id: string): GradeRQuestion[] {
     for(let i=0;i<20;i++){
       const [p,pic,opts,ans]=tasks[i];
       add("tap-picture",p,[pic],[["p1"+i,opts[0],"🟢"],["p2"+i,opts[1],"🟡"],["p3"+i,opts[2],"🟣"]],ans,"Look at the whole picture. Left and right are from your point of view.");
-      if(i>=6&&i<=9){const target=ans.toLowerCase() as "left"|"right";positionLayouts[i]={axis:"horizontal",target,targetX:target==="left"?18:82,targetY:50,otherX:target==="left"?82:18,otherY:50};}
-      if(i>=10&&i<=13){const target=ans.toLowerCase() as "up"|"down";positionLayouts[i]={axis:"vertical",target,targetX:50,targetY:target==="up"?18:82,otherX:50,otherY:target==="up"?82:18};}
+      if(i===0)positionLayouts[i]={axis:"relation",target:"on",targetX:50,targetY:27,otherX:50,otherY:68,object:"🧸",landmark:"📦"};
+      if(i===1)positionLayouts[i]={axis:"relation",target:"under",targetX:50,targetY:78,otherX:50,otherY:34,object:"⚽",landmark:"📦"};
+      if(i===2)positionLayouts[i]={axis:"relation",target:"in",targetX:50,targetY:57,otherX:50,otherY:57,object:"🍎",landmark:"🧺"};
+      if(i===3)positionLayouts[i]={axis:"relation",target:"out",targetX:82,targetY:52,otherX:35,otherY:52,object:"🍊",landmark:"🧺"};
+      if(i===4)positionLayouts[i]={axis:"relation",target:"front",targetX:35,targetY:74,otherX:63,otherY:43,object:"🧒",landmark:"🌳"};
+      if(i===5)positionLayouts[i]={axis:"relation",target:"behind",targetX:57,targetY:49,otherX:50,otherY:50,object:"🧒",landmark:"🌳"};
+      if(i>=6&&i<=9){const target=ans.toLowerCase() as "left"|"right";positionLayouts[i]={axis:"horizontal",target,targetX:target==="left"?18:82,targetY:50,otherX:target==="left"?82:18,otherY:50,object:i>=8?"🧸":"⚽",landmark:""};}
+      if(i>=10&&i<=13){const target=ans.toLowerCase() as "up"|"down";positionLayouts[i]={axis:"vertical",target,targetX:50,targetY:target==="up"?18:82,otherX:50,otherY:target==="up"?82:18,object:i<12?"⭐":"⚽",landmark:""};}
+      if(i===14)positionLayouts[i]={axis:"relation",target:"on",targetX:50,targetY:25,otherX:50,otherY:68,object:"🧸",landmark:"🪑"};
+      if(i===15)positionLayouts[i]={axis:"relation",target:"under",targetX:50,targetY:79,otherX:50,otherY:34,object:"⚽",landmark:"🪑"};
+      if(i===16)positionLayouts[i]={axis:"relation",target:"in",targetX:50,targetY:57,otherX:50,otherY:57,object:"🍎",landmark:"📦"};
+      if(i===17)positionLayouts[i]={axis:"relation",target:"out",targetX:82,targetY:52,otherX:35,otherY:52,object:"⚽",landmark:"📦"};
+      if(i===18)positionLayouts[i]={axis:"relation",target:"front",targetX:35,targetY:74,otherX:63,otherY:43,object:"🧒",landmark:"🚌"};
+      if(i===19)positionLayouts[i]={axis:"relation",target:"behind",targetX:57,targetY:49,otherX:50,otherY:50,object:"🧒",landmark:"🚌"};
     }
   } else if(id==="measurement"){
     const tasks:Array<[string,string,[string,string,string],string]>=[["Which is bigger?","🐘 🐜",["Elephant","Ant","Same size"],"Elephant"],["Which is longer?","🚌 ✏️",["Bus","Pencil","Same length"],"Bus"],["Which is taller?","🌳 🌱",["Tree","Seedling","Same height"],"Tree"],["Which is heavier?","🪨 🪶",["Stone","Feather","Same weight"],"Stone"],["Which is full?","🥛 🥛",["Full glass","Empty glass","Both empty"],"Full glass"],["Which is shorter?","🦒 🐕",["Giraffe","Dog","Same height"],"Dog"],["Which is empty?","🪣 💧",["Empty bucket","Full bucket","Both full"],"Empty bucket"]];
@@ -149,8 +161,7 @@ export const gradeRMathsTopics: GradeRMathsTopic[] = [
   {title:"A triangle",sentence:"A triangle has three straight sides and three corners.",picture:"🔺",alt:"Red triangle"},
   {title:"A square and rectangle",sentence:"A square has four equal sides; a rectangle has two long and two short sides.",picture:"🟪 ▭",alt:"Square and rectangle"}]),
  topic("position","Position: On/Under, In/Out, Front/Behind, Left/Right, Up/Down",3,"Use position and direction words to describe where objects are in relation to each other.", "📦","aqua",[
-  {title:"On and under",sentence:"The teddy is on the box. The ball is under the box.",picture:"🧸 📦 ⚽",alt:"Teddy on a box and ball underneath"},
-  {title:"In and out",sentence:"The apple is in the basket; the orange is out.",picture:"🧺 🍎 🍊",alt:"Fruit in and outside a basket"},
+  {title:"On, under, in and out",sentence:"On is above. Under is below. In is inside. Out is outside.",picture:"🧸 📦 ⚽ 🧺 🍎 🍊",alt:"Teddy on a box, ball under a box, apple in a basket and orange outside"},
   {title:"Front and behind",sentence:"Front is the side nearest you. Behind is the side farther away.",picture:"🧒 🌳",alt:"Child in front of a tree and child behind a tree"},
   {title:"Left, right, up and down",sentence:"Left is on your left. Right is on your right. Up is at the top. Down is at the bottom.",picture:"POSITION_DIRECTIONS",alt:"Large left, right, up and down arrows with L and R hand labels"}]),
  topic("measurement","Size and Measurement",3,"Compare familiar objects by size, length, height, mass and capacity using everyday language.", "📏","blue",[
