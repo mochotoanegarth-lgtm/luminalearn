@@ -33,8 +33,8 @@ function rhymeTasks():Task[]{
  return rows.map(([a,b,pa,pb,d,pd])=>task("rhyme",`Which word rhymes with ${a}?`,[pa,pb,"👂"],[[b,b,pb],[d,d,pd],["car","car","🚗"]],b,"Rhyming words sound the same at the end."));
 }
 function syllableTasks():Task[]{
- const rows=[["banana","ba-na-na",3,"🍌"],["taxi","tax-i",2,"🚕"],["mielie","mie-lie",2,"🌽"],["soccer","soc-cer",2,"⚽"],["elephant","el-e-phant",3,"🐘"],["apple","ap-ple",2,"🍎"],["pap","pap",1,"🥣"],["tomato","to-ma-to",3,"🍅"],["schoolbag","school-bag",2,"🎒"],["orange","or-ange",2,"🍊"]];
- return rows.map(([word,split,n,pic])=>task("syllable",`Clap the parts in ${word}. How many claps?`,[pic,split as string,"👏"],[[String(n),String(n), "👏"],[String(Number(n)+1),String(Number(n)+1),"🙌"],[String(Number(n)+2),String(Number(n)+2),"👋"]],String(n),"Say the word slowly and clap each beat."));
+ const rows:Array<[string,string,number,string]>=[["banana","ba-na-na",3,"🍌"],["taxi","tax-i",2,"🚕"],["mielie","mie-lie",2,"🌽"],["soccer","soc-cer",2,"⚽"],["elephant","el-e-phant",3,"🐘"],["apple","ap-ple",2,"🍎"],["pap","pap",1,"🥣"],["tomato","to-ma-to",3,"🍅"],["schoolbag","school-bag",2,"🎒"],["orange","or-ange",2,"🍊"]];
+ return rows.map(([word,split,n,pic])=>task("syllable",`Clap the parts in ${word}. How many claps?`,[pic,split,"👏"],[[String(n),String(n), "👏"],[String(Number(n)+1),String(Number(n)+1),"🙌"],[String(Number(n)+2),String(Number(n)+2),"👋"]],String(n),"Say the word slowly and clap each beat."));
 }
 function soundText(letter:string,word:string){const sounds:Record<string,string>={s:"sss",a:"a as in apple",t:"tuh",p:"puh",i:"i as in insect",n:"nnn",m:"mmm",d:"duh",g:"guh",o:"o as in orange",c:"kuh",k:"kuh",e:"e as in egg",u:"uh",r:"rrr",h:"hhh",b:"buh",f:"fff",l:"lll",j:"juh",v:"vvv",w:"wuh",x:"ks",y:"yuh",z:"zzz",qu:"kw"};return `${sounds[letter]||letter+" sound"}, ${word}`;}
 function soundTasks(letters:string[],words:string[]):Task[]{
