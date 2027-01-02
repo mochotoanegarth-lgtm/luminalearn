@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { activities, type Subject } from "./curriculum";
+import Lumi from "./components/Lumi";
 
 const grades = ["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
 const subjects: Subject[] = ["Maths","English","Science"];
@@ -60,6 +61,7 @@ export default function Home() {
         <div className="eyebrow"><span className="pulse"/> WELCOME, LITTLE EXPLORER!</div>
         <h1>Learn, play<br/>and <em>shine!</em></h1>
         <p className="hero-intro">A magical learning world full of fun challenges, friendly faces and little victories. Every time you try, your brain grows stronger!</p>
+        <Lumi message="Hello, superstar! Ready to learn, play and shine?" />
         <div className="hero-actions"><a className="button-primary" href="#learn">Start my adventure <span>✦</span></a><a className="button-soft" href="#adventures">Meet my friends</a></div>
         <div className="hero-proof"><span>🌟 Earn shiny stars</span><span>🧩 Play learning games</span><span>🚀 Go at your own pace</span></div>
       </div>
@@ -92,6 +94,6 @@ export default function Home() {
 
     <section id="grownups" className="grownups"><div><span className="eyebrow">🌼 FOR THE GROWN-UPS</span><h2>A happy place to <em>grow and learn.</em></h2><p>LuminaLearn is being developed around CAPS-inspired learning for Grade R to Grade 7, with Maths, English and Science activities. Children can practise at their own pace and celebrate progress along the way.</p><small>Parent tools, teacher resources, secure learner access PINs and expanded progress reports are being developed in stages.</small><a className="button-primary grownup-link" href="/teachers">Explore teacher resources →</a></div><div className="grownup-bubble">🌱<b>Little steps<br/>grow big minds.</b><span>Powered by Zenithora Elevate Partners</span></div></section>
     <footer><a className="brand" href="#"><span className="brand-mark">✦</span><span><b>LuminaLearn</b><small>WHERE LEARNING SHINES BRIGHT</small></span></a><span>© {new Date().getFullYear()} LuminaLearn · Powered by Zenithora Elevate Partners</span><a href="#learn">Back to the stars ↑</a></footer>
-    {showCelebration&&<div className="celebration-pop" role="status"><span>🌟</span><b>YOU’RE A SUPERSTAR!</b><small>One more star for your collection!</small><button onClick={()=>setShowCelebration(false)} aria-label="Close celebration">×</button></div>}
+    {showCelebration&&<div className="celebration-pop" role="status"><Lumi message="Great job! You earned another star!" celebrate compact /><span>🌟</span><b>GREAT JOB, SUPERSTAR!</b><small>One more star for your collection!</small><button onClick={()=>setShowCelebration(false)} aria-label="Close celebration">×</button></div>}
   </main>;
 }
