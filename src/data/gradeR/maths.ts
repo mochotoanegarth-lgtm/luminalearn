@@ -33,7 +33,7 @@ function buildQuestions(id: string): GradeRQuestion[] {
   const add=(type:GradeRQuestionType,prompt:string,pic:string[],opts:[string,string,string][],answer:string,hint:string)=>rows.push([type,prompt,pic,opts,answer,hint]);
   if(id==="number-names"){
     const nums=[["1","one","🍊"],["2","two","🍎"],["3","three","⚽"],["4","four","🎒"],["5","five","⭐"],["6","six","🍌"],["7","seven","🧸"],["8","eight","🟣"],["9","nine","🚕"],["10","ten","🌼"]];
-    for(let i=0;i<20;i++){const [n,name,em]=nums[i%10]; const reverse=i>=10; add(i%3===0?"tap-picture":"count",reverse?`Which number is called ${name}?`:`Find the number ${n} (${name}).`,[em],[[`a${i}`,reverse?n:name, "🟢"],[`b${i}`,reverse?nums[(i+2)%10][1]:nums[(i+2)%10][0],"🟡"],[`c${i}`,reverse?nums[(i+4)%10][1]:nums[(i+4)%10][0],"🟣"]],reverse?n:name,"Say the number and its name together.");}
+    for(let i=0;i<20;i++){const [n,name,em]=nums[i%10]; const reverse=i>=10; add("tap-picture",reverse?`Which number is called ${name}?`:`Find the number ${n} (${name}).`,[em],[[`a${i}`,reverse?n:name, "🟢"],[`b${i}`,reverse?nums[(i+2)%10][1]:nums[(i+2)%10][0],"🟡"],[`c${i}`,reverse?nums[(i+4)%10][1]:nums[(i+4)%10][0],"🟣"]],reverse?n:name,"Say the number and its name together.");}
   } else if(id==="more-less-same"){
     const sets=[[2,4],[5,3],[3,3],[1,4],[4,2],[5,5],[2,1],[3,5],[4,4],[1,3]];
     for(let i=0;i<20;i++){const [a,b]=sets[i%10];const relation=a>b?"more":a<b?"less":"the same";add(i%2?"sort":"tap-picture",`Which group has ${relation} objects?`,[`🍎 × ${a}`,`🍊 × ${b}`],[[`left${i}`,`Left group (${a})`,"🍎"],[`right${i}`,`Right group (${b})`,"🍊"],[`same${i}`,"They are the same","🤝"]],a===b?`same${i}`:a>b?`left${i}`:`right${i}`,"Look carefully and count both groups.");}
