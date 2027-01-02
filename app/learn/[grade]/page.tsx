@@ -7,6 +7,7 @@ import { getTopicStages, type TopicStages, type StageName } from "../../staged-q
 import Lumi from "../../components/Lumi";
 import VideoLesson from "../../components/VideoLesson";
 import { videoLessons } from "../../video-lessons";
+import GradeRMaths from "../grade-r/GradeRMaths";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
@@ -105,7 +106,7 @@ function FocusLesson({activity,subject,gradeIndex,onBack,onComplete}:{activity:A
 export default function GradeLearningPage(){
  const [completedKeys,setCompletedKeys]=useState<string[]>([]);
  const [trialMode,setTrialMode]=useState<boolean|null>(null);
- useEffect(()=>{try{setCompletedKeys(JSON.parse(localStorage.getItem("luminalearn-completed-topics")||"[]"));}catch{setCompletedKeys([]);}setTrialMode(new URLSearchParams(window.location.search).get("trial")==="1");},[]);
+ useEffect(()=>{try{setCompletedKeys(JSON.parse(localStorage.getItem("luminalearn-completed-topics")||"[]"));}catch{setCompletedKeys([]);}setTrialMode(new URLSearchParams(window.location.search).get("trial")==="1");const requestedSubject=new URLSearchParams(window.location.search).get("subject");if(window.location.pathname==="/learn/grade-r"&&(requestedSubject==="English"||requestedSubject==="Science"))setSubject(requestedSubject);},[]);
  const params=useParams<{grade:string}>();
  const gradeIndex=grades.findIndex(g=>g.toLowerCase().replace(" ","-")===params.grade);
  const grade=grades[gradeIndex]||"Grade 1";
@@ -115,6 +116,7 @@ export default function GradeLearningPage(){
  function topicKey(s:Subject,a:Activity){return `${grade}|${s}|${a.title}`;}
  function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}
  if(trialMode===null)return <main className="trial-loading">Preparing your learning adventure…</main>;
+ if(gradeIndex===0&&subject==="Maths"&&!trialMode)return <GradeRMaths/>;
  if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} gradeIndex={gradeIndex} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
  const active=topics.find(s=>s.name===subject)!;
  const visibleLessons=trialMode?active.lessons.slice(0,2):active.lessons;
