@@ -8,6 +8,7 @@ import Lumi from "../../components/Lumi";
 import VideoLesson from "../../components/VideoLesson";
 import { videoLessons } from "../../video-lessons";
 import GradeRMaths from "../grade-r/GradeRMaths";
+import GradeRLanguage from "../grade-r/GradeRLanguage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const grades=["Grade R","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7"];
@@ -117,6 +118,7 @@ export default function GradeLearningPage(){
  function markCompleted(){if(!selected)return;const key=topicKey(selected.subject,selected.activity);setCompletedKeys(old=>{if(old.includes(key))return old;const next=[...old,key];localStorage.setItem("luminalearn-completed-topics",JSON.stringify(next));return next;});}
  if(trialMode===null)return <main className="trial-loading">Preparing your learning adventure…</main>;
  if(gradeIndex===0&&subject==="Maths"&&!trialMode)return <GradeRMaths/>;
+ if(gradeIndex===0&&subject==="English"&&!trialMode)return <GradeRLanguage/>;
  if(selected)return <FocusLesson activity={selected.activity} subject={selected.subject} gradeIndex={gradeIndex} onBack={()=>setSelected(null)} onComplete={markCompleted}/>;
  const active=topics.find(s=>s.name===subject)!;
  const visibleLessons=trialMode?active.lessons.slice(0,2):active.lessons;
