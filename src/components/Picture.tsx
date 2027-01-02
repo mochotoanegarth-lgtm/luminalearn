@@ -40,10 +40,7 @@ export default function Picture({name,label,showLabel=true,size=96,className=""}
  const missing=useLabelFallback||(!colour&&!emoji&&!isShape);
  if(missing && typeof window!=="undefined") console.warn("[LuminaLearn] Picture dictionary missing:",raw||label);
  const multi=raw.split(/\s+/).filter(Boolean);
- const renderSingle=(value:string,index:number)=> {
-  const item=WORD_PICTURES[value.toLowerCase()]||EMOJI_WORDS[value]|| (value.length<=3?null:null);
-  return item?<span key={index} className="ll-picture-emoji">{item}</span>:<span key={index} className="ll-picture-emoji">{value}</span>;
- };
+ const renderSingle=(value:string,index:number)=> <span key={index} className="ll-picture-emoji">{WORD_PICTURES[value.toLowerCase()]||value}</span>;
  return <span className={"ll-picture "+className} style={{"--picture-size":size+"px"} as React.CSSProperties}>
   <span className="ll-picture-art">
    {objectSvg?<span className="ll-picture-svg-object">{objectSvg}</span>:useLabelFallback?<span className="ll-picture-fallback"><Lumi compact message={key}/><b>{label||raw}</b></span>:colour?<svg viewBox="0 0 120 120" role="img" aria-label={key}><circle cx="60" cy="60" r="46" fill={colour} stroke="#5c4b72" strokeWidth="3"/></svg>:isShape?<Shape name={shapeLabel}/>:emoji?<span className="ll-picture-emoji">{emoji}</span>:multi.length>1&&multi.length<=5?multi.map(renderSingle):<span className="ll-picture-fallback"><Lumi compact message={raw||label||"Look with Lumi!"}/><b>{raw||label||"Look!"}</b></span>}
